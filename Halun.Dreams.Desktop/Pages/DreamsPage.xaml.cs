@@ -1,0 +1,231 @@
+﻿using Halun.Dreams.Desktop.Controls;
+using Halun.Dreams.Desktop.Net;
+using Halun.Dreams.Desktop.Windows;
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using Color = System.Windows.Media.Color;
+
+namespace Halun.Dreams.Desktop.Pages
+{
+    public partial class DreamsPage : Page
+    {
+        private readonly JalehClient _client;
+        private readonly string _username;
+        private readonly bool _useAuth;
+        public bool isEditable = true;
+        private int _currentPage = 1;
+        private const int PageSize = 40;
+        private bool _isLoading = false;
+        private bool _hasMore = true;
+
+        private readonly System.Windows.Threading.DispatcherTimer _searchDebounceTimer;
+
+        // ==========================================================
+        public DreamsPage(string username, JalehClient client, bool useAuth)
+        {
+            InitializeComponent();
+
+            _client = client;
+            _username = username;
+            this._useAuth = useAuth;
+            if (_client.Me.Username != _username || _useAuth is false)
+            {
+                isEditable = false;
+                this.btnCreate.Visibility = Visibility.Collapsed;
+            }
+
+            TbProfile.Text = username + " Dreams";
+
+            if (_username != client.Me.Username)
+                btnCreate.Visibility = Visibility.Hidden;
+
+            btnCreate.Click += BtnCreate_Click;
+            btnRefresh.Click += BtnRefresh_Click;
+
+            TbFilterSearch.TextChanged += TbFilterSearch_TextChanged;
+
+            _searchDebounceTimer = new System.Windows.Threading.DispatcherTimer
+            {
+                Interval = TimeSpan.FromMilliseconds(250)
+            };
+            _searchDebounceTimer.Tick += (s, e) =>
+            {
+                _searchDebounceTimer.Stop();
+                ApplySearchFilter();
+            };
+
+            Scroller.ScrollChanged += Scroller_ScrollChanged;
+
+            Refresh();
+
+        }
+
+        // ==========================================================
+        private async void Refresh()
+        {
+            _currentPage = 1;
+            _hasMore = true;
+
+            PanelDreams.Children.Clear();
+
+            await LoadNextPage();
+        }
+
+        // ==========================================================
+        TextBlock _error = new TextBlock()
+        {
+            Padding = new Thickness(100),
+            Text = "Can't refresh new dreams, check your internet !",
+            TextAlignment = TextAlignment.Center,
+            FontSize = 20,
+            Foreground = new SolidColorBrush(Color.FromRgb(255, 100, 100))
+        };
+        private async Task LoadNextPage()
+        {
+            if (_isLoading || !_hasMore)
+                return;
+
+            _isLoading = true;
+
+            try
+            {
+                var result = await _client.DreamService.GetAsync(
+                    _username,
+                    page: _currentPage,
+                    limit: PageSize,
+                    _useAuth
+                );
+
+                var dreams = result.Data;
+
+                // if returned less than 50 items, it means its the latest page
+                if (dreams.Count < PageSize)
+                    _hasMore = false;
+
+                AddControls(dreams);
+
+                _currentPage++;
+
+                if (PanelDreams.Children.OfType<TextBlock>().Any())
+                    PanelDreams.Children.Remove(_error);
+            }
+            catch
+            {
+                if (!PanelDreams.Children.OfType<TextBlock>().Any())
+                    PanelDreams.Children.Add(_error);
+            }
+            finally
+            {
+                _isLoading = false;
+            }
+        }
+
+        // ==========================================================
+        private async void Scroller_ScrollChanged(object sender, ScrollChangedEventArgs e)
+        {
+            double endReached = e.VerticalOffset + e.ViewportHeight;
+
+            if (endReached >= e.ExtentHeight - 50)
+            {
+                await LoadNextPage();
+            }
+        }
+
+        // ==========================================================
+        private void BtnRefresh_Click(object sender, RoutedEventArgs e) => Refresh();
+
+        // debounce search
+        private void TbFilterSearch_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            _searchDebounceTimer.Stop();
+            _searchDebounceTimer.Start();
+        }
+
+        // ==========================================================
+        private void ApplySearchFilter()
+        {
+            string search = (TbFilterSearch?.Text ?? "").Trim().ToLowerInvariant();
+
+            foreach (var ctrl in PanelDreams.Children.OfType<DreamControl>())
+            {
+                var d = ctrl._dream;
+                bool match =
+                    (!string.IsNullOrEmpty(d.Title) && d.Title.ToLower().Contains(search)) ||
+                    (!string.IsNullOrEmpty(d.Body) && d.Body.ToLower().Contains(search)) ||
+                    (!string.IsNullOrEmpty(d.Purpose) && d.Purpose.ToLower().Contains(search)) ||
+                    (!string.IsNullOrEmpty(d.Cause) && d.Cause.ToLower().Contains(search)) ||
+                    (!string.IsNullOrEmpty(d.Location) && d.Location.ToLower().Contains(search)) ||
+                    (!string.IsNullOrEmpty(d.Interpretation) && d.Interpretation.ToLower().Contains(search));
+
+                ctrl.Visibility = match ? Visibility.Visible : Visibility.Collapsed;
+            }
+        }
+
+        // ==========================================================
+        private async void BtnCreate_Click(object sender, RoutedEventArgs e)
+        {
+            var win = new DreamEditorWindow();
+            if (win.ShowDialog() == true)
+            {
+                Dream newDream = win.ResultDream;
+                var saved = await _client.DreamService.CreateAsync(newDream);
+
+                AddControl(saved, scrollToTop: true);
+            }
+        }
+
+        // ==========================================================
+        public void AddControls(List<Dream> dreams)
+        {
+            foreach (var dream in dreams)
+                AddControl(dream, scrollToTop: false);
+        }
+
+        public void AddControl(Dream dream, bool scrollToTop = false)
+        {
+            var ctrl = new DreamControl(_client, this.isEditable);
+            ctrl.SetDream(dream);
+
+            if (_username != _client.Me.Username)
+            {
+                ctrl.BtnEdit.Visibility = Visibility.Hidden;
+                ctrl.BtnDelete.Visibility = Visibility.Hidden;
+            }
+
+            // === Edit ===
+            ctrl.EditRequested += async (d) =>
+            {
+                var win = new DreamEditorWindow(d);
+                if (win.ShowDialog() == true)
+                {
+                    var updated = win.ResultDream;
+                    await _client.DreamService.UpdateAsync(_username, updated.Id, updated);
+                    ctrl.SetDream(updated);
+                }
+            };
+
+            // === Delete ===
+            ctrl.DeleteRequested += async d =>
+            {
+                if (MessageBox.Show("Delete this dream?", "Confirm", MessageBoxButton.YesNo)
+                    == MessageBoxResult.Yes)
+                {
+                    await _client.DreamService.DeleteAsync(_client.Me.Username, d.Id);
+                    PanelDreams.Children.Remove(ctrl);
+                }
+            };
+            if (scrollToTop)
+                PanelDreams.Children.Insert(0, ctrl);
+            else
+                PanelDreams.Children.Add(ctrl);
+
+        }
+    }
+}

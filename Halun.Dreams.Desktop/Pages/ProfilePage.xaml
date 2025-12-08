@@ -1,0 +1,140 @@
+﻿<Page x:Class="Halun.Dreams.Desktop.Pages.ProfilePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d"
+      Background="#0F0F10"
+      Title="ProfilePage">
+
+    <Page.Resources>
+
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="#17171A"/>
+            <Setter Property="BorderBrush" Value="#2A2A2E"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="Margin" Value="0 0 0 16"/>
+        </Style>
+
+        <Style x:Key="HeaderText" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#E5E5E7"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0 0 0 10"/>
+        </Style>
+
+        <Style x:Key="InfoLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#B6B6BA"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="0 2"/>
+        </Style>
+
+    </Page.Resources>
+
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+        <Grid Margin="30">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="30"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- LEFT PROFILE CARD -->
+            <Border Style="{StaticResource CardStyle}" Grid.Column="0" CornerRadius="3,3,3,3">
+                <StackPanel HorizontalAlignment="Center">
+
+                    <Border Width="120" Height="120"
+                            CornerRadius="60"
+                            Background="#222226"
+                            BorderBrush="#33333A"
+                            BorderThickness="2"
+                            Margin="0 0 0 14">
+                        <TextBlock Text="👤"
+                                   FontSize="60"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+
+                    <TextBlock x:Name="TxtDisplayName"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock x:Name="TxtUsername"
+                               Foreground="#B6B6BA"
+                               FontSize="14"
+                               HorizontalAlignment="Center"
+                               Margin="0 0 0 8"/>
+
+                    <Separator Margin="6"/>
+
+                    <StackPanel>
+                        <TextBlock Text="Email" Style="{StaticResource InfoLabel}"/>
+                        <TextBlock x:Name="TxtEmail" Foreground="White"/>
+                    </StackPanel>
+
+                    <Separator Margin="10"/>
+
+                    <StackPanel>
+                        <TextBlock Text="Created At" Style="{StaticResource InfoLabel}"/>
+                        <TextBlock x:Name="TxtCreatedAt" Foreground="White"/>
+                    </StackPanel>
+
+                    <Separator Margin="10"/>
+
+                    <StackPanel>
+                        <TextBlock Text="Telegram ID" Style="{StaticResource InfoLabel}"/>
+                        <TextBlock x:Name="TxtTelegram" Foreground="White"/>
+                    </StackPanel>
+
+                </StackPanel>
+            </Border>
+
+            <!-- RIGHT SIDE -->
+            <StackPanel Grid.Column="2">
+
+                <Border Style="{StaticResource CardStyle}" CornerRadius="3,3,3,3">
+                    <StackPanel>
+                        <TextBlock Text="Personal Information"
+                                   Style="{StaticResource HeaderText}"/>
+
+                        <TextBlock Text="First Name" Style="{StaticResource InfoLabel}"/>
+                        <TextBlock x:Name="TxtFirstName" Foreground="White"/>
+
+                        <TextBlock Text="Last Name" Style="{StaticResource InfoLabel}"
+                                   Margin="0 10 0 0"/>
+                        <TextBlock x:Name="TxtLastName" Foreground="White"/>
+
+                        <TextBlock Text="Updated At" Style="{StaticResource InfoLabel}"
+                                   Margin="0 10 0 0"/>
+                        <TextBlock x:Name="TxtUpdatedAt" Foreground="White"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}" CornerRadius="3,3,3,3">
+                    <StackPanel>
+
+                        <TextBlock Text="Security"
+                                   Style="{StaticResource HeaderText}"/>
+
+                        <TextBlock Text="User ID" Style="{StaticResource InfoLabel}"/>
+                        <TextBlock x:Name="TxtId" Foreground="White"/>
+
+                        <TextBlock Text="Username" Style="{StaticResource InfoLabel}"
+                                   Margin="0 10 0 0"/>
+                        <TextBlock x:Name="TxtUsername2" Foreground="White"/>
+
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+
+        </Grid>
+    </ScrollViewer>
+
+</Page>

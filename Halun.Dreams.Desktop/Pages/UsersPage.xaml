@@ -1,0 +1,73 @@
+﻿<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:av="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="av"
+    x:Class="Halun.Dreams.Desktop.Pages.UsersPage"
+    Title="UsersPage"
+    av:DesignHeight="580"
+    av:DesignWidth="800" Background="#FF101010">
+
+    <Border x:Name="BorderMain">
+        <Grid x:Name="GridMain">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="45"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+
+            <Border x:Name="BorderHeader" BorderThickness="2,2,2,2" Padding="5,0,10,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- existing profile text -->
+                    <TextBlock x:Name="TbProfile" Grid.Column="0"
+             TextWrapping="Wrap" Text="Users"
+             Foreground="White" FontSize="16" VerticalAlignment="Center"/>
+                    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Grid.ColumnSpan="2">
+                        <TextBlock Text="Searching " Foreground="#FFB7B7B7" TextAlignment="Center" Padding="8,10,8,0" Margin="5,0,5,0" />
+
+
+                        <TextBox  x:Name="TbFilterSearch"
+                            BorderBrush="#33333A"
+                            Foreground="White" ToolTip="Search title or body .." HorizontalContentAlignment="Center" VerticalContentAlignment="Center" MinWidth="200" Height="37" Width="378" AutomationProperties.HelpText="Search title or body .." TextAlignment="Center">
+                            <TextBox.Background>
+                                <SolidColorBrush Color="#FF1D1D22" Opacity="0.7"/>
+                            </TextBox.Background>
+
+                        </TextBox>
+                       
+
+                        <Button x:Name="btnRefresh"
+               
+      Style="{StaticResource ModernSoftButton.Compact}"
+      Background="#FF232323"
+      BorderBrush="Transparent"
+      Foreground="{x:Null}" BorderThickness="2,2,2,2" ClipToBounds="True" Padding="20,5,20,5">
+                            <TextBlock Text="💫 Refresh"
+          FontSize="15"
+          VerticalAlignment="Center"
+          HorizontalAlignment="Center" Foreground="White"/>
+                        </Button>
+                    </StackPanel>
+
+
+                </Grid>
+            </Border>
+
+
+            <Grid x:Name="GridPosts" Grid.Row="1" Margin="2,2,2,15">
+                <ScrollViewer x:Name="Scroller" Style="{StaticResource ModernVsScrollViewer}"
+                    VerticalScrollBarVisibility="Auto"
+                    HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="PanelUsers" />
+                </ScrollViewer>
+            </Grid>
+
+        </Grid>
+    </Border>
+</Page>

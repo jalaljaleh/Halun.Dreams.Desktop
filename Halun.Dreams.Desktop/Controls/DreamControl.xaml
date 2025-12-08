@@ -1,0 +1,285 @@
+﻿<UserControl
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:av="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    mc:Ignorable="av" 
+    x:Class="Halun.Dreams.Desktop.Controls.DreamControl" 
+    av:DesignWidth="812.868" 
+    Margin="10,2,10,0"
+    >
+
+    <UserControl.Resources>
+
+        <!-- سرعت انیمیشن -->
+        <Duration x:Key="Speed">0:0:0.50</Duration>
+
+        <Storyboard x:Key="ExpandBox">
+            <DoubleAnimation Storyboard.TargetName="ExpandedPanel"
+                     Storyboard.TargetProperty="MaxHeight"
+                     To="600"
+                     Duration="{StaticResource Speed}"/>
+        </Storyboard>
+
+        <Storyboard x:Key="CollapseBox">
+            <DoubleAnimation Storyboard.TargetName="ExpandedPanel"
+                     Storyboard.TargetProperty="MaxHeight"
+                     To="0"
+                     Duration="{StaticResource Speed}"/>
+        </Storyboard>
+
+        <!-- استایل ردیف بالا -->
+        <Style x:Key="RowHeader" TargetType="{x:Type Border}">
+            <Setter Property="Background" Value="#18181C"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderBrush" Value="#27272D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <!-- استایل باکس باز شده -->
+        <Style x:Key="ExpandBody" TargetType="{x:Type Border}">
+            <Setter Property="Background" Value="#131316"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="BorderBrush" Value="#25252A"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <!-- تکس‌باکس ریز -->
+        <Style x:Key="SmallText" TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground" Value="#BFC0C3"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+    </UserControl.Resources>
+
+
+    <!-- ===================== ROOT ===================== -->
+    <Border Background="#141417"
+            BorderBrush="#FF121212"
+            BorderThickness="1"
+            Margin="0 0 0 0"
+            Padding="0">
+
+        <StackPanel>
+
+            <!-- ===================== HEADER ROW ===================== -->
+            <Border x:Name="BorderMain" Style="{StaticResource RowHeader}"
+                    MouseLeftButtonUp="ToggleExpand" CornerRadius="0,0,0,0" 
+                    Padding="10">
+                <Border.Background>
+                    <SolidColorBrush Color="Black" Opacity="1"/>
+                </Border.Background>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- اطلاعات سمت چپ -->
+                    <StackPanel>
+                        <TextBlock x:Name="TxtTitle"
+                                   Text="Dream Title"
+                                   FontSize="17"
+                                   FontWeight="Bold"
+                                   Foreground="#FFFFFF"
+                                   Margin="20,0,10,2" HorizontalAlignment="Left"/>
+
+                        <StackPanel Orientation="Horizontal" Margin="12">
+
+                            <StackPanel x:Name="Date" Orientation="Horizontal">
+                                <TextBlock Text="📅 at " Margin="0 0 4 0" Foreground="White"/>
+                                <TextBlock x:Name="TxtDate"
+                                           Style="{StaticResource SmallText}"/>
+                            </StackPanel>
+
+                            <StackPanel x:Name="Location" Orientation="Horizontal">
+                                <TextBlock Text="| 📍in " Margin="10 0 4 0" Foreground="#FFFF8787"/>
+                                <TextBlock x:Name="TxtLocation"
+                                           Style="{StaticResource SmallText}"/>
+                            </StackPanel>
+                            <StackPanel x:Name="Imagination" Orientation="Horizontal">
+                                <TextBlock Text="| 🔮 Is Imagination " Margin="10 0 4 0" Foreground="#FFE1EEFF"/>
+                                <TextBlock x:Name="TxtIsImagination"
+         Style="{StaticResource SmallText}"/>
+                            </StackPanel>
+                            
+                            <StackPanel x:Name="Lucidity" Orientation="Horizontal">
+                                <TextBlock Text="| ✨ lucidity" Margin="10 0 4 0" Foreground="#FFB49AFF"/>
+                                <TextBlock x:Name="TxtLucidity"
+                                           Style="{StaticResource SmallText}"/>
+                            </StackPanel>
+                                <StackPanel x:Name="PanelImportance" Orientation="Horizontal">
+                                    <TextBlock Text="| 🔆 Importance" Margin="10 0 4 0" Foreground="#FFFFCF4A"/>
+                                    <TextBlock x:Name="TxtImporatnce"
+                                    Style="{StaticResource SmallText}"/>
+                                </StackPanel>
+                            <StackPanel x:Name="occurred" Orientation="Horizontal">
+                                <TextBlock Text="|⚡Occurred " Margin="10 0 4 0" Foreground="#FFFFB683"/>
+                                <TextBlock x:Name="TxtIsOccurred"
+                                    Style="{StaticResource SmallText}"/>
+                            </StackPanel>
+
+                        </StackPanel>
+
+                    </StackPanel>
+                    <Button Visibility="Visible" x:Name="BtnSpoiler"  Style="{StaticResource ModernSoftButton.Compact}" BorderBrush="{x:Null}" Foreground="#FFD59BFF" HorizontalContentAlignment="Left" Padding="0,0,0,0" >
+                        <Button.Background>
+                            <SolidColorBrush Color="Black" Opacity="0.01"/>
+                        </Button.Background>
+                        <TextBlock Text="👁️‍🗨️"  FontSize="20"  FontWeight="Bold" Foreground="#FFA593FF" VerticalAlignment="Top" Margin="0,0,0,30" HorizontalAlignment="Left" Padding="40,0,0,0"/>
+                    </Button>
+                    <Button Visibility="Visible" Padding="10" x:Name="BtnLock"  Style="{StaticResource ModernSoftButton}" BorderBrush="{x:Null}" Foreground="#FFD59BFF" HorizontalAlignment="Right" VerticalAlignment="Bottom" >
+                        <Button.Background>
+                            <SolidColorBrush Color="Black" Opacity="0.01"/>
+                        </Button.Background>
+                        <TextBlock x:Name="BtnLockLabel" Text="🔒" FontSize="17"  FontWeight="Bold" Foreground="#FFA593FF" Margin="0 0 0 2"/>
+                    </Button>
+
+                    <!-- دکمه‌ها -->
+                </Grid>
+            </Border>
+
+
+            <!-- ===================== EXPANDED CONTENT ===================== -->
+            <Border x:Name="ExpandedPanel"
+                    MaxHeight="0"
+                    Style="{StaticResource ExpandBody}"
+                    ClipToBounds="True" CornerRadius="0,0,0,0" >
+
+                <ScrollViewer  Style="{StaticResource ModernVsScrollViewer}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+
+
+                    <StackPanel x:Name="PanelContent">
+
+                        <!-- BODY -->
+                        <StackPanel x:Name="PanelBody" Margin="10">
+                            <TextBlock Text="Dream"
+                                FontWeight="SemiBold"
+                                Foreground="#FFA9A9FF"/>
+                            <TextBlock x:Name="TxtBody"
+                                TextWrapping="Wrap"
+                                Foreground="#C8C8CC"
+                                FontSize="14"/>
+                        </StackPanel>
+                        <StackPanel x:Name="PanelInterpretation" Margin="10">
+                            <TextBlock Text="Interpretation"
+                                Foreground="#FFFFB683" FontWeight="Bold"/>
+                            <TextBlock x:Name="TxtInterpretation"
+                                TextWrapping="Wrap"
+                                Foreground="#C8C8CC"
+                                FontSize="14"/>
+                        </StackPanel>
+                        <StackPanel x:Name="PanelForeshadowing" Margin="10">
+                            <TextBlock Text="Foreshadowing"
+                                FontWeight="SemiBold"
+                                Foreground="#DADAE0"/>
+                            <TextBlock x:Name="TxtForeshadowing"
+                                TextWrapping="Wrap"
+                                Foreground="#C8C8CC"
+                                FontSize="14"/>
+                        </StackPanel>
+                        <StackPanel x:Name="PanelNarration" Margin="10">
+                            <TextBlock Text="What Occurred"
+                                FontWeight="SemiBold"
+                                Foreground="#DADAE0"/>
+                            <TextBlock x:Name="TxtNarration"
+                                TextWrapping="Wrap"
+                                Foreground="#C8C8CC"
+                                FontSize="14"/>
+                        </StackPanel>
+
+                        <!-- PURPOSE -->
+                        <StackPanel x:Name="PanelPurpose" Margin="10">
+                            <TextBlock Text="Purpose"
+                                FontWeight="SemiBold"
+                                Foreground="#DADAE0"/>
+                            <TextBlock x:Name="TxtPurpose"
+                                TextWrapping="Wrap"
+                                Foreground="#C8C8CC"
+                                FontSize="14"/>
+                        </StackPanel>
+
+                        <!-- OPINION -->
+                        <StackPanel x:Name="PanelOpinion" Margin="10">
+                            <TextBlock Text="Opinion"
+                                FontWeight="SemiBold"
+                                Foreground="#DADAE0"/>
+                            <TextBlock x:Name="TxtOpinion"
+                                TextWrapping="Wrap"
+                                Foreground="#C8C8CC"
+                                FontSize="14"/>
+                        </StackPanel>
+
+                        <!-- CAUSE -->
+                        <StackPanel x:Name="PanelCause" Margin="10">
+                            <TextBlock Text="Cause"
+                                FontWeight="SemiBold"
+                                Foreground="#DADAE0"/>
+                            <TextBlock x:Name="TxtCause"
+                                TextWrapping="Wrap"
+                                Foreground="#C8C8CC"
+                                FontSize="14"/>
+                        </StackPanel>
+
+                        <!-- INTERPRETATION -->
+                        <StackPanel x:Name="PanelPeople" Margin="10">
+                            <TextBlock Text="People"
+                                FontWeight="SemiBold"
+                                Foreground="#DADAE0"/>
+                            <TextBlock x:Name="TxtPeople"
+                                TextWrapping="Wrap"
+                                Foreground="#C8C8CC"
+                                FontSize="14"/>
+                        </StackPanel>
+                        <Grid x:Name="PanelActions">
+
+                            <Button x:Name="BtnCopy"
+                                Style="{StaticResource ModernSoftButton.Compact}"
+                                Background="#FF5959D6"
+                                BorderBrush="#3A3A40"
+                                Cursor="Hand" Foreground="{x:Null}" HorizontalAlignment="Left" MinWidth="100">
+                                <TextBlock x:Name="BtnCopyLabel" Text="Copy"
+                                    FontSize="15"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Center" Foreground="White"/>
+                            </Button>
+
+                            <Button x:Name="BtnEdit"
+                                Style="{StaticResource ModernSoftButton.Compact}"
+                                Background="#1D1D22"
+                                BorderBrush="#3A3A40"
+                                Cursor="Hand"
+                                Click="BtnEdit_Click" HorizontalAlignment="Right" Margin="0,0,80,0" MinWidth="114">
+                                <TextBlock Text="Edit"
+                                    FontSize="15"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Center" Foreground="White"/>
+                            </Button>
+
+                            <Button x:Name="BtnDelete"
+                                Style="{StaticResource ModernSoftButton.Compact}"
+                                Background="#FF7D1D1D"
+                                BorderBrush="#3A3A40"
+                                Cursor="Hand"
+                                Click="BtnDelete_Click" HorizontalAlignment="Right" MinWidth="72">
+                                <TextBlock Text="Delete"
+                                    FontSize="15"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Center" Foreground="#FFEFEFEF"/>
+                            </Button>
+
+                        </Grid>
+
+                    </StackPanel>
+                </ScrollViewer>
+
+            </Border>
+
+        </StackPanel>
+
+    </Border>
+
+</UserControl>

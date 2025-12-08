@@ -1,0 +1,49 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- If CtxForeground is not defined in your other dictionaries, define it here -->
+    <SolidColorBrush x:Key="CtxForeground" Color="#E6EEF8"/>
+
+    <DrawingImage x:Key="EditIcon">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="{StaticResource CtxForeground}">
+                    <GeometryDrawing.Geometry>
+                        <Geometry>
+                            M3,17.25 L3,21 L6.75,21 L17.81,9.94 L14.06,6.19 L3,17.25 Z M20.71,7.04 C21.1,6.65 21.1,6 20.71,5.62 L18.38,3.29 C18,2.9 17.35,2.9 16.96,3.29 L15.13,5.12 L18.88,8.87 L20.71,7.04 Z
+                        </Geometry>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="CopyIcon">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="{StaticResource CtxForeground}">
+                    <GeometryDrawing.Geometry>
+                        <Geometry>
+                            M16,1 H4 C2.9,1 2,1.9 2,3 V15 H4 V3 H16 V1 Z M20,5 H8 C6.9,5 6,5.9 6,7 V21 C6,22.1 6.9,23 8,23 H20 C21.1,23 22,22.1 22,21 V7 C22,5.9 21.1,5 20,5 Z
+                        </Geometry>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="DeleteIcon">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="{StaticResource CtxForeground}">
+                    <GeometryDrawing.Geometry>
+                        <Geometry>
+                            M6,19 C6,20.1 6.9,21 8,21 H16 C17.1,21 18,20.1 18,19 V7 H6 V19 Z M19,4 H15.5 L14.79,3.29 C14.61,3.11 14.35,3 14.09,3 H9.91 C9.65,3 9.39,3.11 9.21,3.29 L8.5,4 H5 V6 H19 V4 Z
+                        </Geometry>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+</ResourceDictionary>

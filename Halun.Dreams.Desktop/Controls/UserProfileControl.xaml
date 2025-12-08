@@ -1,0 +1,113 @@
+﻿<UserControl
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:av="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    mc:Ignorable="av" 
+    x:Class="Halun.Dreams.Desktop.Controls.UserProfileControl" 
+    av:DesignWidth="812.868" 
+    Margin="10,5,10,5"
+    >
+
+    <UserControl.Resources>
+        <!-- Minimal enter/exit storyboards -->
+        <Storyboard x:Key="HoverEnter">
+            <DoubleAnimation Storyboard.TargetName="RootTranslate" Storyboard.TargetProperty="Y" To="-4" Duration="0:0:0.14"/>
+            <DoubleAnimation Storyboard.TargetName="RootScale" Storyboard.TargetProperty="ScaleX" To="1.01" Duration="0:0:0.14"/>
+            <DoubleAnimation Storyboard.TargetName="RootScale" Storyboard.TargetProperty="ScaleY" To="1.01" Duration="0:0:0.14"/>
+            <DoubleAnimation Storyboard.TargetName="MainShadow" Storyboard.TargetProperty="Opacity" To="0.35" Duration="0:0:0.14"/>
+        </Storyboard>
+        <Storyboard x:Key="HoverExit">
+            <DoubleAnimation Storyboard.TargetName="RootTranslate" Storyboard.TargetProperty="Y" To="0" Duration="0:0:0.10"/>
+            <DoubleAnimation Storyboard.TargetName="RootScale" Storyboard.TargetProperty="ScaleX" To="1.0" Duration="0:0:0.10"/>
+            <DoubleAnimation Storyboard.TargetName="RootScale" Storyboard.TargetProperty="ScaleY" To="1.0" Duration="0:0:0.10"/>
+            <DoubleAnimation Storyboard.TargetName="MainShadow" Storyboard.TargetProperty="Opacity" To="0.0" Duration="0:0:0.10"/>
+        </Storyboard>
+    </UserControl.Resources>
+
+    <!-- ===================== ROOT ===================== -->
+    <Border
+            BorderBrush="#FF4E4E4E"
+            BorderThickness="2"
+            Margin="0 0 0 0"
+            Padding="0" Background="#FF141417">
+        <Border.Effect>
+            <DropShadowEffect x:Name="MainShadow" Color="#000000" BlurRadius="12" ShadowDepth="4" Opacity="0"/>
+        </Border.Effect>
+        <Border.RenderTransform>
+            <TransformGroup>
+                <ScaleTransform x:Name="RootScale" ScaleX="1" ScaleY="1"/>
+                <TranslateTransform x:Name="RootTranslate" X="0" Y="0"/>
+            </TransformGroup>
+        </Border.RenderTransform>
+        <Border.Triggers>
+            <EventTrigger RoutedEvent="UIElement.MouseEnter">
+                <BeginStoryboard Storyboard="{StaticResource HoverEnter}"/>
+            </EventTrigger>
+            <EventTrigger RoutedEvent="UIElement.MouseLeave">
+                <BeginStoryboard Storyboard="{StaticResource HoverExit}"/>
+            </EventTrigger>
+        </Border.Triggers>
+
+
+        <StackPanel>
+
+
+            <!-- ===================== HEADER ROW ===================== -->
+            <Border x:Name="BorderMain" CornerRadius="0,0,0,0" 
+                    Padding="10">
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+
+                    <!-- اطلاعات سمت چپ -->
+                    <StackPanel>
+                        <TextBlock x:Name="TxtDisplayName"
+                                   Text="[DisplayName]"
+                                   FontSize="17"
+                                   Foreground="#FFFFFF"
+                                   Margin="30,10,0,0" HorizontalAlignment="Left" FontWeight="Bold"/>
+
+                        <StackPanel Orientation="Horizontal" Margin="5
+                                    ">
+                            <StackPanel x:Name="PanelUsername" Orientation="Horizontal">
+                                <TextBlock Text=" 🔆 Username " Margin="10 0 4 0" Foreground="#FFFFCF4A"/>
+                                <TextBlock x:Name="TxtUsername" Foreground="White" FontWeight="Bold"/>
+                            </StackPanel>
+
+
+                        </StackPanel>
+
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+
+
+                        <Button Visibility="Visible" Padding="10" x:Name="BtnPosts"  Style="{StaticResource ModernSoftButton}" BorderBrush="{x:Null}" Foreground="{x:Null}" Margin="0,0,10,0" >
+                            <Button.Background>
+                                <SolidColorBrush Opacity="1" Color="#FF1D2738"/>
+                            </Button.Background>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🔆" FontSize="17" Margin="0 0 5 0" FontWeight="Bold" Foreground="#FFC4A4FF"/>
+                                <TextBlock Text="Public Posts" FontSize="17"  FontWeight="Bold" Foreground="White"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Visibility="Visible" Padding="10" x:Name="BtnDreams"  Style="{StaticResource ModernSoftButton}" BorderBrush="{x:Null}" Foreground="#FFD59BFF" >
+                            <Button.Background>
+                                <SolidColorBrush Opacity="1" Color="#FF6D5BF1"/>
+                            </Button.Background>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="💫" FontSize="17"  FontWeight="Bold" Foreground="#FFFFC807" Margin="0 0 5 0"/>
+                                <TextBlock Text="Public Dreams" FontSize="17"  FontWeight="Bold" Foreground="White" Margin="0 0 0 2"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </StackPanel>
+
+    </Border>
+
+</UserControl>

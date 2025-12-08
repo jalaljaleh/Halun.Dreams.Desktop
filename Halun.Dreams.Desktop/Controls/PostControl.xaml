@@ -1,0 +1,123 @@
+﻿<UserControl x:Class="Halun.Dreams.Desktop.Controls.PostControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Halun.Dreams.Desktop.Controls"
+             mc:Ignorable="d" d:DesignHeight="450" d:DesignWidth="1000"
+             Background="Transparent" HorizontalAlignment="Stretch" Width="Auto">
+    <UserControl.Resources>
+        <!-- Minimal enter/exit storyboards -->
+        <Storyboard x:Key="HoverEnter">
+            <DoubleAnimation Storyboard.TargetName="RootTranslate" Storyboard.TargetProperty="Y" To="-4" Duration="0:0:0.14"/>
+            <DoubleAnimation Storyboard.TargetName="RootScale" Storyboard.TargetProperty="ScaleX" To="1.01" Duration="0:0:0.14"/>
+            <DoubleAnimation Storyboard.TargetName="RootScale" Storyboard.TargetProperty="ScaleY" To="1.01" Duration="0:0:0.14"/>
+            <DoubleAnimation Storyboard.TargetName="MainShadow" Storyboard.TargetProperty="Opacity" To="0.35" Duration="0:0:0.14"/>
+        </Storyboard>
+        <Storyboard x:Key="HoverExit">
+            <DoubleAnimation Storyboard.TargetName="RootTranslate" Storyboard.TargetProperty="Y" To="0" Duration="0:0:0.10"/>
+            <DoubleAnimation Storyboard.TargetName="RootScale" Storyboard.TargetProperty="ScaleX" To="1.0" Duration="0:0:0.10"/>
+            <DoubleAnimation Storyboard.TargetName="RootScale" Storyboard.TargetProperty="ScaleY" To="1.0" Duration="0:0:0.10"/>
+            <DoubleAnimation Storyboard.TargetName="MainShadow" Storyboard.TargetProperty="Opacity" To="0.0" Duration="0:0:0.10"/>
+        </Storyboard>
+    </UserControl.Resources>
+    <UserControl.ContextMenu>
+        <ContextMenu x:Name="CMenu" Style="{StaticResource ModernContextMenu}">
+            <MenuItem  x:Name="BtnEdit" Style="{StaticResource ModernContextMenuItem}" Header="Edit" >
+                <MenuItem.Icon>
+                    <Image Source="{StaticResource EditIcon}" Width="18" Height="18" />
+                </MenuItem.Icon>
+            </MenuItem>
+
+            <MenuItem Style="{StaticResource ModernContextMenuItem}" Header="Copy">
+                <MenuItem.Icon>
+                    <Image Source="{StaticResource CopyIcon}" Width="18" Height="18" />
+                </MenuItem.Icon>
+            </MenuItem>
+
+            <Separator Style="{StaticResource ModernContextSeparator}" />
+
+            <MenuItem x:Name="BtnDelete" Style="{StaticResource ModernContextMenuItem}" Header="Delete" >
+                <MenuItem.Icon>
+                    <Image Source="{StaticResource DeleteIcon}" Width="18" Height="18" />
+                </MenuItem.Icon>
+            </MenuItem>
+        </ContextMenu>
+    </UserControl.ContextMenu>
+
+    <!-- Outer container simply stretches to parent and keeps transparent background so parent shows through -->
+    <Grid VerticalAlignment="Top">
+        <Grid.Effect>
+            <DropShadowEffect x:Name="MainShadow" Color="#000000" BlurRadius="12" ShadowDepth="4" Opacity="0"/>
+        </Grid.Effect>
+        <Border x:Name="SelectedOverlay" Background="#66FFFFFF" Opacity="0" CornerRadius="5" IsHitTestVisible="False"/>
+        <Border x:Name="OuterBorder" Background="Transparent" MouseLeftButtonUp="OuterBorder_MouseLeftButtonUp">
+            <!-- Main visual card. It will stretch but cap at MaxWidth=800 -->
+            <Border x:Name="MainBorder" Margin="0,2,0,2" Padding="0" CornerRadius="5,5,5,5" BorderThickness="0" HorizontalAlignment="Left" MaxWidth="800" Focusable="True">
+                <!-- DropShadowEffect placed on a separate element so its Opacity is animatable by storyboard -->
+                <Border.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform x:Name="RootScale" ScaleX="1" ScaleY="1"/>
+                        <TranslateTransform x:Name="RootTranslate" X="0" Y="0"/>
+                    </TransformGroup>
+                </Border.RenderTransform>
+                <Border.Triggers>
+                    <EventTrigger RoutedEvent="UIElement.MouseEnter">
+                        <BeginStoryboard Storyboard="{StaticResource HoverEnter}"/>
+                    </EventTrigger>
+                    <EventTrigger RoutedEvent="UIElement.MouseLeave">
+                        <BeginStoryboard Storyboard="{StaticResource HoverExit}"/>
+                    </EventTrigger>
+                </Border.Triggers>
+                <Grid x:Name="MainGrid" MinWidth="250" MinHeight="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="65"/>
+                    </Grid.ColumnDefinitions>
+                    <!-- The card content uses internal margin so MainBorder can stretch -->
+                    <!-- checkbox anchored to the right column (bottom-right) -->
+                    <Border x:Name="BorderPost" CornerRadius="4" Padding="5" Grid.Column="0" BorderThickness="1,1,1,1">
+                        <Grid x:Name="GridPost">
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition Height="35"/>
+                            </Grid.RowDefinitions>
+                            <Border BorderBrush="#FF111835" BorderThickness="3">
+                                <Border.Background>
+                                    <LinearGradientBrush>
+                                        <GradientStop Color="#FF0E0E0E"/>
+                                        <GradientStop Color="#FF162048" Offset="1"/>
+                                        <GradientStop Color="#FF111835" Offset="0.002"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <TextBox x:Name="TbBody"
+                                    Text="{Binding Post.Body, Mode=TwoWay, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}, UpdateSourceTrigger=PropertyChanged}"
+                                    Grid.Row="1" 
+                                  
+                                    FontSize="14"
+                                    Foreground="#FFF1F1F1"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Padding="15"
+                                    TextWrapping="Wrap"
+                                    AcceptsReturn="True"
+                                    VerticalScrollBarVisibility="Auto"
+                                    IsReadOnly="True" />
+                            </Border>
+                            <Border Grid.Row="1" Padding="5" CornerRadius="0,0,3,3">
+                                <TextBlock x:Name="TbViews" TextWrapping="Wrap" Text="[Views_Count]" Foreground="#FFADADAD"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                    <CheckBox x:Name="SelectionCheckBox" FlowDirection="LeftToRight" IsChecked="{Binding IsSelected, Mode=TwoWay, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}" Background="#FF294086" ToolTip="Selected" Focusable="False" Foreground="White" BorderBrush="#FF99A9FF" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <!-- checkbox anchored to the right column (bottom-right) -->
+                </Grid>
+            </Border>
+        </Border>
+    </Grid>
+</UserControl>
+
+
+
+
+
