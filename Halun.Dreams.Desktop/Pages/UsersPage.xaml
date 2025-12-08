@@ -64,7 +64,7 @@
                 <ScrollViewer x:Name="Scroller" Style="{StaticResource ModernVsScrollViewer}"
                     VerticalScrollBarVisibility="Auto"
                     HorizontalScrollBarVisibility="Disabled">
-                    <StackPanel x:Name="PanelUsers" />
+                    <WrapPanel x:Name="PanelUsers" />
                 </ScrollViewer>
             </Grid>
 

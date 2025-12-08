@@ -1,14 +1,43 @@
-﻿using System.Configuration;
+﻿using Halun.Dreams.Desktop.Windows;
+using Halun.Dreams.Net;
+using System.Configuration;
 using System.Data;
+using System.Diagnostics;
 using System.Windows;
 
 namespace Halun.Dreams.Desktop
 {
-    /// <summary>
-    /// Interaction logic for App.xaml
-    /// </summary>
     public partial class App : Application
     {
-    }
+        public App()
+        {
+         //   FilesAssemblyResolver.Initialize();
+        }
 
+        private void Application_Startup(object sender, StartupEventArgs e)
+        {
+          //  base.OnStartup(e);
+
+            var client = new DreamsClient();
+
+            MainWindow = new MainWindow(client);
+
+            var login = new LoginWindow(client);
+            bool ok = login.ShowDialog() == true;
+
+            if (!ok)
+            {
+                Application.Current.Shutdown();
+                return;
+            }
+
+            (MainWindow as MainWindow).Init();
+            MainWindow.Show();
+        }
+
+        public static bool IsDebug() => Debugger.IsAttached;
+
+        public static string defaultusername => "";
+        public static string defaultpassword => "";
+    }
 }

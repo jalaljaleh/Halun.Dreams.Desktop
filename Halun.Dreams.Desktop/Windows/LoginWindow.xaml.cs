@@ -1,4 +1,4 @@
-﻿using Halun.Dreams.Desktop.Net;
+﻿using Halun.Dreams.Net;
 using System;
 using System.Threading.Tasks;
 using System.Windows;
@@ -14,9 +14,9 @@ namespace Halun.Dreams.Desktop.Windows
             Auth,
             Lock
         }
-        private readonly JalehClient _client;
+        private readonly DreamsClient _client;
         private readonly LoginType _loginType;
-        public LoginWindow(JalehClient client, LoginType type = LoginType.Auth)
+        public LoginWindow(DreamsClient client, LoginType type = LoginType.Auth)
         {
             InitializeComponent();
             _client = client;

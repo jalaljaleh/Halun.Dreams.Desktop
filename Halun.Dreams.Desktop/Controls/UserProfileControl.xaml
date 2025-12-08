@@ -5,8 +5,8 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
     mc:Ignorable="av" 
     x:Class="Halun.Dreams.Desktop.Controls.UserProfileControl" 
-    av:DesignWidth="812.868" 
-    Margin="10,5,10,5"
+    av:DesignWidth="348.481" 
+    Margin="10,5,10,5" av:DesignHeight="298.938" MaxWidth="350" 
     >
 
     <UserControl.Resources>
@@ -26,11 +26,8 @@
     </UserControl.Resources>
 
     <!-- ===================== ROOT ===================== -->
-    <Border
-            BorderBrush="#FF4E4E4E"
-            BorderThickness="2"
-            Margin="0 0 0 0"
-            Padding="0" Background="#FF141417">
+    <Border x:Name="BorderMain" CornerRadius="4,4,4,4" 
+                    Padding="10" Margin="2,2,2,5" BorderBrush="#FF2F2F2F" Background="#FF151515" BorderThickness="2,2,2,2">
         <Border.Effect>
             <DropShadowEffect x:Name="MainShadow" Color="#000000" BlurRadius="12" ShadowDepth="4" Opacity="0"/>
         </Border.Effect>
@@ -49,65 +46,53 @@
             </EventTrigger>
         </Border.Triggers>
 
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
 
-        <StackPanel>
-
-
-            <!-- ===================== HEADER ROW ===================== -->
-            <Border x:Name="BorderMain" CornerRadius="0,0,0,0" 
-                    Padding="10">
-
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-
-
-                    <!-- اطلاعات سمت چپ -->
-                    <StackPanel>
-                        <TextBlock x:Name="TxtDisplayName"
-                                   Text="[DisplayName]"
-                                   FontSize="17"
-                                   Foreground="#FFFFFF"
-                                   Margin="30,10,0,0" HorizontalAlignment="Left" FontWeight="Bold"/>
-
-                        <StackPanel Orientation="Horizontal" Margin="5
-                                    ">
-                            <StackPanel x:Name="PanelUsername" Orientation="Horizontal">
-                                <TextBlock Text=" 🔆 Username " Margin="10 0 4 0" Foreground="#FFFFCF4A"/>
-                                <TextBlock x:Name="TxtUsername" Foreground="White" FontWeight="Bold"/>
-                            </StackPanel>
+            <!-- اطلاعات سمت چپ -->
+            <StackPanel x:Name="panelInfo" Margin="0,10,0,81" Orientation="Vertical">
+                <Border x:Name="borderAvatar" Width="120" Height="120"
+                    CornerRadius="60"
+                    Background="#222226"
+                    BorderBrush="Black"
+                    BorderThickness="2" 
+                        >
 
 
-                        </StackPanel>
+                    <TextBlock Text="👤"
+                        FontSize="60"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center" Foreground="#FF584C7D"/>
+                </Border>
+                <TextBlock x:Name="TxtDisplayName"
+                    Text="[DisplayName]"
+                    FontSize="17"
+                    Foreground="#FFFFFF" FontWeight="Bold" TextAlignment="Center" Width="320" Margin="0,10,0,0"/>
+                <StackPanel x:Name="PanelUsername" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,0">
+                    <TextBlock Text=" 🔆 Username " Margin="10 0 4 0" Foreground="#FFFFCF4A" TextAlignment="Center"/>
+                    <TextBlock x:Name="TxtUsername" Foreground="White" FontWeight="Bold" TextAlignment="Center"/>
+                </StackPanel>
 
+            </StackPanel>
+            <StackPanel x:Name="panelButtons" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+
+
+                <Button Visibility="Visible" Padding="5" x:Name="BtnPosts"  Style="{StaticResource ModernSoftButton}" BorderBrush="{x:Null}" Foreground="{x:Null}" Margin="0,0,10,0" Background="{x:Null}" >
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="🔆" FontSize="17" Margin="0 0 5 0" FontWeight="Bold" Foreground="#FFC4A4FF"/>
+                        <TextBlock Text="Public Posts" FontSize="12"  FontWeight="Bold" Foreground="White"/>
                     </StackPanel>
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-
-
-                        <Button Visibility="Visible" Padding="10" x:Name="BtnPosts"  Style="{StaticResource ModernSoftButton}" BorderBrush="{x:Null}" Foreground="{x:Null}" Margin="0,0,10,0" >
-                            <Button.Background>
-                                <SolidColorBrush Opacity="1" Color="#FF1D2738"/>
-                            </Button.Background>
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="🔆" FontSize="17" Margin="0 0 5 0" FontWeight="Bold" Foreground="#FFC4A4FF"/>
-                                <TextBlock Text="Public Posts" FontSize="17"  FontWeight="Bold" Foreground="White"/>
-                            </StackPanel>
-                        </Button>
-                        <Button Visibility="Visible" Padding="10" x:Name="BtnDreams"  Style="{StaticResource ModernSoftButton}" BorderBrush="{x:Null}" Foreground="#FFD59BFF" >
-                            <Button.Background>
-                                <SolidColorBrush Opacity="1" Color="#FF6D5BF1"/>
-                            </Button.Background>
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="💫" FontSize="17"  FontWeight="Bold" Foreground="#FFFFC807" Margin="0 0 5 0"/>
-                                <TextBlock Text="Public Dreams" FontSize="17"  FontWeight="Bold" Foreground="White" Margin="0 0 0 2"/>
-                            </StackPanel>
-                        </Button>
+                </Button>
+                <Button Visibility="Visible" Padding="5" x:Name="BtnDreams"  Style="{StaticResource ModernSoftButton}" BorderBrush="{x:Null}" Foreground="#FFD59BFF" Width="125" Height="7" Background="{x:Null}" >
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="💫" FontSize="17"  Foreground="#FFFFC807" Margin="0 0 5 0"/>
+                        <TextBlock Text="Public Dreams" FontSize="12"   Foreground="White" Margin="0 0 0 2"/>
                     </StackPanel>
-                </Grid>
-            </Border>
-        </StackPanel>
-
+                </Button>
+            </StackPanel>
+        </Grid>
     </Border>
 
 </UserControl>

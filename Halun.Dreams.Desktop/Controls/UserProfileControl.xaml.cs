@@ -12,7 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using Halun.Dreams.Desktop.Net;
+using Halun.Dreams.Net;
 
 namespace Halun.Dreams.Desktop.Controls
 {

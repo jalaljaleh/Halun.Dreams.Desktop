@@ -1,6 +1,7 @@
-﻿using Halun.Dreams.Desktop.Net;
+﻿
 using Halun.Dreams.Desktop.Pages;
 using Halun.Dreams.Desktop.Windows;
+using Halun.Dreams.Net;
 using System;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -11,11 +12,13 @@ namespace Halun.Dreams.Desktop
 {
     public partial class MainWindow : Window
     {
-        private readonly JalehClient _client;
-        public MainWindow(JalehClient client)
+        private readonly DreamsClient _client;
+        public MainWindow(DreamsClient client)
         {
             InitializeComponent();
             this._client = client;
+
+
 
             SizeToContent = SizeToContent.Manual;
             StateChanged += OnStateChanged;
@@ -23,10 +26,10 @@ namespace Halun.Dreams.Desktop
             this.BtnMain.Click += BtnMain_Click;
             this.BtnUsers.Click += BtnUsers_Click;
 
-            BtnPosts.Click += BtnPosts_Click;
-            BtnDreams.Click += BtnDreams_Click;
-            BtnProfile.Click += BtnProfile_Click;
-            BtnLogout.Click += BtnLogout_Click;
+            this.BtnPosts.Click += BtnPosts_Click;
+            this.BtnDreams.Click += BtnDreams_Click;
+            this.BtnProfile.Click += BtnProfile_Click;
+            this.BtnLogout.Click += BtnLogout_Click;
             this.BtnLock.Click += BtnLock_Click;
         }
 
@@ -50,11 +53,12 @@ namespace Halun.Dreams.Desktop
 
         public void Init()
         {
-            if (!App.IsDebug())
-            {
-                this.TbName.Text = _client.Me.FirstName + " " + _client.Me.LastName;
-                this.TbUsername.Text = _client.Me.Email;
-            }
+            //if (!App.IsDebug())
+            //{
+            this.TbName.Text = _client.Me.DisplayName;
+            this.TbUsername.Text = "@" + _client.Me.Username;
+            this.Title = "@" + _client.Me.Username + " - Dashboard";
+            //}
 
 
         }

@@ -1,5 +1,5 @@
 ﻿
-using Halun.Dreams.Desktop.Net;
+using Halun.Dreams.Net;
 using Halun.Dreams.Desktop.Windows;
 using System;
 using System.Windows;
@@ -16,9 +16,9 @@ namespace Halun.Dreams.Desktop.Controls
         public event Action<Dream>? DeleteRequested;
 
         public  Dream _dream;
-        private readonly JalehClient _client;
+        private readonly DreamsClient _client;
         bool isEditable;
-        public DreamControl(JalehClient client, bool isEditable)
+        public DreamControl(DreamsClient client, bool isEditable)
         {
             _client = client;
             this.isEditable = isEditable;

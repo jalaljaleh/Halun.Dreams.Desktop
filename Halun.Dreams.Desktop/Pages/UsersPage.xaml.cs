@@ -1,5 +1,5 @@
 ﻿using Halun.Dreams.Desktop.Controls;
-using Halun.Dreams.Desktop.Net;
+using Halun.Dreams.Net;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,8 +22,8 @@ namespace Halun.Dreams.Desktop.Pages
     /// </summary>
     public partial class UsersPage : Page
     {
-        readonly JalehClient _client;
-        public UsersPage(JalehClient client)
+        readonly DreamsClient _client;
+        public UsersPage(DreamsClient client)
         {
             InitializeComponent();
             _client = client;

@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../Halun.Dreams.Net/Halun.Dreams.Net/Halun.Dreams.Net.csproj" />
   <Project Path="Halun.Dreams.Desktop/Halun.Dreams.Desktop.csproj" />
 </Solution>

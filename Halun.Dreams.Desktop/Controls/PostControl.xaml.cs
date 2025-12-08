@@ -1,8 +1,5 @@
-﻿
-
-
-using Halun.Dreams.Desktop.Net;
-using Halun.Dreams.Desktop.Pages;
+﻿using Halun.Dreams.Desktop.Pages;
+using Halun.Dreams.Net;
 using System;
 using System.Windows;
 using System.Windows.Controls;

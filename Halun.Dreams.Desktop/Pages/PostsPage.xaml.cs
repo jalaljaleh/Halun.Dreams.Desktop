@@ -1,5 +1,5 @@
 ﻿using Halun.Dreams.Desktop.Controls;
-using Halun.Dreams.Desktop.Net;
+using Halun.Dreams.Net;
 using System;
 using System.Collections.ObjectModel;
 using System.Threading;
@@ -13,11 +13,11 @@ namespace Halun.Dreams.Desktop.Pages
 {
     public partial class PostsPage : Page
     {
-        JalehClient _client;
+        DreamsClient _client;
         string _username;
         bool _useAuth;
         public bool is_editAble = false;
-        public PostsPage(string username, JalehClient client, bool useAuth)
+        public PostsPage(string username, DreamsClient client, bool useAuth)
         {
             InitializeComponent();
             _client = client;

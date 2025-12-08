@@ -1,11 +1,83 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
 
-  <PropertyGroup>
-    <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <UseWPF>true</UseWPF>
-  </PropertyGroup>
 
+		<!-- App metadata -->
+		<StartupObject>Halun.Dreams.Desktop.App</StartupObject>
+		<AssemblyName>Halun.Dreams.Desktop</AssemblyName>
+		<RootNamespace>Halun.Dreams.Desktop</RootNamespace>
+		<Title>Dreams</Title>
+		<Product>Dreams</Product>
+		<Company>Halun</Company>
+		<Authors>Mohammed Jalal Jaleh</Authors>
+		<Description>Dreams — a Persian dream interpretation application</Description>
+		<PackageId>Halun.Dreams.Desktop</PackageId>
+		<Version>1.0.0</Version>
+		<FileVersion>1.0.0.0</FileVersion>
+		<AssemblyVersion>1.0.0.0</AssemblyVersion>
+		<NeutralLanguage>fa-IR</NeutralLanguage>
+
+
+		<!-- Icon / manifest -->
+		<ApplicationIcon>eye.ico</ApplicationIcon>
+		<!--<Win32Manifest>app.manifest</Win32Manifest>
+		<ApplicationManifest>app.manifest</ApplicationManifest>-->
+
+
+		<!-- Developer conveniences -->
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<LangVersion>latest</LangVersion>
+		<GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+		<UseWPF>true</UseWPF>
+
+
+		<!-- Platform support hint -->
+		<TargetFramework>net10.0-windows</TargetFramework>
+		
+		
+		<!-- Build / runtime -->
+		<CreateCustomLayout>true</CreateCustomLayout>
+		<OutputType>WinExe</OutputType>
+
+
+		<!-- Build / runtime -->
+		 <!--Required for Self-contained builds--> 
+		<SelfContained>true</SelfContained>
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+		 <!--Optional but recommended--> 
+		<PublishSingleFile>true</PublishSingleFile>
+		<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+		 <!--Include PDB only if needed--> 
+		<DebugType>None</DebugType>
+		 <!--Disable ReadyToRun because WPF prefers JIT--> 
+		<PublishReadyToRun>false</PublishReadyToRun>
+			
+	</PropertyGroup>
+
+
+	<!-- Static assets (icons, manifest) -->
+	<ItemGroup>
+		<Content Include="dreams-logo-nb.ico">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="dreams-logo.ico">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="dreams.ico">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="eye.ico">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<!--<None Include="app.manifest">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>-->
+	</ItemGroup>
+
+	<!-- Project references -->
+	<ItemGroup>
+		<ProjectReference Include="..\..\Halun.Dreams.Net\Halun.Dreams.Net\Halun.Dreams.Net.csproj" />
+	</ItemGroup>
+	
 </Project>

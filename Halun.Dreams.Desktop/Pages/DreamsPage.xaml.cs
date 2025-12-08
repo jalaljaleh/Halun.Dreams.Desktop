@@ -1,5 +1,5 @@
 ﻿using Halun.Dreams.Desktop.Controls;
-using Halun.Dreams.Desktop.Net;
+using Halun.Dreams.Net;
 using Halun.Dreams.Desktop.Windows;
 using System;
 using System.Collections.Generic;
@@ -16,7 +16,7 @@ namespace Halun.Dreams.Desktop.Pages
 {
     public partial class DreamsPage : Page
     {
-        private readonly JalehClient _client;
+        private readonly DreamsClient _client;
         private readonly string _username;
         private readonly bool _useAuth;
         public bool isEditable = true;
@@ -28,7 +28,7 @@ namespace Halun.Dreams.Desktop.Pages
         private readonly System.Windows.Threading.DispatcherTimer _searchDebounceTimer;
 
         // ==========================================================
-        public DreamsPage(string username, JalehClient client, bool useAuth)
+        public DreamsPage(string username, DreamsClient client, bool useAuth)
         {
             InitializeComponent();
 
