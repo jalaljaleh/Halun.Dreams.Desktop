@@ -180,6 +180,7 @@
 
                     <StackPanel DockPanel.Dock="Top" VerticalAlignment="Top" Margin="10,0,0,0">
                         <Button x:Name="BtnMain" Style="{StaticResource NavButton}" Tag="🔆" Content="Main"/>
+                        <Button x:Name="BtnSearch" Style="{StaticResource NavButton}" Tag="🔍" Content="Search"/>
                         <Button x:Name="BtnUsers" Style="{StaticResource NavButton}" Tag="🎭" Content="People"/>
                         <Separator Background="White" Margin="5,5,5,5" BorderThickness="1,1,1,1" BorderBrush="#FF636363"></Separator>
                         <Button x:Name="BtnPosts" Style="{StaticResource NavButton}" Tag="✍" Content="Posts"/>

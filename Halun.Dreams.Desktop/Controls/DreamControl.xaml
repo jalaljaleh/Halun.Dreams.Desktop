@@ -59,88 +59,106 @@
     <!-- ===================== ROOT ===================== -->
     <Border Background="#141417"
             BorderBrush="#FF121212"
-            BorderThickness="1"
-            Margin="0 0 0 0"
-            Padding="0">
+            BorderThickness="1">
 
         <StackPanel>
 
             <!-- ===================== HEADER ROW ===================== -->
-            <Border x:Name="BorderMain" Style="{StaticResource RowHeader}"
-                    MouseLeftButtonUp="ToggleExpand" CornerRadius="0,0,0,0" 
-                    Padding="10">
-                <Border.Background>
-                    <SolidColorBrush Color="Black" Opacity="1"/>
-                </Border.Background>
 
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
 
-                    <!-- اطلاعات سمت چپ -->
-                    <StackPanel>
-                        <TextBlock x:Name="TxtTitle"
-                                   Text="Dream Title"
-                                   FontSize="17"
-                                   FontWeight="Bold"
-                                   Foreground="#FFFFFF"
-                                   Margin="20,0,10,2" HorizontalAlignment="Left"/>
+            <!-- ===================== EXPANDED CONTENT ===================== -->
+            <Grid x:Name="bar">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="104"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Border x:Name="BorderMain" Style="{StaticResource RowHeader}"
+                    MouseLeftButtonUp="ToggleExpand" CornerRadius="0,0,0,0" Grid.Column="1"  >
+                    <Border.Background>
+                        <SolidColorBrush Color="Black" Opacity="1"/>
+                    </Border.Background>
 
-                        <StackPanel Orientation="Horizontal" Margin="12">
+                    <Grid Margin="0,0,85,0">
+                            <!-- دکمه‌ها -->
 
-                            <StackPanel x:Name="Date" Orientation="Horizontal">
-                                <TextBlock Text="📅 at " Margin="0 0 4 0" Foreground="White"/>
-                                <TextBlock x:Name="TxtDate"
-                                           Style="{StaticResource SmallText}"/>
-                            </StackPanel>
 
-                            <StackPanel x:Name="Location" Orientation="Horizontal">
-                                <TextBlock Text="| 📍in " Margin="10 0 4 0" Foreground="#FFFF8787"/>
-                                <TextBlock x:Name="TxtLocation"
-                                           Style="{StaticResource SmallText}"/>
-                            </StackPanel>
-                            <StackPanel x:Name="Imagination" Orientation="Horizontal">
-                                <TextBlock Text="| 🔮 Is Imagination " Margin="10 0 4 0" Foreground="#FFE1EEFF"/>
-                                <TextBlock x:Name="TxtIsImagination"
-         Style="{StaticResource SmallText}"/>
-                            </StackPanel>
-                            
-                            <StackPanel x:Name="Lucidity" Orientation="Horizontal">
-                                <TextBlock Text="| ✨ lucidity" Margin="10 0 4 0" Foreground="#FFB49AFF"/>
-                                <TextBlock x:Name="TxtLucidity"
-                                           Style="{StaticResource SmallText}"/>
-                            </StackPanel>
-                                <StackPanel x:Name="PanelImportance" Orientation="Horizontal">
-                                    <TextBlock Text="| 🔆 Importance" Margin="10 0 4 0" Foreground="#FFFFCF4A"/>
-                                    <TextBlock x:Name="TxtImporatnce"
-                                    Style="{StaticResource SmallText}"/>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- اطلاعات سمت چپ -->
+                            <StackPanel>
+                                <TextBlock x:Name="TxtTitle"
+                                    Text="Dream Title"
+                                    FontSize="17"
+                                    FontWeight="Bold"
+                                    Foreground="#FFFFFF"
+                                    Margin="20,0,10,2" HorizontalAlignment="Left"/>
+
+                                <StackPanel Orientation="Horizontal" Margin="12">
+
+                                    <StackPanel x:Name="Date" Orientation="Horizontal">
+                                        <TextBlock Text="📅 at " Margin="0 0 4 0" Foreground="White"/>
+                                        <TextBlock x:Name="TxtDate"
+                                            Style="{StaticResource SmallText}"/>
+                                    </StackPanel>
+
+                                    <StackPanel x:Name="Location" Orientation="Horizontal">
+                                        <TextBlock Text="| 📍in " Margin="10 0 4 0" Foreground="#FFFF8787"/>
+                                        <TextBlock x:Name="TxtLocation"
+                                            Style="{StaticResource SmallText}"/>
+                                    </StackPanel>
+                                    <StackPanel x:Name="Imagination" Orientation="Horizontal">
+                                        <TextBlock Text="| 🔮 Is Imagination " Margin="10 0 4 0" Foreground="#FFE1EEFF"/>
+                                        <TextBlock x:Name="TxtIsImagination"
+                                            Style="{StaticResource SmallText}"/>
+                                    </StackPanel>
+
+                                    <StackPanel x:Name="Lucidity" Orientation="Horizontal">
+                                        <TextBlock Text="| ✨ lucidity" Margin="10 0 4 0" Foreground="#FFB49AFF"/>
+                                        <TextBlock x:Name="TxtLucidity"
+                                            Style="{StaticResource SmallText}"/>
+                                    </StackPanel>
+                                    <StackPanel x:Name="PanelImportance" Orientation="Horizontal">
+                                        <TextBlock Text="| 🔆 Importance" Margin="10 0 4 0" Foreground="#FFFFCF4A"/>
+                                        <TextBlock x:Name="TxtImporatnce"
+                                            Style="{StaticResource SmallText}"/>
+                                    </StackPanel>
+                                    <StackPanel x:Name="occurred" Orientation="Horizontal">
+                                        <TextBlock Text="|⚡Occurred " Margin="10 0 4 0" Foreground="#FFFFB683"/>
+                                        <TextBlock x:Name="TxtIsOccurred"
+                                            Style="{StaticResource SmallText}"/>
+                                    </StackPanel>
+
                                 </StackPanel>
-                            <StackPanel x:Name="occurred" Orientation="Horizontal">
-                                <TextBlock Text="|⚡Occurred " Margin="10 0 4 0" Foreground="#FFFFB683"/>
-                                <TextBlock x:Name="TxtIsOccurred"
-                                    Style="{StaticResource SmallText}"/>
+
                             </StackPanel>
+                            <Button Visibility="Visible" x:Name="BtnSpoiler"  Style="{StaticResource ModernSoftButton.Compact}" BorderBrush="{x:Null}" Foreground="#FFD59BFF" HorizontalContentAlignment="Left" Padding="0,0,0,0" >
+                                <Button.Background>
+                                    <SolidColorBrush Color="Black" Opacity="0.01"/>
+                                </Button.Background>
+                                <TextBlock Text="👁️‍🗨️"  FontSize="20"  FontWeight="Bold" Foreground="#FFA593FF" VerticalAlignment="Top" Margin="0,0,0,30" HorizontalAlignment="Left" Padding="40,0,0,0"/>
+                            </Button>
+                            <Button Visibility="Visible" Padding="10" x:Name="BtnLock"  Style="{StaticResource ModernSoftButton}" BorderBrush="{x:Null}" Foreground="#FFD59BFF" HorizontalAlignment="Right" VerticalAlignment="Bottom" >
+                                <Button.Background>
+                                    <SolidColorBrush Color="Black" Opacity="0.01"/>
+                                </Button.Background>
+                                <TextBlock x:Name="BtnLockLabel" Text="🔒" FontSize="17"  FontWeight="Bold" Foreground="#FFA593FF" Margin="0 0 0 2"/>
+                            </Button>
 
-                        </StackPanel>
+                        </Grid>
+                </Border>
+                        <Grid Grid.Column="0" x:Name="panelInfo" >
+                            <TextBlock x:Name="TxtDisplayName"
+                                Text="[DisplayName]"
+                                Foreground="#FFC7B5FF" TextAlignment="Center" FontSize="12" FontWeight="Bold" VerticalAlignment="Bottom" Margin="0,0,0,10"/>
+                            <TextBlock Text="👤"
+                                FontSize="50" Foreground="#FF584C7D" TextAlignment="Center"/>
 
-                    </StackPanel>
-                    <Button Visibility="Visible" x:Name="BtnSpoiler"  Style="{StaticResource ModernSoftButton.Compact}" BorderBrush="{x:Null}" Foreground="#FFD59BFF" HorizontalContentAlignment="Left" Padding="0,0,0,0" >
-                        <Button.Background>
-                            <SolidColorBrush Color="Black" Opacity="0.01"/>
-                        </Button.Background>
-                        <TextBlock Text="👁️‍🗨️"  FontSize="20"  FontWeight="Bold" Foreground="#FFA593FF" VerticalAlignment="Top" Margin="0,0,0,30" HorizontalAlignment="Left" Padding="40,0,0,0"/>
-                    </Button>
-                    <Button Visibility="Visible" Padding="10" x:Name="BtnLock"  Style="{StaticResource ModernSoftButton}" BorderBrush="{x:Null}" Foreground="#FFD59BFF" HorizontalAlignment="Right" VerticalAlignment="Bottom" >
-                        <Button.Background>
-                            <SolidColorBrush Color="Black" Opacity="0.01"/>
-                        </Button.Background>
-                        <TextBlock x:Name="BtnLockLabel" Text="🔒" FontSize="17"  FontWeight="Bold" Foreground="#FFA593FF" Margin="0 0 0 2"/>
-                    </Button>
+                        </Grid>
 
-                    <!-- دکمه‌ها -->
-                </Grid>
-            </Border>
+
+            </Grid>
 
 
             <!-- ===================== EXPANDED CONTENT ===================== -->

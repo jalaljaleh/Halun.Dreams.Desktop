@@ -24,6 +24,7 @@ namespace Halun.Dreams.Desktop
             StateChanged += OnStateChanged;
 
             this.BtnMain.Click += BtnMain_Click;
+            this.BtnSearch.Click += BtnSearch_Click;
             this.BtnUsers.Click += BtnUsers_Click;
 
             this.BtnPosts.Click += BtnPosts_Click;
@@ -32,7 +33,15 @@ namespace Halun.Dreams.Desktop
             this.BtnLogout.Click += BtnLogout_Click;
             this.BtnLock.Click += BtnLock_Click;
         }
+        private DreamsPage searchDreamsPage;
 
+        private void BtnSearch_Click(object sender, RoutedEventArgs e)
+        {
+            if (searchDreamsPage is null)
+                searchDreamsPage = new Pages.DreamsPage("global", _client, false);
+
+            View.Content = searchDreamsPage;
+        }
 
         private void BtnLock_Click(object sender, RoutedEventArgs e)
         {

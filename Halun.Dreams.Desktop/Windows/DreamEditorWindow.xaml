@@ -10,7 +10,7 @@
     Background="#0F0F10"
     Foreground="#E5E5E7"
     FontFamily="Segoe UI"
-    Icon="/halun.ico"
+    Icon="/eye.ico"
     WindowStyle="ThreeDBorderWindow" av:DesignWidth="1091.77">
 
     <Border  BorderBrush="#2A2A2E" BorderThickness="1" CornerRadius="0">

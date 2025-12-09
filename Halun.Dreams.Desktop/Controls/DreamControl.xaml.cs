@@ -15,7 +15,7 @@ namespace Halun.Dreams.Desktop.Controls
         public event Action<Dream>? EditRequested;
         public event Action<Dream>? DeleteRequested;
 
-        public  Dream _dream;
+        public Dream _dream;
         private readonly DreamsClient _client;
         bool isEditable;
         public DreamControl(DreamsClient client, bool isEditable)
@@ -25,7 +25,7 @@ namespace Halun.Dreams.Desktop.Controls
 
             InitializeComponent();
 
-            if(isEditable is false)
+            if (isEditable is false)
             {
                 this.BtnDelete.Visibility = Visibility.Collapsed;
                 this.BtnEdit.Visibility = Visibility.Collapsed;
@@ -56,6 +56,7 @@ namespace Halun.Dreams.Desktop.Controls
             content += "\nOpinion: " + _dream.Opinion;
             content += "\nIs_Imagination: " + _dream.IsImagination;
             content += "\nImportance: " + _dream.Importance;
+
 
 
             Clipboard.SetText(content);
@@ -131,7 +132,14 @@ namespace Halun.Dreams.Desktop.Controls
             ApplyLock(_dream.IsLocked == 1);
 
             ApplySpoiler(_dream.IsSpoiler == 1);
+            
             TxtTitle.Text = string.IsNullOrWhiteSpace(_dream.Title) ? "[Untitled]" : _dream.Title;
+
+            // owner profile
+            if (_dream.Owner is null)
+                TxtDisplayName.Text = _client.Me.Username;
+            else
+                TxtDisplayName.Text = _dream.Owner.Username;
 
             // BODY
             if (string.IsNullOrWhiteSpace(_dream.Body))

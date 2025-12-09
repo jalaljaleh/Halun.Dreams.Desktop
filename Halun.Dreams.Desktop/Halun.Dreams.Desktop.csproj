@@ -43,15 +43,18 @@
 
 		<!-- Build / runtime -->
 		 <!--Required for Self-contained builds--> 
-		<SelfContained>true</SelfContained>
-		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+		<!--<SelfContained>true</SelfContained>
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>-->
+		
 		 <!--Optional but recommended--> 
-		<PublishSingleFile>true</PublishSingleFile>
-		<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+		<!--<PublishSingleFile>true</PublishSingleFile>
+		<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>-->
+		
 		 <!--Include PDB only if needed--> 
-		<DebugType>None</DebugType>
+		<!--<DebugType>None</DebugType>-->
+		
 		 <!--Disable ReadyToRun because WPF prefers JIT--> 
-		<PublishReadyToRun>false</PublishReadyToRun>
+		<!--<PublishReadyToRun>false</PublishReadyToRun>-->
 			
 	</PropertyGroup>
 
