@@ -200,7 +200,7 @@ namespace Halun.Dreams.Desktop.Pages
         // ==========================================================
         private void ApplySearchFilter()
         {
-            string search = (TbFilterSearch?.Text ?? "").Trim().ToLowerInvariant();
+            string search = (TbFilterSearch?.Text ?? "").ToLowerInvariant();
 
             foreach (var ctrl in PanelDreams.Children.OfType<DreamControl>())
             {
