@@ -7,6 +7,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Reflection.Emit;
+using System.Reflection.Metadata;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using System.Windows;
@@ -51,6 +52,7 @@ namespace Halun.Dreams.Desktop.Pages
             btnCreate.Click += BtnCreate_Click;
             btnRefresh.Click += BtnRefresh_Click;
             btnGoToEnd.Click += BtnGoToEnd_Click;
+            btnCopyAll.Click += BtnCopyAll_Click;
             TbFilterSearch.TextChanged += TbFilterSearch_TextChanged;
 
             _searchDebounceTimer = new System.Windows.Threading.DispatcherTimer
@@ -67,6 +69,25 @@ namespace Halun.Dreams.Desktop.Pages
 
             Refresh();
 
+        }
+
+        private async void BtnCopyAll_Click(object sender, RoutedEventArgs e)
+        {
+            string text = "dreams: \n";
+            foreach (var ctrl in PanelDreams.Children.OfType<DreamControl>().Where(a => a.Visibility == Visibility.Visible))
+            {
+                var d = ctrl._dream;
+                text = $"Id:\n{d.Id}\n";
+                text = $"body:\n{d.Body}\n";
+                text = $"time:\n{d.DateEvent}:{d.DateHour}\n";
+                text = $"\n\n\n";
+            }
+
+            Clipboard.SetText(text);
+
+            this.btnCopyAllLabel.Text = "✔️ Done ";
+            await Task.Delay(2000);
+            this.btnCopyAllLabel.Text = "📄 Copy all";
         }
 
         private async void BtnGoToEnd_Click(object sender, RoutedEventArgs e)
