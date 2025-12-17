@@ -1,10 +1,12 @@
 ﻿using Halun.Dreams.Desktop.Controls;
-using Halun.Dreams.Net;
 using Halun.Dreams.Desktop.Windows;
+using Halun.Dreams.Net;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
+using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using System.Windows;
@@ -16,7 +18,7 @@ namespace Halun.Dreams.Desktop.Pages
 {
     public partial class DreamsPage : Page
     {
-        private readonly DreamsClient _client;
+        private readonly IDreamsClient _client;
         private readonly string _username;
         private readonly bool _useAuth;
         public bool isEditable = true;
@@ -28,7 +30,7 @@ namespace Halun.Dreams.Desktop.Pages
         private readonly System.Windows.Threading.DispatcherTimer _searchDebounceTimer;
 
         // ==========================================================
-        public DreamsPage(string username, DreamsClient client, bool useAuth)
+        public DreamsPage(string username, IDreamsClient client, bool useAuth)
         {
             InitializeComponent();
 
@@ -168,18 +170,38 @@ namespace Halun.Dreams.Desktop.Pages
             }
         }
 
-        // ==========================================================
         private async void BtnCreate_Click(object sender, RoutedEventArgs e)
         {
             var win = new DreamEditorWindow();
-            if (win.ShowDialog() == true)
-            {
-                Dream newDream = win.ResultDream;
-                var saved = await _client.DreamService.CreateAsync(newDream);
+            if (win.ShowDialog() != true) return;
 
-                AddControl(saved, scrollToTop: true);
+            var newDream = win.ResultDream;
+
+            while (true)
+            {
+                try
+                {
+                    var saved = await _client.DreamService.CreateAsync(newDream);
+                    AddControl(saved, scrollToTop: true);
+                    break;
+                }
+                catch (Exception ex)
+                {
+
+                    Debug.WriteLine($"Create failed: {ex.Message}");
+                    var retry = MessageBox.Show(
+                        "Error creating new dream, please try again!",
+                        "Error",
+                        MessageBoxButton.RetryCancel,
+                        MessageBoxImage.Error);
+
+                    if (retry != MessageBoxResult.Retry) break;
+
+                }
             }
+
         }
+
 
         // ==========================================================
         public void AddControls(List<Dream> dreams)

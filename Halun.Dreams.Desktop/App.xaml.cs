@@ -16,9 +16,9 @@ namespace Halun.Dreams.Desktop
 
         private void Application_Startup(object sender, StartupEventArgs e)
         {
-          //  base.OnStartup(e);
+            //  base.OnStartup(e);
 
-            var client = new DreamsClient();
+            IDreamsClient client = new DreamsClient();
 
             MainWindow = new MainWindow(client);
 
@@ -37,7 +37,7 @@ namespace Halun.Dreams.Desktop
 
         public static bool IsDebug() => Debugger.IsAttached;
 
-        public static string defaultusername => "";
+        public static string defaultusername => "jalaljaleh";
         public static string defaultpassword => "";
     }
 }

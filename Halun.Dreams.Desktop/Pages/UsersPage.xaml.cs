@@ -22,8 +22,8 @@ namespace Halun.Dreams.Desktop.Pages
     /// </summary>
     public partial class UsersPage : Page
     {
-        readonly DreamsClient _client;
-        public UsersPage(DreamsClient client)
+        readonly IDreamsClient _client;
+        public UsersPage(IDreamsClient client)
         {
             InitializeComponent();
             _client = client;

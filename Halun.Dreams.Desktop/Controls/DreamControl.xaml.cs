@@ -16,9 +16,9 @@ namespace Halun.Dreams.Desktop.Controls
         public event Action<Dream>? DeleteRequested;
 
         public Dream _dream;
-        private readonly DreamsClient _client;
+        private readonly IDreamsClient _client;
         bool isEditable;
-        public DreamControl(DreamsClient client, bool isEditable)
+        public DreamControl(IDreamsClient client, bool isEditable)
         {
             _client = client;
             this.isEditable = isEditable;

@@ -12,8 +12,8 @@ namespace Halun.Dreams.Desktop
 {
     public partial class MainWindow : Window
     {
-        private readonly DreamsClient _client;
-        public MainWindow(DreamsClient client)
+        private readonly IDreamsClient _client;
+        public MainWindow(IDreamsClient client)
         {
             InitializeComponent();
             this._client = client;

@@ -167,14 +167,24 @@
                 <DockPanel LastChildFill="True" Margin="0">
                     <Border DockPanel.Dock="Top" Background="#FF1F2040" Padding="14" Margin="0,0,0,18" Height="88">
                         <Grid>
-                            <StackPanel Orientation="Vertical">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="68"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" x:Name="borderAvatar" Background="Black" BorderBrush="Black" BorderThickness="2" HorizontalAlignment="Left" Width="60" CornerRadius="3"  >
+                                <TextBlock Text="👤" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#FF584C7D"/>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" Orientation="Vertical">
+
                                 <TextBlock x:Name="TbName" Style="{StaticResource NameBold}" Margin="4" Text="[display_name]" FontSize="18"/>
                                 <TextBlock x:Name="TbUsername" Style="{StaticResource Meta}" Margin="10" Text="[full_name]"/>
                             </StackPanel>
 
                             <Button x:Name="BtnLock" Style="{StaticResource NavButton}" Tag="🔒" Content=""
                                     Background="{x:Null}" Foreground="DarkGray"
-                                    Height="36" HorizontalAlignment="Right" Width="49" Margin="0,15,0,9"/>
+                                    Height="NaN" HorizontalAlignment="Right" Width="49" Margin="0,15,0,9" Grid.Column="1"/>
                         </Grid>
                     </Border>
 

@@ -14,9 +14,9 @@ namespace Halun.Dreams.Desktop.Windows
             Auth,
             Lock
         }
-        private readonly DreamsClient _client;
+        private readonly IDreamsClient _client;
         private readonly LoginType _loginType;
-        public LoginWindow(DreamsClient client, LoginType type = LoginType.Auth)
+        public LoginWindow(IDreamsClient client, LoginType type = LoginType.Auth)
         {
             InitializeComponent();
             _client = client;

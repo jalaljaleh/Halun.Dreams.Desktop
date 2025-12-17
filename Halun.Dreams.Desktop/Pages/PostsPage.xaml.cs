@@ -13,11 +13,11 @@ namespace Halun.Dreams.Desktop.Pages
 {
     public partial class PostsPage : Page
     {
-        DreamsClient _client;
+        IDreamsClient _client;
         string _username;
         bool _useAuth;
         public bool is_editAble = false;
-        public PostsPage(string username, DreamsClient client, bool useAuth)
+        public PostsPage(string username, IDreamsClient client, bool useAuth)
         {
             InitializeComponent();
             _client = client;
