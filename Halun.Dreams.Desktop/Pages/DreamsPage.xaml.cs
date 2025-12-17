@@ -50,7 +50,7 @@ namespace Halun.Dreams.Desktop.Pages
 
             btnCreate.Click += BtnCreate_Click;
             btnRefresh.Click += BtnRefresh_Click;
-
+            btnGoToEnd.Click += BtnGoToEnd_Click;
             TbFilterSearch.TextChanged += TbFilterSearch_TextChanged;
 
             _searchDebounceTimer = new System.Windows.Threading.DispatcherTimer
@@ -66,6 +66,32 @@ namespace Halun.Dreams.Desktop.Pages
             Scroller.ScrollChanged += Scroller_ScrollChanged;
 
             Refresh();
+
+        }
+
+        private async void BtnGoToEnd_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Scroller.ScrollChanged -= Scroller_ScrollChanged;
+
+                do
+                {
+                    await LoadNextPage();
+                    Scroller.ScrollToEnd();
+                    await Task.Delay(200);
+
+                } while (_hasMore);
+            }
+            catch
+            {
+
+            }
+            finally
+            {
+                Scroller.ScrollChanged += Scroller_ScrollChanged;
+
+            }
 
         }
 
@@ -107,7 +133,6 @@ namespace Halun.Dreams.Desktop.Pages
 
                 var dreams = result.Data;
 
-                // if returned less than 50 items, it means its the latest page
                 if (dreams.Count < PageSize)
                     _hasMore = false;
 
