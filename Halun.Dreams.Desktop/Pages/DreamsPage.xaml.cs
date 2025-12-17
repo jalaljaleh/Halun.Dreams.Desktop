@@ -77,10 +77,11 @@ namespace Halun.Dreams.Desktop.Pages
             foreach (var ctrl in PanelDreams.Children.OfType<DreamControl>().Where(a => a.Visibility == Visibility.Visible))
             {
                 var d = ctrl._dream;
-                text = $"Id:\n{d.Id}\n";
-                text = $"body:\n{d.Body}\n";
-                text = $"time:\n{d.DateEvent}:{d.DateHour}\n";
-                text = $"\n\n\n";
+
+                text += $"Id:\n{d.Id}\n";
+                text += $"body:\n{d.Body}\n";
+                text += $"time:\n{d.DateEvent}:{d.DateHour}\n";
+                text += $"\n\n\n";
             }
 
             Clipboard.SetText(text);
