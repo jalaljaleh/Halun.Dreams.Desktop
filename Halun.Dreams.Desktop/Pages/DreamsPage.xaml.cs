@@ -95,11 +95,15 @@ namespace Halun.Dreams.Desktop.Pages
         {
             try
             {
+                GridMain.IsEnabled = false;
                 Scroller.ScrollChanged -= Scroller_ScrollChanged;
 
                 do
                 {
-                    await LoadNextPage();
+                    var res = await LoadNextPage();
+                    if (res is false)
+                        break;
+
                     Scroller.ScrollToEnd();
                     await Task.Delay(200);
 
@@ -112,7 +116,7 @@ namespace Halun.Dreams.Desktop.Pages
             finally
             {
                 Scroller.ScrollChanged += Scroller_ScrollChanged;
-
+                GridMain.IsEnabled = true;
             }
 
         }
@@ -137,10 +141,10 @@ namespace Halun.Dreams.Desktop.Pages
             FontSize = 20,
             Foreground = new SolidColorBrush(Color.FromRgb(255, 100, 100))
         };
-        private async Task LoadNextPage()
+        private async Task<bool> LoadNextPage()
         {
             if (_isLoading || !_hasMore)
-                return;
+                return true;
 
             _isLoading = true;
 
@@ -169,11 +173,13 @@ namespace Halun.Dreams.Desktop.Pages
             {
                 if (!PanelDreams.Children.OfType<TextBlock>().Any())
                     PanelDreams.Children.Add(_error);
+                return false;
             }
             finally
             {
                 _isLoading = false;
             }
+            return true;
         }
 
         // ==========================================================
@@ -211,6 +217,9 @@ namespace Halun.Dreams.Desktop.Pages
                     (!string.IsNullOrEmpty(d.Purpose) && d.Purpose.ToLower().Contains(search)) ||
                     (!string.IsNullOrEmpty(d.Cause) && d.Cause.ToLower().Contains(search)) ||
                     (!string.IsNullOrEmpty(d.Location) && d.Location.ToLower().Contains(search)) ||
+                    (!string.IsNullOrEmpty(d.DateEvent) && d.DateEvent.ToLower().Contains(search)) ||
+                    (!string.IsNullOrEmpty(d.People) && d.People.ToLower().Contains(search)) ||
+                    (!string.IsNullOrEmpty(d.DateHour) && d.DateHour.ToLower().Contains(search)) ||
                     (!string.IsNullOrEmpty(d.Interpretation) && d.Interpretation.ToLower().Contains(search));
 
                 ctrl.Visibility = match ? Visibility.Visible : Visibility.Collapsed;
