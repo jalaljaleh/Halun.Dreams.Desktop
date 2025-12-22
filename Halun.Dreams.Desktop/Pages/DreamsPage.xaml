@@ -38,9 +38,7 @@
 
                         <Grid x:Name="panelSearch">
 
-                            <TextBlock Text="Searching " Foreground="#FFB59EFF" TextAlignment="Center" Padding="8,10,8,0" Height="41" HorizontalAlignment="Left" />
-
-
+                            <TextBlock x:Name="LabelSearch" Text="Searching " Foreground="White" TextAlignment="Center" Padding="8,10,8,0" Height="41" HorizontalAlignment="Left" FontWeight="Bold" />
                             <TextBox  x:Name="TbFilterSearch" BorderBrush="#33333A"  Foreground="White" ToolTip="Search title or body .." HorizontalContentAlignment="Center" VerticalContentAlignment="Center" AutomationProperties.HelpText="Search title or body .." TextAlignment="Center" Height="37" MinWidth="100">
                                 <TextBox.Background>
                                     <SolidColorBrush Color="#FF1D1D22" Opacity="0.7"/>
@@ -80,6 +78,7 @@
                     HorizontalScrollBarVisibility="Disabled">
                     <StackPanel x:Name="PanelDreams" />
                 </ScrollViewer>
+
             </Grid>
 
         </Grid>

@@ -11,7 +11,7 @@ namespace Halun.Dreams.Desktop
     {
         public App()
         {
-         //   FilesAssemblyResolver.Initialize();
+            //   FilesAssemblyResolver.Initialize();
         }
 
         private void Application_Startup(object sender, StartupEventArgs e)
@@ -32,6 +32,7 @@ namespace Halun.Dreams.Desktop
             }
 
             (MainWindow as MainWindow).Init();
+            MainWindow.WindowState = WindowState.Maximized;
             MainWindow.Show();
         }
 
