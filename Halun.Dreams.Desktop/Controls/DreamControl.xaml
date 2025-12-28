@@ -174,7 +174,7 @@
 
             <!-- ===================== EXPANDED CONTENT ===================== -->
             <Border x:Name="ExpandedPanel"
-                    MaxHeight="800"
+                    MaxHeight="0"
                     Style="{StaticResource ExpandBody}"
                     ClipToBounds="True" CornerRadius="0,0,0,0" >
 

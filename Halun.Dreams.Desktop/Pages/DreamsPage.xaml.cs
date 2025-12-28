@@ -180,7 +180,11 @@ namespace Halun.Dreams.Desktop.Pages
                    Contains(d.DateEvent, q) ||
                    Contains(d.Purpose, q) ||
                    Contains(d.Location, q) ||
-                   Contains(d.DateHour, q);
+                   Contains(d.DateHour, q) ||
+
+                   Contains(c.TxtCreatedTimeRelative.Text, q) ||
+
+                   Contains(d.IsOccurred.ToString(), q);
 
                 c.Visibility = match ? Visibility.Visible : Visibility.Collapsed;
             }
