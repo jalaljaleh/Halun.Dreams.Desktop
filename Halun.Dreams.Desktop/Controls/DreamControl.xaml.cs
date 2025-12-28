@@ -236,7 +236,7 @@ namespace Halun.Dreams.Desktop.Controls
                 try
                 {
                     TxtCreatedTimeRelative.FlowDirection = FlowDirection.RightToLeft;
-                    TxtCreatedTimeRelative.Text =  DateConverter.DiffPersian(_dream.DateEvent, DateConverter.NowToPersianDate()).ToRelativeString();
+                    TxtCreatedTimeRelative.Text = DateConverter.DiffPersian(_dream.DateEvent, DateConverter.NowToPersianDate()).ToRelativeString();
                 }
                 catch
                 {
@@ -272,8 +272,29 @@ namespace Halun.Dreams.Desktop.Controls
                 TxtLucidity.Text = $"Lucidity: {_dream.Lucidity}";
 
             // IS_OCCURRED
-            string DateOccurred = (string.IsNullOrWhiteSpace(_dream.DateOccurred) ? "" : _dream.DateOccurred);
-            TxtIsOccurred.Text = (_dream.IsOccurred == 1) ? $"Occurred {DateOccurred}" : "Not Yet !";
+            if (_dream.IsOccurred == 1)
+            {
+                if (!string.IsNullOrWhiteSpace(_dream.DateEvent) || !string.IsNullOrWhiteSpace(_dream.DateOccurred))
+                {
+                    try
+                    {
+                        var ageShamsi = DateConverter.DiffPersian(_dream.DateEvent, _dream.DateOccurred).ToRelativeString("بعد");
+
+                        var ageHijri = DateConverter.DiffHijri(_dream.DateEvent, _dream.DateOccurred).ToRelativeString("بعد");
+
+                        TxtIsOccurred.Text = $"قمری: {ageHijri} | شمسی: {ageShamsi}";
+                    }
+                    catch
+                    {
+                        TxtIsOccurred.Text = _dream.DateOccurred + $" err";
+                    }
+                }
+                else TxtIsOccurred.Text = $"Yes";
+
+                TxtIsOccurred.FlowDirection = FlowDirection.RightToLeft;
+            }
+            else
+                TxtIsOccurred.Text = "No";
 
 
 

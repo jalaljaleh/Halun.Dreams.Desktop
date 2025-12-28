@@ -140,10 +140,6 @@
                                             Style="{StaticResource SmallText}"/>
                                 </StackPanel>
 
-                                <StackPanel x:Name="age" Orientation="Horizontal">
-                                    <TextBlock Text="| 🦀 Age " Margin="10 0 4 0" Foreground="#FF83FFE0"/>
-                                    <TextBlock x:Name="TxtUserAge" Style="{StaticResource SmallText}"/>
-                                </StackPanel>
 
                             </StackPanel>
 
@@ -187,23 +183,20 @@
 
                     <StackPanel x:Name="PanelContent">
 
+
+                        <StackPanel x:Name="age" Orientation="Horizontal">
+                            <TextBlock Text=" 🦀 Age " Margin="10 0 4 0" Foreground="#FF83FFE0"/>
+                            <TextBlock x:Name="TxtUserAge" Style="{StaticResource SmallText}"/>
+                        </StackPanel>
+
                         <!-- BODY -->
                         <StackPanel x:Name="PanelBody" Margin="10">
-                            <TextBlock Text="Dream"
-                                FontWeight="SemiBold"
-                                Foreground="#FFA9A9FF"/>
-                            <TextBlock x:Name="TxtBody"
-                                TextWrapping="Wrap"
-                                Foreground="#C8C8CC"
-                                FontSize="14"/>
+                            <TextBlock Text="Dream" FontWeight="SemiBold" Foreground="#FFA9A9FF"/>
+                            <TextBlock x:Name="TxtBody" TextWrapping="Wrap" Foreground="#C8C8CC" FontSize="14"/>
                         </StackPanel>
                         <StackPanel x:Name="PanelInterpretation" Margin="10">
-                            <TextBlock Text="Interpretation"
-                                Foreground="#FFFFB683" FontWeight="Bold"/>
-                            <TextBlock x:Name="TxtInterpretation"
-                                TextWrapping="Wrap"
-                                Foreground="#C8C8CC"
-                                FontSize="14"/>
+                            <TextBlock Text="Interpretation" Foreground="#FFFFB683" FontWeight="Bold"/>
+                            <TextBlock x:Name="TxtInterpretation" TextWrapping="Wrap" Foreground="#C8C8CC"  FontSize="14"/>
                         </StackPanel>
                         <StackPanel x:Name="PanelForeshadowing" Margin="10">
                             <TextBlock Text="Foreshadowing"
@@ -267,12 +260,12 @@
                                 Foreground="#C8C8CC"
                                 FontSize="14"/>
                         </StackPanel>
-                        <Grid x:Name="PanelActions">
+                        <Grid x:Name="PanelActions" Height="40">
 
                             <Button x:Name="BtnCopy"
                                 Style="{StaticResource ModernSoftButton.Compact}"
                                 Background="#FF5959D6"
-                                BorderBrush="#3A3A40"
+                                BorderBrush="{x:Null}"
                                 Cursor="Hand" Foreground="{x:Null}" HorizontalAlignment="Left" MinWidth="100">
                                 <TextBlock x:Name="BtnCopyLabel" Text="Copy"
                                     FontSize="15"
@@ -283,9 +276,9 @@
                             <Button x:Name="BtnEdit"
                                 Style="{StaticResource ModernSoftButton.Compact}"
                                 Background="#1D1D22"
-                                BorderBrush="#3A3A40"
+                                BorderBrush="{x:Null}"
                                 Cursor="Hand"
-                                Click="BtnEdit_Click" HorizontalAlignment="Right" Margin="0,0,80,0" MinWidth="114">
+                                Click="BtnEdit_Click" HorizontalAlignment="Right" Margin="0,0,85,0" MinWidth="114" Width="149">
                                 <TextBlock Text="Edit"
                                     FontSize="15"
                                     VerticalAlignment="Center"
@@ -295,9 +288,9 @@
                             <Button x:Name="BtnDelete"
                                 Style="{StaticResource ModernSoftButton.Compact}"
                                 Background="#FF7D1D1D"
-                                BorderBrush="#3A3A40"
+                                BorderBrush="{x:Null}"
                                 Cursor="Hand"
-                                Click="BtnDelete_Click" HorizontalAlignment="Right" MinWidth="72">
+                                Click="BtnDelete_Click" HorizontalAlignment="Right" MinWidth="72" Width="80">
                                 <TextBlock Text="Delete"
                                     FontSize="15"
                                     VerticalAlignment="Center"

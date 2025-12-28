@@ -139,7 +139,7 @@ namespace Halun.Dreams.Desktop.Helpers
         // Relative string
         // =========================
 
-        public static string ToRelativeString(this DateDifference diff)
+        public static string ToRelativeString(this DateDifference diff, string perfix = "پیش")
         {
             if (diff.Years == 0 && diff.Months == 0 && diff.Days == 0)
                 return "همین الان";
@@ -157,7 +157,7 @@ namespace Halun.Dreams.Desktop.Helpers
                 sb.Append($"{diff.Days} روز");
             }
 
-            return sb + " پیش";
+            return sb + " " + perfix;
         }
     }
 }
