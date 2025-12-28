@@ -174,7 +174,7 @@
 
             <!-- ===================== EXPANDED CONTENT ===================== -->
             <Border x:Name="ExpandedPanel"
-                    MaxHeight="0"
+                    MaxHeight="800"
                     Style="{StaticResource ExpandBody}"
                     ClipToBounds="True" CornerRadius="0,0,0,0" >
 
@@ -185,18 +185,18 @@
 
 
                         <StackPanel x:Name="age" Orientation="Horizontal">
-                            <TextBlock Text=" 🦀 Age " Margin="10 0 4 0" Foreground="#FF83FFE0"/>
-                            <TextBlock x:Name="TxtUserAge" Style="{StaticResource SmallText}"/>
+                            <TextBlock Text=" 🦀 سن شما هنگام روئیت: " Margin="10 0 4 0" Foreground="#FFC4B0FC"/>
+                            <TextBlock x:Name="TxtUserAge"  Margin="20 0 0 0" Style="{StaticResource SmallText}"/>
                         </StackPanel>
 
                         <!-- BODY -->
                         <StackPanel x:Name="PanelBody" Margin="10">
                             <TextBlock Text="Dream" FontWeight="SemiBold" Foreground="#FFA9A9FF"/>
-                            <TextBlock x:Name="TxtBody" TextWrapping="Wrap" Foreground="#C8C8CC" FontSize="14"/>
+                            <TextBlock x:Name="TxtBody" TextWrapping="Wrap" Foreground="#C8C8CC" FontSize="15"/>
                         </StackPanel>
                         <StackPanel x:Name="PanelInterpretation" Margin="10">
                             <TextBlock Text="Interpretation" Foreground="#FFFFB683" FontWeight="Bold"/>
-                            <TextBlock x:Name="TxtInterpretation" TextWrapping="Wrap" Foreground="#C8C8CC"  FontSize="14"/>
+                            <TextBlock x:Name="TxtInterpretation" TextWrapping="Wrap" Foreground="#FFF8B583"  FontSize="14"/>
                         </StackPanel>
                         <StackPanel x:Name="PanelForeshadowing" Margin="10">
                             <TextBlock Text="Foreshadowing"
@@ -254,10 +254,10 @@
                         <StackPanel x:Name="PanelPeople" Margin="10">
                             <TextBlock Text="People"
                                 FontWeight="SemiBold"
-                                Foreground="#DADAE0"/>
+                                Foreground="#FF8686FF"/>
                             <TextBlock x:Name="TxtPeople"
                                 TextWrapping="Wrap"
-                                Foreground="#C8C8CC"
+                                Foreground="#FF8686FF"
                                 FontSize="14"/>
                         </StackPanel>
                         <Grid x:Name="PanelActions" Height="40">

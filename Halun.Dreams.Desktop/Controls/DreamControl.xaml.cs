@@ -311,7 +311,7 @@ namespace Halun.Dreams.Desktop.Controls
 
                     var ageHijri = DateConverter.DiffHijri(_client.Me.Birthday, _dream.DateEvent);
 
-                    TxtUserAge.Text = $"قمری: {ageHijri} | شمسی: {ageShamsi}";
+                    TxtUserAge.Text = $" 🌘 قمری: {ageHijri}  | ☀️ شمسی: {ageShamsi}";
 
                     TxtUserAge.FlowDirection = FlowDirection.RightToLeft;
                 }
