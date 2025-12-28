@@ -73,7 +73,7 @@
 
                         <Border Padding="5" Margin="0,10,0,0" CornerRadius="3" BorderBrush="#FF8A7EE0" BorderThickness="2,2,2,2">
 
-                            <StackPanel x:Name="Occurred_Input" Height="287" Width="664">
+                            <StackPanel x:Name="Occurred_Input">
                                 <CheckBox Margin="10" x:Name="CheckOccurred"
                                     Content="Foreshadowing Occurred ? |  پیشگویی اتفاق افتاد ؟"
                                     Foreground="#FFD3CDFF" FontWeight="Bold" Background="#FFB290FF" BorderBrush="{x:Null}"/>
@@ -87,7 +87,7 @@
                                     ToolTip="Example: 2025-11-15"/>
                                 <StackPanel>
                                     <TextBlock Padding="5" Text="What Occurred ?  |  چه اتفاقی افتاد ؟" FontWeight="SemiBold"/>
-                                    <TextBox x:Name="InputNarration" AcceptsReturn="True"  Height="110" TextWrapping="Wrap" Background="#FF1E1E3C" BorderBrush="{x:Null}" Foreground="White"  Padding="8"/>
+                                    <TextBox x:Name="InputNarration" AcceptsReturn="True" TextWrapping="Wrap" Background="#FF1E1E3C" BorderBrush="{x:Null}" Foreground="White"  Padding="8" MinHeight="80"/>
                                 </StackPanel>
 
                                 <!-- Purpose -->
