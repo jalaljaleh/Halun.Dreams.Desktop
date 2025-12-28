@@ -79,83 +79,98 @@
                     </Border.Background>
 
                     <Grid Margin="0,0,85,0">
-                            <!-- دکمه‌ها -->
+                        <!-- دکمه‌ها -->
 
 
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition/>
-                            </Grid.ColumnDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
 
-                            <!-- اطلاعات سمت چپ -->
-                            <StackPanel>
+                        <!-- اطلاعات سمت چپ -->
+                        <StackPanel>
+
+                            <StackPanel Orientation="Horizontal">
                                 <TextBlock x:Name="TxtTitle"
-                                    Text="Dream Title"
-                                    FontSize="17"
-                                    FontWeight="Bold"
-                                    Foreground="#FFFFFF"
-                                    Margin="20,0,10,2" HorizontalAlignment="Left"/>
+                                        Text="Dream Title"
+                                        FontSize="17"
+                                        FontWeight="Bold"
+                                        Foreground="#FFFFFF"
+                                    />
+                                <TextBlock x:Name="TxtCreatedTimeRelative"
+                                           Margin="20,0,0,0"
+                                    Text="[ago]"
+                                    FontSize="16"
+                                    Foreground="#FFC6B2FF" FontWeight="DemiBold"
+                                    />
 
-                                <StackPanel Orientation="Horizontal" Margin="12">
+                            </StackPanel>
 
-                                    <StackPanel x:Name="Date" Orientation="Horizontal">
-                                        <TextBlock Text="📅 at " Margin="0 0 4 0" Foreground="White"/>
-                                        <TextBlock x:Name="TxtDate"
-                                            Style="{StaticResource SmallText}"/>
-                                    </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="12">
 
-                                    <StackPanel x:Name="Location" Orientation="Horizontal">
-                                        <TextBlock Text="| 📍in " Margin="10 0 4 0" Foreground="#FFFF8787"/>
-                                        <TextBlock x:Name="TxtLocation"
+                                <StackPanel x:Name="Date" Orientation="Horizontal">
+                                    <TextBlock Text="📅 at " Margin="0 0 4 0" Foreground="White"/>
+                                    <TextBlock x:Name="TxtDate"
                                             Style="{StaticResource SmallText}"/>
-                                    </StackPanel>
-                                    <StackPanel x:Name="Imagination" Orientation="Horizontal">
-                                        <TextBlock Text="| 🔮 Is Imagination " Margin="10 0 4 0" Foreground="#FFE1EEFF"/>
-                                        <TextBlock x:Name="TxtIsImagination"
-                                            Style="{StaticResource SmallText}"/>
-                                    </StackPanel>
+                                </StackPanel>
 
-                                    <StackPanel x:Name="Lucidity" Orientation="Horizontal">
-                                        <TextBlock Text="| ✨ lucidity" Margin="10 0 4 0" Foreground="#FFB49AFF"/>
-                                        <TextBlock x:Name="TxtLucidity"
+                                <StackPanel x:Name="Location" Orientation="Horizontal">
+                                    <TextBlock Text="| 📍in " Margin="10 0 4 0" Foreground="#FFFF8787"/>
+                                    <TextBlock x:Name="TxtLocation"
                                             Style="{StaticResource SmallText}"/>
-                                    </StackPanel>
-                                    <StackPanel x:Name="PanelImportance" Orientation="Horizontal">
-                                        <TextBlock Text="| 🔆 Importance" Margin="10 0 4 0" Foreground="#FFFFCF4A"/>
-                                        <TextBlock x:Name="TxtImporatnce"
+                                </StackPanel>
+                                <StackPanel x:Name="Imagination" Orientation="Horizontal">
+                                    <TextBlock Text="| 🔮 Is Imagination " Margin="10 0 4 0" Foreground="#FFE1EEFF"/>
+                                    <TextBlock x:Name="TxtIsImagination"
                                             Style="{StaticResource SmallText}"/>
-                                    </StackPanel>
-                                    <StackPanel x:Name="occurred" Orientation="Horizontal">
-                                        <TextBlock Text="|⚡Occurred " Margin="10 0 4 0" Foreground="#FFFFB683"/>
-                                        <TextBlock x:Name="TxtIsOccurred"
-                                            Style="{StaticResource SmallText}"/>
-                                    </StackPanel>
+                                </StackPanel>
 
+                                <StackPanel x:Name="Lucidity" Orientation="Horizontal">
+                                    <TextBlock Text="| ✨ lucidity" Margin="10 0 4 0" Foreground="#FFB49AFF"/>
+                                    <TextBlock x:Name="TxtLucidity"
+                                            Style="{StaticResource SmallText}"/>
+                                </StackPanel>
+                                <StackPanel x:Name="PanelImportance" Orientation="Horizontal">
+                                    <TextBlock Text="| 🔆 Importance" Margin="10 0 4 0" Foreground="#FFFFCF4A"/>
+                                    <TextBlock x:Name="TxtImporatnce"
+                                            Style="{StaticResource SmallText}"/>
+                                </StackPanel>
+                                <StackPanel x:Name="occurred" Orientation="Horizontal">
+                                    <TextBlock Text="|⚡Occurred " Margin="10 0 4 0" Foreground="#FFFFB683"/>
+                                    <TextBlock x:Name="TxtIsOccurred"
+                                            Style="{StaticResource SmallText}"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="age" Orientation="Horizontal">
+                                    <TextBlock Text="| 🦀 Age " Margin="10 0 4 0" Foreground="#FF83FFE0"/>
+                                    <TextBlock x:Name="TxtUserAge" Style="{StaticResource SmallText}"/>
                                 </StackPanel>
 
                             </StackPanel>
-                            <Button Visibility="Visible" x:Name="BtnSpoiler"  Style="{StaticResource ModernSoftButton.Compact}" BorderBrush="{x:Null}" Foreground="#FFD59BFF" HorizontalContentAlignment="Left" Padding="0,0,0,0" >
-                                <Button.Background>
-                                    <SolidColorBrush Color="Black" Opacity="0.01"/>
-                                </Button.Background>
-                                <TextBlock Text="👁️‍🗨️"  FontSize="20"  FontWeight="Bold" Foreground="#FFA593FF" VerticalAlignment="Top" Margin="0,0,0,30" HorizontalAlignment="Left" Padding="40,0,0,0"/>
-                            </Button>
-                            <Button Visibility="Visible" Padding="10" x:Name="BtnLock"  Style="{StaticResource ModernSoftButton}" BorderBrush="{x:Null}" Foreground="#FFD59BFF" HorizontalAlignment="Right" VerticalAlignment="Bottom" >
-                                <Button.Background>
-                                    <SolidColorBrush Color="Black" Opacity="0.01"/>
-                                </Button.Background>
-                                <TextBlock x:Name="BtnLockLabel" Text="🔒" FontSize="17"  FontWeight="Bold" Foreground="#FFA593FF" Margin="0 0 0 2"/>
-                            </Button>
 
-                        </Grid>
+                        </StackPanel>
+                        <Button Visibility="Visible" x:Name="BtnSpoiler"  Style="{StaticResource ModernSoftButton.Compact}" BorderBrush="{x:Null}" Foreground="#FFD59BFF" HorizontalContentAlignment="Left" Padding="0,0,0,0" >
+                            <Button.Background>
+                                <SolidColorBrush Color="Black" Opacity="0.01"/>
+                            </Button.Background>
+                            <TextBlock Text="👁️‍🗨️"  FontSize="20"  FontWeight="Bold" Foreground="#FFA593FF" VerticalAlignment="Top" Margin="0,0,0,30" HorizontalAlignment="Left" Padding="40,0,0,0"/>
+                        </Button>
+                        <Button Visibility="Visible" Padding="10" x:Name="BtnLock"  Style="{StaticResource ModernSoftButton}" BorderBrush="{x:Null}" Foreground="#FFD59BFF" HorizontalAlignment="Right" VerticalAlignment="Bottom" >
+                            <Button.Background>
+                                <SolidColorBrush Color="Black" Opacity="0.01"/>
+                            </Button.Background>
+                            <TextBlock x:Name="BtnLockLabel" Text="🔒" FontSize="17"  FontWeight="Bold" Foreground="#FFA593FF" Margin="0 0 0 2"/>
+                        </Button>
+
+                    </Grid>
                 </Border>
-                        <Grid Grid.Column="0" x:Name="panelInfo" >
-                            <TextBlock x:Name="TxtDisplayName"
+                <Grid Grid.Column="0" x:Name="panelInfo" Background="Black" >
+                    <TextBlock x:Name="TxtDisplayName"
                                 Text="[DisplayName]"
                                 Foreground="#FFC7B5FF" TextAlignment="Center" FontSize="12" FontWeight="Bold" VerticalAlignment="Bottom" Margin="0,0,0,10"/>
-                            <TextBlock Text="👤"
+                    <TextBlock Text="👤"
                                 FontSize="50" Foreground="#FF584C7D" TextAlignment="Center"/>
 
-                        </Grid>
+                </Grid>
 
 
             </Grid>

@@ -1,6 +1,7 @@
 ﻿
-using Halun.Dreams.Net;
+using Halun.Dreams.Desktop.Helpers;
 using Halun.Dreams.Desktop.Windows;
+using Halun.Dreams.Net;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -132,7 +133,7 @@ namespace Halun.Dreams.Desktop.Controls
             ApplyLock(_dream.IsLocked == 1);
 
             ApplySpoiler(_dream.IsSpoiler == 1);
-            
+
             TxtTitle.Text = string.IsNullOrWhiteSpace(_dream.Title) ? "[Untitled]" : _dream.Title;
 
             // owner profile
@@ -230,7 +231,23 @@ namespace Halun.Dreams.Desktop.Controls
             else
             {
                 TxtDate.Text = _dream.DateEvent + " : " + (_dream.DateHour ?? "00:00");
+
+
+                try
+                {
+                    TxtCreatedTimeRelative.FlowDirection = FlowDirection.RightToLeft;
+                    TxtCreatedTimeRelative.Text =  DateConverter.DiffPersian(_dream.DateEvent, DateConverter.NowToPersianDate()).ToRelativeString();
+                }
+                catch
+                {
+                    TxtCreatedTimeRelative.Text = "";
+                }
             }
+
+
+
+
+
 
             // LOCATION
             if (string.IsNullOrWhiteSpace(_dream.Location))
@@ -257,6 +274,36 @@ namespace Halun.Dreams.Desktop.Controls
             // IS_OCCURRED
             string DateOccurred = (string.IsNullOrWhiteSpace(_dream.DateOccurred) ? "" : _dream.DateOccurred);
             TxtIsOccurred.Text = (_dream.IsOccurred == 1) ? $"Occurred {DateOccurred}" : "Not Yet !";
+
+
+
+
+
+            // Age
+            if (string.IsNullOrWhiteSpace(_dream.DateEvent) || string.IsNullOrWhiteSpace(_client.Me.Birthday))
+                TxtLocation.Text = "0";
+            else
+            {
+                try
+                {
+                    var ageShamsi = DateConverter.DiffPersian(_client.Me.Birthday, _dream.DateEvent);
+
+                    var ageHijri = DateConverter.DiffHijri(_client.Me.Birthday, _dream.DateEvent);
+
+                    TxtUserAge.Text = $"قمری: {ageHijri} | شمسی: {ageShamsi}";
+
+                    TxtUserAge.FlowDirection = FlowDirection.RightToLeft;
+                }
+                catch
+                {
+                    TxtUserAge.Text = "000";
+
+                }
+            }
+
+
+
+
 
             // OPTIONAL: adjust BorderMain background opacity based on lucidity
             // clamp lucidity-based opacity between 0.08 and 0.95 for visual safety
