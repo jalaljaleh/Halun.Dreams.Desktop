@@ -41,18 +41,6 @@
                     <!-- ==================== LEFT SIDE (Main Content) ==================== -->
                     <StackPanel x:Name="LeftPanel" Grid.Column="0" >
 
-                        <!-- Title -->
-                        <StackPanel>
-                            <TextBlock Padding="5" Text="Title  |  عنوان"
-                                  FontWeight="SemiBold"
-                                  FontSize="14"/>
-                            <TextBox Padding="5" x:Name="InputTitle"
-                                Height="34"
-                                Background="#1D1D22"
-                                BorderBrush="#33333A"
-                                Foreground="White"
-                                />
-                        </StackPanel>
 
                         <!-- Body -->
                         <StackPanel>
@@ -71,98 +59,103 @@
                         </StackPanel>
 
 
-                        <!-- Date -->
+
                         <!-- Interpretation -->
-                        <StackPanel>
-                            <TextBlock Padding="5" Text="Interpretation  | تعبیر  "
-                                  FontWeight="SemiBold"
-                                  FontSize="14"/>
-                            <TextBox x:Name="InputInterpretation"
-                                AcceptsReturn="True"
-                                TextWrapping="Wrap"
-                                Background="#1D1D22"
-                                BorderBrush="#33333A"
-                                Foreground="White"
-                                Padding="8" MinHeight="80"/>
+                        <StackPanel Margin="0,15,0,0">
+                            <TextBlock Padding="5" Text="Interpretation  | تعبیر  " FontWeight="SemiBold"  FontSize="14" Foreground="#FFEC9A48"/>
+                            <TextBox x:Name="InputInterpretation"   AcceptsReturn="True"  TextWrapping="Wrap" Background="#FF1D1D22" BorderBrush="#FF4A4A4D" Foreground="White"  Padding="8" MinHeight="80"/>
                         </StackPanel>
 
-                        <StackPanel x:Name="DateEvent" Orientation="Horizontal">
-                            <StackPanel x:Name="DateEventTime" Height="58">
-                                <TextBlock Padding="5" Text="Date Event  | تاریخ " FontWeight="SemiBold"/>
-                                <TextBox x:Name="InputDateEvent"  Height="32"  Background="#1D1D22"  BorderBrush="#33333A"  Foreground="White"  Padding="6"  ToolTip="Example: 2025-11-15"/>
+                        <StackPanel Margin="0,15,0,0">
+                            <TextBlock Padding="5" Text="Foreshadowing  |  پیشگویی" FontWeight="SemiBold"  FontSize="14" Foreground="#FFAAAAFF"/>
+                            <TextBox x:Name="InputForeshadowing" AcceptsReturn="True"  TextWrapping="Wrap"  Background="#1D1D22"  BorderBrush="#33333A"  Foreground="White"  Padding="8" MinHeight="50"/>
+                        </StackPanel>
+
+                        <Border Padding="5" Margin="0,10,0,0" CornerRadius="3" BorderBrush="#FF8A7EE0" BorderThickness="2,2,2,2">
+
+                            <StackPanel x:Name="Occurred_Input" Height="287" Width="664">
+                                <CheckBox Margin="10" x:Name="CheckOccurred"
+                                    Content="Foreshadowing Occurred ? |  پیشگویی اتفاق افتاد ؟"
+                                    Foreground="#FFD3CDFF" FontWeight="Bold" Background="#FFB290FF" BorderBrush="{x:Null}"/>
+                                <TextBlock Padding="5" Text="Date Occurred  | تاریخ رویداد" FontWeight="SemiBold"/>
+                                <TextBox x:Name="InputDateOccurred"
+                                    Height="32"
+                                    Background="#FF1E1E3C"
+                                    BorderBrush="{x:Null}"
+                                    Foreground="White"
+                                    Padding="6"
+                                    ToolTip="Example: 2025-11-15"/>
+                                <StackPanel>
+                                    <TextBlock Padding="5" Text="What Occurred ?  |  چه اتفاقی افتاد ؟" FontWeight="SemiBold"/>
+                                    <TextBox x:Name="InputNarration" AcceptsReturn="True"  Height="110" TextWrapping="Wrap" Background="#FF1E1E3C" BorderBrush="{x:Null}" Foreground="White"  Padding="8"/>
+                                </StackPanel>
+
+                                <!-- Purpose -->
+                                <StackPanel>
+                                    <TextBlock  Padding="5" Text="Purpose  |  هدف" FontWeight="SemiBold"/>
+                                    <TextBox x:Name="InputPurpose"  Height="32" Background="#FF1E1E3C"  BorderBrush="{x:Null}" Foreground="White" Padding="6"/>
+                                </StackPanel>
                             </StackPanel>
-                            <StackPanel x:Name="DateHour" Margin="10,0,0,0" Height="58">
-                                <TextBlock Padding="5" Text="Date Hour | ساعت" FontWeight="SemiBold"/>
-                                <TextBox x:Name="InputDateHour" Height="32" Background="#1D1D22" BorderBrush="#33333A" Foreground="White" Padding="6" ToolTip="Example: 2025-11-15"/>
-                            </StackPanel>
 
 
-                        </StackPanel>
 
-                        <!-- Location -->
-                        <StackPanel >
-                            <TextBlock Padding="5"  Text="Location | مکان " FontWeight="SemiBold" />
-                            <TextBox x:Name="InputLocation"  Height="32"  Background="#1D1D22"  BorderBrush="#33333A"  Foreground="White" Padding="6"/>
-                        </StackPanel>
 
-                        <StackPanel>
-                            <TextBlock Padding="5" Text="People Names  |   اسامی افراد" FontWeight="SemiBold" FontSize="14"/>
-                            <TextBox x:Name="InputPeople" AcceptsReturn="True"   Height="32"   TextWrapping="Wrap"  Background="#1D1D22"  BorderBrush="#33333A"  Foreground="White"  Padding="8"/>
-                        </StackPanel>
+
+
+
+
+
+                        </Border>
+
+
+
+
+
+
 
 
 
                         <!-- Lucidity -->
 
 
-                        <StackPanel x:Name="Sliders" Orientation="Horizontal">
-                            <StackPanel x:Name="Lucidity">
-                                <TextBlock x:Name="TxtLucidity" Padding="10" Text="Lucidity  | شفافیت " FontWeight="SemiBold"/>
-                                <Slider x:Name="InputLucidity" Style="{StaticResource ModernDarkSlider}"   Minimum="0" Maximum="10"  TickFrequency="1" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True"    SmallChange="1"  LargeChange="1"   IsDirectionReversed="False" TickPlacement="BottomRight" AutoToolTipPlacement="TopLeft"  AutoToolTipPrecision="0" />
-                            </StackPanel>
-                            <StackPanel x:Name="Importance">
-                                <TextBlock x:Name="TxtImportance" Padding="10" Text="Importance  | اهمیت" FontWeight="SemiBold"/>
-                                <Slider x:Name="InputImportance" Style="{StaticResource ModernDarkSlider}"   Minimum="0" Maximum="10"  TickFrequency="1" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True"    SmallChange="1"  LargeChange="1"   IsDirectionReversed="False" TickPlacement="BottomRight" AutoToolTipPlacement="TopLeft"  AutoToolTipPrecision="0" />
-                            </StackPanel>
 
-
-                        </StackPanel>
                     </StackPanel>
 
                     <!-- ==================== RIGHT SIDE (Details) ==================== -->
                     <StackPanel x:Name="RightPanel" Grid.Column="2" >
 
+
+                        <!-- Title -->
+                        <StackPanel>
+                            <TextBlock Padding="5" Text="Title  |  عنوان"  FontWeight="SemiBold"  FontSize="14" Foreground="#FFE7E7FF"/>
+                            <TextBox Padding="5" x:Name="InputTitle"   Height="34"  Background="#1D1D22"   BorderBrush="#33333A"   Foreground="White"  />
+                        </StackPanel>
+
+                        <Grid x:Name="DateEvent" Margin="0,5,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel x:Name="DateEventTime" Grid.Column="0">
+                                <TextBlock Padding="5" Text="Date Event  | تاریخ " FontWeight="SemiBold" Foreground="#FFA0AAFF"/>
+                                <TextBox x:Name="InputDateEvent"  Background="#1D1D22"  BorderBrush="#33333A"  Foreground="White"  Padding="6"  ToolTip="Example: 2025-11-15" Height="32" Margin="0,0,2,0"/>
+                            </StackPanel>
+
+                            <StackPanel x:Name="DateHour" Grid.Column="2">
+                                <TextBlock Padding="5" Text="Date Hour | ساعت" FontWeight="SemiBold" Foreground="#FFB4B4FC"/>
+                                <TextBox x:Name="InputDateHour" Height="32" Background="#1D1D22" BorderBrush="#33333A" Foreground="White" Padding="6" ToolTip="Example: 2025-11-15" Margin="2,0,0,0"/>
+                            </StackPanel>
+                        </Grid>
+
                         <!-- Date -->
 
-                        <StackPanel>
-                            <TextBlock Padding="5" Text="Foreshadowing  |  پیشگویی" FontWeight="SemiBold"  FontSize="14"/>
-                            <TextBox x:Name="InputForeshadowing" AcceptsReturn="True"  TextWrapping="Wrap"  Background="#1D1D22"  BorderBrush="#33333A"  Foreground="White"  Padding="8" MinHeight="50"/>
+                        <!-- Location -->
+                        <StackPanel Margin="0,5,0,0">
+                            <TextBlock Padding="5" Text="Location | مکان " FontWeight="SemiBold" />
+                            <TextBox x:Name="InputLocation"  Height="32"  Background="#1D1D22"  BorderBrush="#33333A"  Foreground="White" Padding="6"/>
                         </StackPanel>
 
-                        <StackPanel x:Name="Occurred_Input" Margin="0 20 0 0">
-                            <CheckBox Margin="0" x:Name="CheckOccurred"
-           Content="Foreshadowing Occurred ? |  پیشگویی اتفاق افتاد ؟"
-           Foreground="#FFA882FF" FontWeight="Bold" Background="#FFD1BCFF" BorderBrush="{x:Null}"/>
-                            <TextBlock Padding="5" Text="Date Occurred  | تاریخ رویداد" FontWeight="SemiBold"/>
-                            <TextBox x:Name="InputDateOccurred"
-                           Height="32"
-                           Background="#FF1D1D22"
-                           BorderBrush="#33333A"
-                           Foreground="White"
-                           Padding="6"
-                           ToolTip="Example: 2025-11-15"/>
-                            <StackPanel>
-                                <TextBlock Padding="5" Text="What Occurred ?  |  چه اتفاقی افتاد ؟" FontWeight="SemiBold"/>
-                                <TextBox x:Name="InputNarration"
-                               AcceptsReturn="True"
-                               Height="110"
-                               TextWrapping="Wrap"
-                               Background="#1D1D22"
-                               BorderBrush="#33333A"
-                               Foreground="White"
-                               Padding="8"/>
-                            </StackPanel>
-                        </StackPanel>
+
 
                         <Separator Margin="10,10,10,5">
                             <Separator.Background>
@@ -172,22 +165,14 @@
 
 
 
-                        <!-- Purpose -->
+
                         <StackPanel>
-                            <TextBlock  Padding="5" Text="Purpose  |  هدف" FontWeight="SemiBold"/>
-                            <TextBox x:Name="InputPurpose"
-                                Height="32"
-                                Background="#1D1D22"
-                                BorderBrush="#33333A"
-                                Foreground="White"
-                                Padding="6"/>
+                            <TextBlock Padding="5" Text="Cause  |  علت" FontWeight="SemiBold"/>
+                            <TextBox x:Name="InputCause"  AcceptsReturn="True"  TextWrapping="Wrap"  Background="#1D1D22"  BorderBrush="#33333A" Foreground="White" Padding="8"/>
                         </StackPanel>
 
-                        <TextBlock Padding="5" Text="Cause  |  علت" FontWeight="SemiBold"/>
-                        <TextBox x:Name="InputCause"  AcceptsReturn="True"  TextWrapping="Wrap"  Background="#1D1D22"  BorderBrush="#33333A" Foreground="White" Padding="8"/>
-
                         <!-- Opinion -->
-                        <StackPanel>
+                        <StackPanel Margin="0,5,0,0">
                             <TextBlock Padding="5" Text="Opinion  |  دیدگاه" FontWeight="SemiBold"/>
                             <TextBox x:Name="InputOpinion"
                                 AcceptsReturn="True"
@@ -199,8 +184,21 @@
                                 Padding="8"/>
                         </StackPanel>
 
-                        <!-- Cause -->
+                        <StackPanel Margin="0,5,0,0">
+                            <TextBlock Padding="5" Text="People Names  |   اسامی افراد" FontWeight="SemiBold" FontSize="14" Foreground="#FFAAAAFC"/>
+                            <TextBox x:Name="InputPeople" AcceptsReturn="True"   Height="32"   TextWrapping="Wrap"  Background="#1D1D22"  BorderBrush="#33333A"  Foreground="White"  Padding="8"/>
+                        </StackPanel>
 
+                        <StackPanel x:Name="Sliders" Margin="0,5,0,0">
+                            <StackPanel x:Name="Lucidity">
+                                <TextBlock x:Name="TxtLucidity" Padding="10" Text="Lucidity  | شفافیت " FontWeight="SemiBold"/>
+                                <Slider x:Name="InputLucidity" Style="{StaticResource ModernDarkSlider}"   Minimum="0" Maximum="10"  TickFrequency="1" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True"    SmallChange="1"  LargeChange="1"   IsDirectionReversed="False" TickPlacement="BottomRight" AutoToolTipPlacement="TopLeft"  AutoToolTipPrecision="0" />
+                            </StackPanel>
+                            <StackPanel x:Name="Importance">
+                                <TextBlock x:Name="TxtImportance" Padding="10" Text="Importance  | اهمیت" FontWeight="SemiBold"/>
+                                <Slider x:Name="InputImportance" Style="{StaticResource ModernDarkSlider}"   Minimum="0" Maximum="10"  TickFrequency="1" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True"    SmallChange="1"  LargeChange="1"   IsDirectionReversed="False" TickPlacement="BottomRight" AutoToolTipPlacement="TopLeft"  AutoToolTipPrecision="0" />
+                            </StackPanel>
+                        </StackPanel>
 
                     </StackPanel>
 
@@ -246,185 +244,6 @@
                        Click="Save_Click"/>
                 </Grid>
             </Border>
-            <ScrollViewer Style="{StaticResource ModernVsScrollViewer}" VerticalScrollBarVisibility="Auto"  Padding="5"  Margin="5">
-
-                <!-- Main Grid Splitting Left/Right -->
-                <Grid Margin="20 20 20 20">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="26"/>
-                        <ColumnDefinition Width="350"/>
-                    </Grid.ColumnDefinitions>
-                    <!-- ==================== LEFT SIDE (Main Content) ==================== -->
-                    <StackPanel x:Name="LeftPanel1" Grid.Column="0" >
-
-
-                        <!-- Date -->
-                        <!-- Title -->
-                        <StackPanel>
-                            <TextBlock Padding="5" Text="Title  |  عنوان"
-                             FontWeight="SemiBold"
-                             FontSize="14"/>
-                            <TextBox Padding="5" x:Name="InputTitle1"
-                             Height="34"
-                             Background="#1D1D22"
-                             BorderBrush="#33333A"
-                             Foreground="White"
-                                />
-                        </StackPanel>
-
-                        <!-- Body -->
-                        <StackPanel>
-                            <TextBlock Padding="5"  Text="Body  |  شرح خواب"
-                             FontWeight="SemiBold"
-                             FontSize="14"/>
-                            <TextBox x:Name="InputBody1"
-                             Text=""
-                             MinHeight="140"
-                             AcceptsReturn="True"
-                             TextWrapping="Wrap"
-                             Background="#1D1D22"
-                             BorderBrush="#33333A"
-                             Foreground="White"
-                             Padding="8" FontWeight="Bold" FontSize="14"/>
-                        </StackPanel>
-
-
-                        <!-- Interpretation -->
-                        <StackPanel>
-                            <TextBlock Padding="5" Text="Interpretation  | تعبیر  "
-                             FontWeight="SemiBold"
-                             FontSize="14"/>
-                            <TextBox x:Name="InputInterpretation1"
-                             AcceptsReturn="True"
-                             TextWrapping="Wrap"
-                             Background="#1D1D22"
-                             BorderBrush="#33333A"
-                             Foreground="White"
-                             Padding="8" MinHeight="80"/>
-                        </StackPanel>
-
-                        <StackPanel x:Name="DateEvent1" Orientation="Horizontal">
-                            <StackPanel x:Name="DateEventTime1" Height="58">
-                                <TextBlock Padding="5" Text="Date Event  | تاریخ " FontWeight="SemiBold"/>
-                                <TextBox x:Name="InputDateEvent1"  Height="32"  Background="#1D1D22"  BorderBrush="#33333A"  Foreground="White"  Padding="6"  ToolTip="Example: 2025-11-15"/>
-                            </StackPanel>
-                            <StackPanel x:Name="DateHour1" Margin="10,0,0,0" Height="58">
-                                <TextBlock Padding="5" Text="Date Hour | ساعت" FontWeight="SemiBold"/>
-                                <TextBox x:Name="InputDateHour1" Height="32" Background="#1D1D22" BorderBrush="#33333A" Foreground="White" Padding="6" ToolTip="Example: 2025-11-15"/>
-                            </StackPanel>
-
-
-                        </StackPanel>
-
-                        <!-- Location -->
-                        <StackPanel >
-                            <TextBlock Padding="5"  Text="Location | مکان " FontWeight="SemiBold" />
-                            <TextBox x:Name="InputLocation1"  Height="32"  Background="#1D1D22"  BorderBrush="#33333A"  Foreground="White" Padding="6"/>
-                        </StackPanel>
-
-                        <StackPanel>
-                            <TextBlock Padding="5" Text="People Names  |   اسامی افراد" FontWeight="SemiBold" FontSize="14"/>
-                            <TextBox x:Name="InputPeople1" AcceptsReturn="True"   Height="32"   TextWrapping="Wrap"  Background="#1D1D22"  BorderBrush="#33333A"  Foreground="White"  Padding="8"/>
-                        </StackPanel>
-
-
-
-                        <!-- Lucidity -->
-
-
-                        <StackPanel x:Name="Sliders1" Orientation="Horizontal">
-                            <StackPanel x:Name="Lucidity1">
-                                <TextBlock x:Name="TxtLucidity1" Padding="10" Text="Lucidity  | شفافیت " FontWeight="SemiBold"/>
-                                <Slider x:Name="InputLucidity1" Style="{StaticResource ModernDarkSlider}"   Minimum="0" Maximum="10"  TickFrequency="1" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True"    SmallChange="1"  LargeChange="1"   IsDirectionReversed="False" TickPlacement="BottomRight" AutoToolTipPlacement="TopLeft"  AutoToolTipPrecision="0" />
-                            </StackPanel>
-                            <StackPanel x:Name="Importance1">
-                                <TextBlock x:Name="TxtImportance1" Padding="10" Text="Importance  | اهمیت" FontWeight="SemiBold"/>
-                                <Slider x:Name="InputImportance1" Style="{StaticResource ModernDarkSlider}"   Minimum="0" Maximum="10"  TickFrequency="1" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True"    SmallChange="1"  LargeChange="1"   IsDirectionReversed="False" TickPlacement="BottomRight" AutoToolTipPlacement="TopLeft"  AutoToolTipPrecision="0" />
-                            </StackPanel>
-
-
-                        </StackPanel>
-                    </StackPanel>
-
-                    <!-- ==================== RIGHT SIDE (Details) ==================== -->
-                    <StackPanel x:Name="RightPanel1" Grid.Column="2" >
-
-                        <!-- Cause -->
-
-
-                        <!-- Date -->
-
-                        <StackPanel>
-                            <TextBlock Padding="5" Text="Foreshadowing  |  پیشگویی" FontWeight="SemiBold"  FontSize="14"/>
-                            <TextBox x:Name="InputForeshadowing1" AcceptsReturn="True"  TextWrapping="Wrap"  Background="#1D1D22"  BorderBrush="#33333A"  Foreground="White"  Padding="8" MinHeight="50"/>
-                        </StackPanel>
-
-                        <StackPanel x:Name="Occurred_Input1" Margin="0 20 0 0">
-                            <CheckBox Margin="0" x:Name="CheckOccurred1"
-                             Content="Foreshadowing Occurred ? |  پیشگویی اتفاق افتاد ؟"
-                             Foreground="#FFA882FF" FontWeight="Bold" Background="#FFD1BCFF" BorderBrush="{x:Null}"/>
-                            <TextBlock Padding="5" Text="Date Occurred  | تاریخ رویداد" FontWeight="SemiBold"/>
-                            <TextBox x:Name="InputDateOccurred1"
-                             Height="32"
-                             Background="#FF1D1D22"
-                             BorderBrush="#33333A"
-                             Foreground="White"
-                             Padding="6"
-                             ToolTip="Example: 2025-11-15"/>
-                            <StackPanel>
-                                <TextBlock Padding="5" Text="What Occurred ?  |  چه اتفاقی افتاد ؟" FontWeight="SemiBold"/>
-                                <TextBox x:Name="InputNarration1"
-                                 AcceptsReturn="True"
-                                 Height="110"
-                                 TextWrapping="Wrap"
-                                 Background="#1D1D22"
-                                 BorderBrush="#33333A"
-                                 Foreground="White"
-                                 Padding="8"/>
-                            </StackPanel>
-                        </StackPanel>
-
-                        <Separator Margin="10,10,10,5">
-                            <Separator.Background>
-                                <SolidColorBrush Color="White" Opacity="0.2"/>
-                            </Separator.Background>
-                        </Separator>
-
-
-
-                        <!-- Purpose -->
-                        <StackPanel>
-                            <TextBlock  Padding="5" Text="Purpose  |  هدف" FontWeight="SemiBold"/>
-                            <TextBox x:Name="InputPurpose1"
-                             Height="32"
-                             Background="#1D1D22"
-                             BorderBrush="#33333A"
-                             Foreground="White"
-                             Padding="6"/>
-                        </StackPanel>
-
-                        <TextBlock Padding="5" Text="Cause  |  علت" FontWeight="SemiBold"/>
-                        <TextBox x:Name="InputCause1"  AcceptsReturn="True"  TextWrapping="Wrap"  Background="#1D1D22"  BorderBrush="#33333A" Foreground="White" Padding="8"/>
-
-                        <!-- Opinion -->
-                        <StackPanel>
-                            <TextBlock Padding="5" Text="Opinion  |  دیدگاه" FontWeight="SemiBold"/>
-                            <TextBox x:Name="InputOpinion1"
-                             AcceptsReturn="True"
-                             Height="110"
-                             TextWrapping="Wrap"
-                             Background="#1D1D22"
-                             BorderBrush="#33333A"
-                             Foreground="White"
-                             Padding="8"/>
-                        </StackPanel>
-
-
-                    </StackPanel>
-
-                </Grid>
-            </ScrollViewer>
 
         </Grid>
     </Border>
