@@ -183,7 +183,21 @@ namespace Halun.Dreams.Desktop
             Halun.Dreams.Desktop.Utils.WindowMaximizationHelper.EnsureMaximizedBounds(this);
         }
 
-
+        private void MenuExpand_Click(object sender, RoutedEventArgs e)
+        {
+            if (BorderMenuCollapsed.Visibility == Visibility.Collapsed)
+            {
+                BorderMenuCollapsed.Visibility = Visibility.Visible;
+                BorderMenu.Visibility = Visibility.Collapsed;
+                GridSpliter.Width = new GridLength(70);
+            }
+            else
+            {
+                BorderMenuCollapsed.Visibility = Visibility.Collapsed;
+                BorderMenu.Visibility = Visibility.Visible;
+                GridSpliter.Width = new GridLength(330);
+            }
+        }
     }
 
 

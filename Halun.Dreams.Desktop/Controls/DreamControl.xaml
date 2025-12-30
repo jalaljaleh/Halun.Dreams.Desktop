@@ -5,8 +5,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
     mc:Ignorable="av" 
     x:Class="Halun.Dreams.Desktop.Controls.DreamControl" 
-    av:DesignWidth="812.868" 
-    Margin="10,2,10,0"
+    av:DesignWidth="812.868" Margin="0,2,0,0"
     >
 
     <UserControl.Resources>
@@ -81,7 +80,7 @@
                     <ColumnDefinition Width="104"/>
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
-                <Border x:Name="BorderMain" Style="{StaticResource RowHeader}"  MouseLeftButtonUp="ToggleExpand" CornerRadius="0,0,0,0" Grid.Column="1"  >
+                <Border x:Name="BorderMain" Style="{StaticResource RowHeader}"  MouseLeftButtonUp="ToggleExpand" CornerRadius="0,0,0,0" Grid.Column="1" BorderBrush="{x:Null}"  >
                    
                     <Border.Background>
                         <SolidColorBrush Color="Black" Opacity="1"/>
@@ -198,7 +197,7 @@
             <Border x:Name="ExpandedPanel"
                     MaxHeight="0"
                     Style="{StaticResource ExpandBody}"
-                    ClipToBounds="True" CornerRadius="0,0,0,0" >
+                    ClipToBounds="True" CornerRadius="0,0,0,0" BorderBrush="{x:Null}" >
 
                 <ScrollViewer  Style="{StaticResource ModernVsScrollViewer}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
 
