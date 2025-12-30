@@ -5,7 +5,7 @@
         Title="Dreams — Dashboard"
         Width="1186" Height="710" MinWidth="900" MinHeight="600"
         WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" Foreground="#F3F4F6"
-        WindowStyle="None" SizeToContent="Manual" Icon="/eye.ico">
+        WindowStyle="None" SizeToContent="Manual" Icon="/eye.ico" Background="#FF0C0C10">
 
     <Window.Resources>
 
@@ -86,12 +86,6 @@
             <Setter Property="Foreground" Value="#A7A7AD"/>
         </Style>
     </Window.Resources>
-    <Window.Background>
-        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-            <GradientStop Color="#FF0C0015" Offset="0"/>
-            <GradientStop Color="Black" Offset="1"/>
-        </LinearGradientBrush>
-    </Window.Background>
 
     <WindowChrome.WindowChrome>
         <shell:WindowChrome CaptionHeight="30" CornerRadius="6" GlassFrameThickness="0" ResizeBorderThickness="6" UseAeroCaptionButtons="False"/>
@@ -105,8 +99,13 @@
 
 
         <!-- Title bar -->
-        <Border x:Name="TitleBorder" Grid.Row="0" Background="{StaticResource BarBg}" Height="30"
-                shell:WindowChrome.IsHitTestVisibleInChrome="False">
+        <Border x:Name="TitleBorder" Grid.Row="0" Height="30" shell:WindowChrome.IsHitTestVisibleInChrome="False">
+            <Border.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FF413771"/>
+                    <GradientStop Color="#FF3D366D" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
 
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -159,13 +158,13 @@
         <Grid x:Name="Body" Grid.Row="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="348" MinWidth="220"/>
-                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="2"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
             <Border Grid.Column="0" Background="{StaticResource SidebarBg}">
                 <DockPanel LastChildFill="True" Margin="0">
-                    <Border DockPanel.Dock="Top" Background="#FF1F2040" Padding="14" Margin="0,0,0,18" Height="88">
+                    <Border DockPanel.Dock="Top" Background="#FF3D366D" Padding="14" Margin="0,0,0,18" Height="88">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="68"/>
@@ -173,42 +172,42 @@
                             </Grid.ColumnDefinitions>
 
                             <Border Grid.Column="0" x:Name="borderAvatar" Background="Black" BorderBrush="Black" BorderThickness="2" HorizontalAlignment="Left" Width="60" CornerRadius="3"  >
-                                <TextBlock Text="👤" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#FF584C7D"/>
+                                <TextBlock Text="👤" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#FF7061D8"/>
                             </Border>
 
                             <StackPanel Grid.Column="1" Orientation="Vertical">
 
                                 <TextBlock x:Name="TbName" Style="{StaticResource NameBold}" Margin="4" Text="[display_name]" FontSize="18"/>
-                                <TextBlock x:Name="TbUsername" Style="{StaticResource Meta}" Margin="10" Text="[full_name]"/>
+                                <TextBlock x:Name="TbUsername" Style="{StaticResource Meta}" Margin="10" Text="[full_name]" Foreground="White"/>
                             </StackPanel>
 
                             <Button x:Name="BtnLock" Style="{StaticResource NavButton}" Tag="🔒" Content=""
-                                    Background="{x:Null}" Foreground="DarkGray"
-                                    Height="NaN" HorizontalAlignment="Right" Width="49" Margin="0,15,0,9" Grid.Column="1"/>
+                                    Background="{x:Null}" Foreground="#FFC9B8FF"
+                                    Height="NaN" HorizontalAlignment="Right" Width="49" Margin="0,15,0,9" Grid.Column="1" FontWeight="Normal"/>
                         </Grid>
                     </Border>
 
-                    <StackPanel DockPanel.Dock="Top" VerticalAlignment="Top" Margin="10,0,0,0">
-                        <Button x:Name="BtnMain" Style="{StaticResource NavButton}" Tag="🔆" Content="Main"/>
-                        <Button x:Name="BtnSearch" Style="{StaticResource NavButton}" Tag="🔍" Content="Search"/>
-                        <Button x:Name="BtnUsers" Style="{StaticResource NavButton}" Tag="🎭" Content="People"/>
-                        <Separator Background="White" Margin="5,5,5,5" BorderThickness="1,1,1,1" BorderBrush="#FF636363"></Separator>
-                        <Button x:Name="BtnPosts" Style="{StaticResource NavButton}" Tag="✍" Content="Posts"/>
-                        <Button x:Name="BtnDreams" Style="{StaticResource NavButton}" Tag="🌙" Content="Dreams"/>
-                        <Button x:Name="BtnProfile" Style="{StaticResource NavButton}" Tag="👤" Content="Profile"/>
-                        <Separator Margin="5,5,5,5" BorderThickness="1,1,1,1" BorderBrush="#FF636363"/>
-                        <Button x:Name="BtnLogout" Style="{StaticResource NavButton}" Tag="⎋" Content="Logout"/>
+                    <StackPanel DockPanel.Dock="Top" VerticalAlignment="Top">
+                        <Button x:Name="BtnMain" Style="{StaticResource ModernSoftButton}" Tag="" Content="   🔆   Main" FontWeight="Normal" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="16" Height="55" />
+                        <Button x:Name="BtnSearch" Style="{StaticResource ModernSoftButton}" Tag="" Content="   🔍   Search" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontWeight="Normal" Height="55"/>
+                        <Button x:Name="BtnUsers" Style="{StaticResource ModernSoftButton}" Tag="" Content="   👥   People" Background="{x:Null}" BorderBrush="{x:Null}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" FontSize="16" FontWeight="Normal" Height="55"/>
+                        <Separator Margin="5,5,5,5" BorderThickness="1,1,1,1" BorderBrush="#FF1D1D1D" Padding="20,0,0,0" Foreground="{x:Null}" Background="{x:Null}"/>
+                        <Button x:Name="BtnPosts" Style="{StaticResource ModernSoftButton}" Tag="" Content="   ✍   Posts" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="16" FontWeight="Normal" Foreground="#FFEAEFF2" Height="55"/>
+                        <Button x:Name="BtnDreams" Style="{StaticResource ModernSoftButton}" Tag="" Content="   💫   Dreams" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="16" FontWeight="Normal" Foreground="#FFBA94FF" Height="55"/>
+                        <Button x:Name="BtnProfile" Style="{StaticResource ModernSoftButton}" Tag="" Content="   👤  Profile" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="16" FontWeight="Normal" Height="55"/>
+                        <Separator Margin="5,5,5,5" BorderThickness="1,1,1,1" BorderBrush="#FF1D1D1D" Background="{x:Null}" Foreground="{x:Null}"/>
+                        <Button x:Name="BtnLogout" Style="{StaticResource ModernSoftButton}" Tag="" Content="   ✖️   Logout" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="16" FontWeight="Normal" Height="55" Foreground="#FFD26767"/>
                     </StackPanel>
 
                     <DockPanel DockPanel.Dock="Bottom" LastChildFill="False" Margin="12" VerticalAlignment="Bottom">
 
-                        <Label Foreground="#FFBFBFBF">© 2025 Mohammad Jalal Jaleh</Label>
+                        <Label Foreground="#FF9E9E9E">© 2025 Mohammad Jalal Jaleh</Label>
 
                     </DockPanel>
                 </DockPanel>
             </Border>
 
-            <GridSplitter Grid.Column="1" Width="8" Background="#15151A"
+            <GridSplitter Grid.Column="1" Width="2" Background="#FF3D366D"
                           ShowsPreview="True"
                           ResizeBehavior="PreviousAndNext"
                           ResizeDirection="Columns"

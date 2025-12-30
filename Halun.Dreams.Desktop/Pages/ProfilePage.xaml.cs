@@ -18,20 +18,19 @@ namespace Halun.Dreams.Desktop.Pages
 
         private void LoadProfile()
         {
-            TxtDisplayName.Text = _userProfile.DisplayName;
             TxtUsername.Text = "@" + _userProfile.Username;
+
+            InputDisplayName.Text = _userProfile.DisplayName;
+            InputFirstName.Text = _userProfile.FirstName;
+            InputLastName.Text = _userProfile.LastName;
+            InputBirthday.Text = _userProfile.Birthday;
+
 
             TxtEmail.Text = _userProfile.Email;
             TxtCreatedAt.Text = _userProfile.CreatedAt.ToString("yyyy-MM-dd HH:mm");
-            TxtTelegram.Text = _userProfile.TelegramId.ToString();
-
-            TxtFirstName.Text = _userProfile.FirstName;
-            TxtLastName.Text = _userProfile.LastName;
-
-            TxtUpdatedAt.Text = _userProfile.UpdatedAt?.ToString("yyyy-MM-dd HH:mm") ?? "Never";
-
+           
             TxtId.Text = _userProfile.Id.ToString();
-            TxtUsername2.Text = _userProfile.Username;
+           
         }
     }
 }

@@ -274,6 +274,8 @@ namespace Halun.Dreams.Desktop.Controls
             // IS_OCCURRED
             if (_dream.IsOccurred == 1)
             {
+                BorderParent.BorderThickness = new Thickness(2);
+
                 if (!string.IsNullOrWhiteSpace(_dream.DateEvent) || !string.IsNullOrWhiteSpace(_dream.DateOccurred))
                 {
                     try
@@ -282,7 +284,7 @@ namespace Halun.Dreams.Desktop.Controls
 
                         var ageHijri = DateConverter.DiffHijri(_dream.DateEvent, _dream.DateOccurred).ToRelativeString("بعد");
 
-                        TxtIsOccurred.Text = $"قمری: {ageHijri} | شمسی: {ageShamsi}";
+                        TxtIsOccurred.Text = $" 🌘 قمری: {ageHijri}  | ☀️ شمسی: {ageShamsi}";
                     }
                     catch
                     {
@@ -294,7 +296,10 @@ namespace Halun.Dreams.Desktop.Controls
                 TxtIsOccurred.FlowDirection = FlowDirection.RightToLeft;
             }
             else
+            {
+                BorderParent.BorderThickness = new Thickness(0);
                 TxtIsOccurred.Text = "No";
+            }
 
 
 

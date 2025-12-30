@@ -57,9 +57,18 @@
 
 
     <!-- ===================== ROOT ===================== -->
-    <Border Background="#141417"
-            BorderBrush="#FF121212"
-            BorderThickness="1">
+    <Border x:Name="BorderParent"  BorderThickness="2">
+
+
+        <Border.BorderBrush>
+            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                <GradientStop Color="#FFD0B3FF" Offset="0"/>
+                <GradientStop Color="#FF8F73BE" Offset="1"/>
+                <GradientStop Color="#FF3E2467" Offset="0.288"/>
+                <GradientStop Color="#FF3E2467" Offset="0.773"/>
+                <GradientStop Color="#FFD5BAFF" Offset="0.529"/>
+            </LinearGradientBrush>
+        </Border.BorderBrush>
 
         <StackPanel>
 
@@ -72,8 +81,8 @@
                     <ColumnDefinition Width="104"/>
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
-                <Border x:Name="BorderMain" Style="{StaticResource RowHeader}"
-                    MouseLeftButtonUp="ToggleExpand" CornerRadius="0,0,0,0" Grid.Column="1"  >
+                <Border x:Name="BorderMain" Style="{StaticResource RowHeader}"  MouseLeftButtonUp="ToggleExpand" CornerRadius="0,0,0,0" Grid.Column="1"  >
+                   
                     <Border.Background>
                         <SolidColorBrush Color="Black" Opacity="1"/>
                     </Border.Background>
@@ -99,7 +108,7 @@
                                 <TextBlock x:Name="TxtCreatedTimeRelative"
                                            Margin="20,0,0,0"
                                     Text="[ago]"
-                                    FontSize="16"
+                                    FontSize="14"
                                     Foreground="#FFC6B2FF" FontWeight="DemiBold"
                                     />
 
@@ -135,16 +144,29 @@
                                             Style="{StaticResource SmallText}"/>
                                 </StackPanel>
                                 <StackPanel x:Name="occurred" Orientation="Horizontal">
-                                    <TextBlock Text="|⚡Occurred " Margin="10 0 4 0" Foreground="#FFFFB683"/>
-                                    <TextBlock x:Name="TxtIsOccurred"
-                                            Style="{StaticResource SmallText}"/>
+                                    <TextBlock Text="|⚡Occurred " Margin="10 0 4 0" >
+                                        <TextBlock.Foreground>
+                                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                                <GradientStop Color="#FFE5DFFF"/>
+                                                <GradientStop Color="#FFC9ACF8" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </TextBlock.Foreground>
+                                    </TextBlock>
+                                    <TextBlock x:Name="TxtIsOccurred" Text=" " Margin="10 0 4 0" FontWeight="Bold">
+                                        <TextBlock.Foreground>
+                                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                                <GradientStop Color="#FFE5DFFF"/>
+                                                <GradientStop Color="#FFC9ACF8" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </TextBlock.Foreground>
+                                    </TextBlock>
                                 </StackPanel>
 
 
                             </StackPanel>
 
                         </StackPanel>
-                        <Button Visibility="Visible" x:Name="BtnSpoiler"  Style="{StaticResource ModernSoftButton.Compact}" BorderBrush="{x:Null}" Foreground="#FFD59BFF" HorizontalContentAlignment="Left" Padding="0,0,0,0" >
+                        <Button Visibility="Visible" x:Name="BtnSpoiler"  Style="{StaticResource ModernSoftButton}" BorderBrush="{x:Null}" Foreground="#FFD59BFF" HorizontalContentAlignment="Left" Padding="0,0,0,0" >
                             <Button.Background>
                                 <SolidColorBrush Color="Black" Opacity="0.01"/>
                             </Button.Background>
@@ -185,13 +207,13 @@
 
 
                         <StackPanel x:Name="age" Orientation="Horizontal">
-                            <TextBlock Text=" 🦀 سن شما هنگام روئیت: " Margin="10 0 4 0" Foreground="#FFC4B0FC"/>
-                            <TextBlock x:Name="TxtUserAge"  Margin="20 0 0 0" Style="{StaticResource SmallText}"/>
+                            <TextBlock Text=" 🦀 سن شما هنگام روئیت: " Margin="10 0 4 0" Foreground="#FFC4B0FC" FontWeight="Bold" FontSize="14"/>
+                            <TextBlock x:Name="TxtUserAge" Text="[time]" Margin="20 0 0 0" Style="{StaticResource SmallText}" FontSize="14"/>
                         </StackPanel>
 
                         <!-- BODY -->
                         <StackPanel x:Name="PanelBody" Margin="10">
-                            <TextBlock Text="Dream" FontWeight="SemiBold" Foreground="#FFA9A9FF"/>
+                            <TextBlock Text="محتوی خواب:" Foreground="#FFA9A9FF" HorizontalAlignment="Left" FlowDirection="RightToLeft" FontSize="14" FontWeight="Bold"/>
                             <TextBlock x:Name="TxtBody" TextWrapping="Wrap" Foreground="#C8C8CC" FontSize="15"/>
                         </StackPanel>
                         <StackPanel x:Name="PanelInterpretation" Margin="10">
@@ -263,7 +285,7 @@
                         <Grid x:Name="PanelActions" Height="40">
 
                             <Button x:Name="BtnCopy"
-                                Style="{StaticResource ModernSoftButton.Compact}"
+                                Style="{StaticResource ModernSoftButton}"
                                 Background="#FF5959D6"
                                 BorderBrush="{x:Null}"
                                 Cursor="Hand" Foreground="{x:Null}" HorizontalAlignment="Left" MinWidth="100">
@@ -274,7 +296,7 @@
                             </Button>
 
                             <Button x:Name="BtnEdit"
-                                Style="{StaticResource ModernSoftButton.Compact}"
+                                Style="{StaticResource ModernSoftButton}"
                                 Background="#1D1D22"
                                 BorderBrush="{x:Null}"
                                 Cursor="Hand"
@@ -286,7 +308,7 @@
                             </Button>
 
                             <Button x:Name="BtnDelete"
-                                Style="{StaticResource ModernSoftButton.Compact}"
+                                Style="{StaticResource ModernSoftButton}"
                                 Background="#FF7D1D1D"
                                 BorderBrush="{x:Null}"
                                 Cursor="Hand"

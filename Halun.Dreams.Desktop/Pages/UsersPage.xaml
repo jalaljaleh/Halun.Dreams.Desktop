@@ -44,7 +44,7 @@
 
                         <Button x:Name="btnRefresh"
                
-      Style="{StaticResource ModernSoftButton.Compact}"
+      Style="{StaticResource ModernSoftButton}"
       Background="#FF232323"
       BorderBrush="Transparent"
       Foreground="{x:Null}" BorderThickness="2,2,2,2" ClipToBounds="True" Padding="20,5,20,5">

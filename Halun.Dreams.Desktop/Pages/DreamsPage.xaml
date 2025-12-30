@@ -27,7 +27,7 @@
 
                     <!-- existing profile text -->
                     <StackPanel  x:Name="panelInfo" Orientation="Horizontal" >
-                        <TextBlock Text="👤"  FontSize="30" Foreground="#FF584C7D" TextAlignment="Center"/>
+                        <TextBlock Text="👤"  FontSize="30" Foreground="#FFB8A3F7" TextAlignment="Center"/>
                         <TextBlock x:Name="TbProfile" Text="[DisplayName]" Foreground="#FFC7B5FF" TextAlignment="Center" FontSize="12" FontWeight="Bold" VerticalAlignment="Bottom" Margin="0,0,0,10"/>
                     </StackPanel>
                     <Grid x:Name="PanelActins" Grid.Column="1">
@@ -38,10 +38,10 @@
 
                         <Grid x:Name="panelSearch">
 
-                            <TextBlock x:Name="LabelSearch" Text="Searching " Foreground="White" TextAlignment="Center" Padding="8,10,8,0" Height="41" HorizontalAlignment="Left" FontWeight="Bold" />
-                            <TextBox  x:Name="TbFilterSearch" BorderBrush="#33333A"  Foreground="White" ToolTip="Search title or body .." HorizontalContentAlignment="Center" VerticalContentAlignment="Center" AutomationProperties.HelpText="Search title or body .." TextAlignment="Center" Height="37" MinWidth="100">
+                            <TextBlock x:Name="LabelSearch" Text="Searching " Foreground="White" TextAlignment="Center" Padding="8,10,8,0" Height="41" HorizontalAlignment="Left" FontWeight="Bold" Margin="10,0,0,0" />
+                            <TextBox  x:Name="TbFilterSearch"  Foreground="White" ToolTip="Search title or body .." HorizontalContentAlignment="Center" VerticalContentAlignment="Center" AutomationProperties.HelpText="Search title or body .." TextAlignment="Center" Height="37" MinWidth="100" BorderBrush="#FF444444" Margin="10,0,10,0">
                                 <TextBox.Background>
-                                    <SolidColorBrush Color="#FF1D1D22" Opacity="0.7"/>
+                                    <SolidColorBrush Color="#FF101010" Opacity="0.7"/>
                                 </TextBox.Background>
 
                             </TextBox>
@@ -49,17 +49,17 @@
                         </Grid>
 
                         <StackPanel x:Name="panelButtons" Orientation="Horizontal" HorizontalAlignment="Center" Grid.Column="1">
-                            <Button x:Name="btnCreate"  Style="{StaticResource ModernSoftButton.Compact}"  Background="#FF7646B3"  BorderBrush="Transparent" Foreground="{x:Null}" BorderThickness="2,2,2,2" ClipToBounds="True" Padding="20,5,20,5">
+                            <Button x:Name="btnCreate"  Style="{StaticResource ModernSoftButton}"  Background="#FF8356BD"  BorderBrush="Transparent" Foreground="{x:Null}" BorderThickness="2,2,2,2" ClipToBounds="True" Padding="20,5,20,5">
                                 <TextBlock Text="➕ New" FontSize="15" VerticalAlignment="Center"  HorizontalAlignment="Center" Foreground="White"/>
                             </Button>
 
-                            <Button x:Name="btnRefresh"  Style="{StaticResource ModernSoftButton.Compact}" Background="#FF232323" BorderBrush="Transparent"   Foreground="{x:Null}" BorderThickness="2,2,2,2" ClipToBounds="True" Padding="20,5,20,5">
+                            <Button x:Name="btnRefresh"  Style="{StaticResource ModernSoftButton}" Background="#FF232323" BorderBrush="Transparent"   Foreground="{x:Null}" BorderThickness="2,2,2,2" ClipToBounds="True" Padding="20,5,20,5">
                                 <TextBlock Text="💫 Refresh"  FontSize="15"  VerticalAlignment="Center"  HorizontalAlignment="Center" Foreground="White"/>
                             </Button>
-                            <Button x:Name="btnCopyAll"  Style="{StaticResource ModernSoftButton.Compact}" Background="#FF1E526D" BorderBrush="Transparent"   Foreground="{x:Null}" BorderThickness="2,2,2,2" ClipToBounds="True" Padding="20,5,20,5" Width="127">
+                            <Button x:Name="btnCopyAll"  Style="{StaticResource ModernSoftButton}" Background="#FF1E526D" BorderBrush="Transparent"   Foreground="{x:Null}" BorderThickness="2,2,2,2" ClipToBounds="True" Padding="20,5,20,5" Width="127">
                                 <TextBlock x:Name="btnCopyAllLabel" Text="📄 Copy all"  FontSize="15"  VerticalAlignment="Center"  HorizontalAlignment="Center" Foreground="White" Height="21"/>
                             </Button>
-                            <Button x:Name="btnGoToEnd"  Style="{StaticResource ModernSoftButton.Compact}" Background="#FF674C00" BorderBrush="Transparent"   Foreground="{x:Null}" BorderThickness="2,2,2,2" ClipToBounds="True" Padding="20,5,20,5">
+                            <Button x:Name="btnGoToEnd"  Style="{StaticResource ModernSoftButton}" Background="#FF1E526D" BorderBrush="Transparent"   Foreground="{x:Null}" BorderThickness="2,2,2,2" ClipToBounds="True" Padding="20,5,20,5">
                                 <TextBlock Text="⚓ Go to End"  FontSize="15"  VerticalAlignment="Center"  HorizontalAlignment="Center" Foreground="White" Height="21"/>
                             </Button>
                         </StackPanel>
