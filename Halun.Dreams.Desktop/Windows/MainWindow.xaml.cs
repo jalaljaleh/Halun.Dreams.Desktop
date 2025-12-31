@@ -71,10 +71,13 @@ namespace Halun.Dreams.Desktop
 
 
         }
-
+        private PostsPage global_postsPage;
         private void BtnMain_Click(object sender, RoutedEventArgs e)
         {
-            View.Content = null;
+            if (global_postsPage is null)
+                global_postsPage = new Pages.PostsPage("jalaljaleh", _client, false);
+
+            View.Content = global_postsPage;
         }
         private UsersPage usersPage;
         private void BtnUsers_Click(object sender, RoutedEventArgs e)
@@ -102,7 +105,7 @@ namespace Halun.Dreams.Desktop
         private void BtnProfile_Click(object sender, RoutedEventArgs e)
         {
             if (profilePage is null)
-                profilePage = new Pages.ProfilePage(_client.Me);
+                profilePage = new Pages.ProfilePage(_client);
 
             View.Content = profilePage;
         }

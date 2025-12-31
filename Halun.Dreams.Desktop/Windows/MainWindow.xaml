@@ -210,7 +210,7 @@
             </Border>
             <Border x:Name="BorderMenuCollapsed" Grid.Column="0" Background="{StaticResource SidebarBg}" MinWidth="70" CornerRadius="0,0,0,0" Visibility="Collapsed">
                 <StackPanel>
-                    <Button Click="MenuExpand_Click" Style="{StaticResource ModernSoftButton}" Background="#FF3F366F" Content="≡" FontWeight="Bold" FontSize="18" Foreground="#FFD2B7FF" BorderBrush="{x:Null}" Height="40"/>
+                    <Button Click="MenuExpand_Click" Style="{StaticResource ModernSoftButton}" Background="#FF3F366F" Content="≡" FontWeight="Bold" FontSize="18" Foreground="#FFD2B7FF" BorderBrush="Black" Height="40" BorderThickness="0,0,0,0"/>
                 </StackPanel>
             </Border>
 
