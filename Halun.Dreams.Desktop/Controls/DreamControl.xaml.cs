@@ -108,8 +108,9 @@ namespace Halun.Dreams.Desktop.Controls
         public void ApplyLock(bool locked)
         {
             _islocked = locked;
-            if (locked && _dream.IsLocked == 1)
+            if (locked)
             {
+                BtnLock.HorizontalAlignment = HorizontalAlignment.Stretch;
                 BtnLock.Visibility = Visibility.Visible;
                 if (_isExpanded)
                     ToggleExpand(true);
@@ -117,12 +118,14 @@ namespace Halun.Dreams.Desktop.Controls
             }
             else
             {
-                if (_dream.IsLocked == 0)
+                if (_dream.IsLocked == 1)
                 {
-                    BtnLock.Visibility = Visibility.Collapsed;
-                }
-                else
+                    BtnLock.HorizontalAlignment = HorizontalAlignment.Right;
                     BtnLockLabel.Text = "🔓";
+
+                }else
+                    BtnLock.Visibility = Visibility.Collapsed;
+
 
             }
         }
@@ -245,10 +248,6 @@ namespace Halun.Dreams.Desktop.Controls
             }
 
 
-
-
-
-
             // LOCATION
             if (string.IsNullOrWhiteSpace(_dream.Location))
                 TxtLocation.Text = "Unknown";
@@ -261,15 +260,16 @@ namespace Halun.Dreams.Desktop.Controls
             else
                 TxtImporatnce.Text = _dream.Importance.ToString();
 
-            TxtIsImagination.Text = _dream.IsImagination == 0 ? "No" : "Yes";
-
 
             // LUCIDITY (treat 0 as "no value" and collapse lucidity part if you prefer)
             if (_dream.Lucidity <= 0)
                 TxtLucidity.Text = string.Empty;
             // If you had a containing panel for lucidity, collapse it; assuming it's inline, we hide text
             else
-                TxtLucidity.Text = $"Lucidity: {_dream.Lucidity}";
+                TxtLucidity.Text = $" {_dream.Lucidity}";
+
+            // ------------- Imagination -----------
+            TxtIsImagination.Text = _dream.IsImagination == 0 ? "No" : "Yes";
 
             // IS_OCCURRED
             if (_dream.IsOccurred == 1)
@@ -301,10 +301,6 @@ namespace Halun.Dreams.Desktop.Controls
                 TxtIsOccurred.Text = "No";
             }
 
-
-
-
-
             // Age
             if (string.IsNullOrWhiteSpace(_dream.DateEvent) || string.IsNullOrWhiteSpace(_client.Me.Birthday))
                 TxtLocation.Text = "0";
@@ -328,23 +324,18 @@ namespace Halun.Dreams.Desktop.Controls
             }
 
 
-
-
-
-            // OPTIONAL: adjust BorderMain background opacity based on lucidity
-            // clamp lucidity-based opacity between 0.08 and 0.95 for visual safety
-            double rawOpacity = (_dream.Lucidity / 5.0); // 0..1 if lucidity is 0..5
+            double rawOpacity = (_dream.Lucidity / 10.0); // 0..1 if lucidity is 0..5
             double opacity = Math.Max(0.08, Math.Min(0.95, rawOpacity));
             if (BorderMain.Background is SolidColorBrush scb)
-            {
-                // preserve color, only change Opacity
                 scb.Opacity = opacity;
-            }
             else
-            {
-                // fallback: set a semi-transparent overlay brush
                 BorderMain.Background = new SolidColorBrush(Color.FromArgb((byte)(opacity * 255), 0, 0, 0));
-            }
+
+
+            if (_dream.IsImagination == 1)
+                this.BorderParent.Opacity = 0.5;
+            else
+                this.BorderParent.Opacity = 1;
 
             ApplyFlowDirectionPerElement();
         }

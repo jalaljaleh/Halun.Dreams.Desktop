@@ -61,8 +61,15 @@ namespace Halun.Dreams.Desktop.Pages
                 _searchDebounce.Stop();
                 _searchDebounce.Start();
             };
-
+            btnFilterOccurred.Click += CheckBoxFilterOccurred_Click;
             Refresh();
+        }
+
+        private void CheckBoxFilterOccurred_Click(object sender, RoutedEventArgs e)
+        {
+            if (TbFilterSearch.Text == "occurred:1")
+                TbFilterSearch.Text = "";
+            else TbFilterSearch.Text = "occurred:1";
         }
 
         /* =========================
@@ -184,7 +191,7 @@ namespace Halun.Dreams.Desktop.Pages
 
                    Contains(c.TxtCreatedTimeRelative.Text, q) ||
 
-                   Contains(d.IsOccurred.ToString(), q);
+                   Contains("occurred:" + d.IsOccurred.ToString(), q);
 
                 c.Visibility = match ? Visibility.Visible : Visibility.Collapsed;
             }
@@ -197,7 +204,12 @@ namespace Halun.Dreams.Desktop.Pages
 
         private async void BtnCopyAll_Click(object sender, RoutedEventArgs e)
         {
-            string text = "dreams:\n";
+            string text =
+                $"user information:\n" +
+                $"fullname: {_client.Me.FirstName} {_client.Me.LastName}" +
+                $"\nbirthday: {_client.Me.Birthday}" +
+                $"\ndreams:\n";
+
 
             foreach (var ctrl in PanelDreams.Children
                 .OfType<DreamControl>()
@@ -206,7 +218,9 @@ namespace Halun.Dreams.Desktop.Pages
                 var d = ctrl._dream;
                 text += $"Id:\n{d.Id}\n";
                 text += $"body:\n{d.Body}\n";
-                text += $"time:\n{d.DateEvent}:{d.DateHour}\n\n";
+                text += $"time:\n{d.DateEvent}:{d.DateHour}\n";
+                text += $"occurred_time:\n{d.DateOccurred}\n";
+                text += "\n";
             }
 
             Clipboard.SetText(text);

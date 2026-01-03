@@ -61,11 +61,21 @@
 
         <Border.BorderBrush>
             <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                <GradientStop Color="#FFD0B3FF" Offset="0"/>
-                <GradientStop Color="#FF8F73BE" Offset="1"/>
-                <GradientStop Color="#FF3E2467" Offset="0.288"/>
-                <GradientStop Color="#FF3E2467" Offset="0.773"/>
-                <GradientStop Color="#FFD5BAFF" Offset="0.529"/>
+                <LinearGradientBrush.RelativeTransform>
+                    <TransformGroup>
+                        <ScaleTransform CenterY="0.5" CenterX="0.5"/>
+                        <SkewTransform CenterX="0.5" CenterY="0.5"/>
+                        <RotateTransform Angle="-473.703" CenterX="0.5" CenterY="0.5"/>
+                        <TranslateTransform/>
+                    </TransformGroup>
+                </LinearGradientBrush.RelativeTransform>
+                <GradientStop Color="#FFD0B3FF" Offset="1"/>
+                <GradientStop Color="#FFD5BAFF" Offset="0.691"/>
+                <GradientStop Color="#FF3E2467" Offset="0.835"/>
+                <GradientStop Color="#FF3E2467" Offset="0.16"/>
+                <GradientStop Color="#FFD5BAFF" Offset="0.353"/>
+                <GradientStop Color="#FFD5BAFF"/>
+                <GradientStop Color="#FF462B6F" Offset="0.521"/>
             </LinearGradientBrush>
         </Border.BorderBrush>
 
@@ -81,12 +91,12 @@
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
                 <Border x:Name="BorderMain" Style="{StaticResource RowHeader}"  MouseLeftButtonUp="ToggleExpand" CornerRadius="0,0,0,0" Grid.Column="1" BorderBrush="{x:Null}"  >
-                   
+
                     <Border.Background>
                         <SolidColorBrush Color="Black" Opacity="1"/>
                     </Border.Background>
 
-                    <Grid Margin="0,0,85,0">
+                    <Grid>
                         <!-- دکمه‌ها -->
 
 
@@ -127,7 +137,7 @@
                                             Style="{StaticResource SmallText}"/>
                                 </StackPanel>
                                 <StackPanel x:Name="Imagination" Orientation="Horizontal">
-                                    <TextBlock Text="| 🔮 Is Imagination " Margin="10 0 4 0" Foreground="#FFE1EEFF"/>
+                                    <TextBlock Text="| 🔮 Imagination " Margin="10 0 4 0" Foreground="#FFE1EEFF"/>
                                     <TextBlock x:Name="TxtIsImagination"
                                             Style="{StaticResource SmallText}"/>
                                 </StackPanel>
@@ -171,11 +181,18 @@
                             </Button.Background>
                             <TextBlock Text="👁️‍🗨️"  FontSize="20"  FontWeight="Bold" Foreground="#FFA593FF" VerticalAlignment="Top" Margin="0,0,0,30" HorizontalAlignment="Left" Padding="40,0,0,0"/>
                         </Button>
-                        <Button Visibility="Visible" Padding="10" x:Name="BtnLock"  Style="{StaticResource ModernSoftButton}" BorderBrush="{x:Null}" Foreground="#FFD59BFF" HorizontalAlignment="Right" VerticalAlignment="Bottom" >
+                        <Button Visibility="Visible" x:Name="BtnLock"  Style="{StaticResource ModernSoftButton}" VerticalContentAlignment="Center" MinWidth="80" Foreground="{x:Null}" BorderThickness="0,1,0,1" BorderBrush="#FF272727" Margin="-10,0,0,0" >
                             <Button.Background>
-                                <SolidColorBrush Color="Black" Opacity="0.01"/>
+                                <SolidColorBrush Color="Black" Opacity="1"/>
                             </Button.Background>
-                            <TextBlock x:Name="BtnLockLabel" Text="🔒" FontSize="17"  FontWeight="Bold" Foreground="#FFA593FF" Margin="0 0 0 2"/>
+                            <TextBlock x:Name="BtnLockLabel" Text="🔒" FontSize="17"  FontWeight="Bold" Margin="0 0 0 2">
+                                <TextBlock.Foreground>
+                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                        <GradientStop Color="#FFEFE4FF"/>
+                                        <GradientStop Color="#FFC2A7EC" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </TextBlock.Foreground>
+                            </TextBlock>
                         </Button>
 
                     </Grid>
@@ -185,7 +202,7 @@
                                 Text="[DisplayName]"
                                 Foreground="#FFC7B5FF" TextAlignment="Center" FontSize="12" FontWeight="Bold" VerticalAlignment="Bottom" Margin="0,0,0,10"/>
                     <TextBlock Text="👤"
-                                FontSize="50" Foreground="#FF584C7D" TextAlignment="Center"/>
+                                FontSize="50" Foreground="#FFB3A6DC" TextAlignment="Center"/>
 
                 </Grid>
 

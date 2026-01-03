@@ -20,14 +20,14 @@
             <Border x:Name="BorderHeader" Background="#FF3D366D" Padding="0,0,0,0">
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="129" />
+                        <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition/>
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
                     <!-- existing profile text -->
-                    <StackPanel  x:Name="panelInfo" Orientation="Horizontal" Height="26" Margin="0,2,0,0" VerticalAlignment="Top" >
+                    <StackPanel  x:Name="panelInfo" Visibility="Collapsed" Orientation="Horizontal" Height="26" Margin="0,2,0,0" VerticalAlignment="Top" >
                         <TextBlock Text="👤"  FontSize="20" Foreground="#FFB8A3F7" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         <TextBlock x:Name="TbProfile" Text="[DisplayName]" Foreground="#FFC7B5FF" TextAlignment="Center" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </StackPanel>
@@ -37,13 +37,8 @@
                             <ColumnDefinition Width="323.114"/>
                         </Grid.ColumnDefinitions>
 
-                        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" Width="333">
-                            <Border MaxWidth="400" Width="250" Height="28" BorderBrush="#FF5E54A2" MinWidth="100" CornerRadius="3" BorderThickness="1,1,1,1" Background="#FF5E54A2">
-
-                                <TextBox  x:Name="TbFilterSearch"  Foreground="White" ToolTip="Search title or body .." HorizontalContentAlignment="Center" VerticalContentAlignment="Center" AutomationProperties.HelpText="Search title or body .." TextAlignment="Center" BorderThickness="1,1,1,1" Background="{x:Null}" BorderBrush="{x:Null}"/>
-
-                            </Border>
-                            <Button x:Name="btnCreate"  Style="{StaticResource ModernSoftButton}"  BorderBrush="Transparent" Foreground="{x:Null}" ClipToBounds="True" Width="80" Height="30" Margin="3,0,0,0" >
+                        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                            <Button x:Name="btnCreate"  Style="{StaticResource ModernSoftButton}"  BorderBrush="Transparent" Foreground="{x:Null}" ClipToBounds="True" Width="80" Height="30" Margin="0,0,5,0" >
                                 <Button.Background>
                                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                                         <GradientStop Color="#FF9C71DE" Offset="0"/>
@@ -51,6 +46,21 @@
                                     </LinearGradientBrush>
                                 </Button.Background>
                                 <TextBlock Text="➕ New" FontSize="15" VerticalAlignment="Center"  HorizontalAlignment="Center" Foreground="White"/>
+                            </Button>
+                            <Border MaxWidth="400" Width="250" Height="28" BorderBrush="#FF5E54A2" MinWidth="100" CornerRadius="3" BorderThickness="1,1,1,1" Background="#FF5E54A2">
+                                <TextBox  x:Name="TbFilterSearch"  Foreground="White" ToolTip="Search title or body .." HorizontalContentAlignment="Center" VerticalContentAlignment="Center" AutomationProperties.HelpText="Search title or body .." TextAlignment="Center" BorderThickness="1,1,1,1" Background="{x:Null}" BorderBrush="{x:Null}"/>
+                            </Border>
+                          
+                            <Button x:Name="btnFilterOccurred"  Style="{StaticResource ModernSoftButton}"  BorderBrush="Transparent" Foreground="{x:Null}" ClipToBounds="True"  Height="30" Margin="5,0,5,0" Background="#FF5E54A2" >
+                                <TextBlock Text="⚡" FontSize="15" VerticalAlignment="Center"  HorizontalAlignment="Center">
+                                    <TextBlock.Foreground>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="#FFD8CBFF" Offset="0.487"/>
+                                            <GradientStop Color="#FFB3A6DC" Offset="1"/>
+                                            <GradientStop Color="#FFB3A6DC" Offset="0.026"/>
+                                        </LinearGradientBrush>
+                                    </TextBlock.Foreground>
+                                </TextBlock>
                             </Button>
                         </StackPanel>
 
