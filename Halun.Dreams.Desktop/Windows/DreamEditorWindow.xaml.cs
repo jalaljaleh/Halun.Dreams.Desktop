@@ -1,7 +1,7 @@
 ﻿using Halun.Dreams.Desktop.Helpers;
 using Halun.Dreams.Net;
 using System;
-using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -11,54 +11,73 @@ namespace Halun.Dreams.Desktop.Windows
 {
     public partial class DreamEditorWindow : Window
     {
-        public Dream? ResultDream { get; private set; }
+        private readonly IDreamsClient _client;
         private readonly Dream _dream;
+        private readonly bool _isNewDream;
 
-        public DreamEditorWindow(Dream? editDream = null)
+        public Dream? ResultDream { get; private set; }
+
+        public DreamEditorWindow(IDreamsClient client, Dream? editDream = null, string defaultLocation = "")
         {
             InitializeComponent();
 
+            _client = client;
+            _isNewDream = editDream is null;
             _dream = editDream ?? new Dream();
-            Title = editDream is null
-                ? "Creating New Dream"
-                : $"Editing Dream - {editDream.Title}";
+
+            SetupUI(defaultLocation);
+            InitializeEventHandlers();
+        }
+
+        #region Initialization
+
+        private void SetupUI(string defaultLocation)
+        {
+            // Set Titles and Button labels
+            Title = _isNewDream ? "Creating New Dream" : $"Editing Dream - {_dream.Title}";
+            BtnSave.Content = _isNewDream ? "Create" : "Update";
+
+            if (_isNewDream)
+            {
+                InputDateEvent.Text = DateConverter.NowToPersianDate();
+                InputDateHour.Text = DateConverter.NowToPersian24Hour();
+                if (!string.IsNullOrWhiteSpace(defaultLocation))
+                    InputLocation.Text = defaultLocation;
+            }
+            else
+            {
+                MapModelToUi(_dream);
+            }
 
             SizeToContent = SizeToContent.Manual;
             StateChanged += OnStateChanged;
-
-            InitSliders();
-            InitTextDirection();
-            LoadDream(editDream);
         }
 
-        // -------------------- INIT --------------------
-
-        private void InitSliders()
+        private void InitializeEventHandlers()
         {
+            // Sliders
             InputLucidity.ValueChanged += (_, _) => TxtLucidity.Text = $"Lucidity | شفافیت : {InputLucidity.Value} / 10";
+            InputImportance.ValueChanged += (_, _) => TxtImportance.Text = $"Importance | اهمیت : {InputImportance.Value} / 10";
 
-            InputImportance.ValueChanged += (_, _) =>  TxtImportance.Text = $"Importance | اهمیت : {InputImportance.Value} / 10";
-        }
-
-        private void InitTextDirection()
-        {
-            foreach (var tb in new[]
-            {
-                InputTitle, InputBody, InputOpinion, InputCause,
-                InputInterpretation, InputPeople, InputLocation,
-                InputPurpose, InputForeshadowing, InputNarration
-            })
-            {
+            // Auto-Direction for Persian/English mixed text
+            var textInputs = new[] {
+                InputTitle, InputBody, InputOpinion, InputCause, InputInterpretation,
+                InputPeople, InputLocation, InputPurpose, InputForeshadowing, InputNarration
+            };
+            foreach (var tb in textInputs)
                 tb.TextChanged += (s, _) => (s as TextBox)?.ApplyDirection();
-            }
+
+            // Quick Date Buttons
+            BtnEventDateToday.Click += (s, e) => InputDateEvent.Text = DateConverter.NowToPersianDate();
+            BtnEventDateHour.Click += (s, e) => InputDateHour.Text = DateConverter.NowToPersian24Hour();
         }
 
-        // -------------------- LOAD --------------------
+        #endregion
 
-        private void LoadDream(Dream? d)
+        #region Data Mapping
+
+        private void MapModelToUi(Dream d)
         {
-            if (d is null) return;
-
             InputTitle.Text = d.Title;
             InputBody.Text = d.Body;
             InputOpinion.Text = d.Opinion;
@@ -67,14 +86,11 @@ namespace Halun.Dreams.Desktop.Windows
             InputPeople.Text = d.People;
             InputForeshadowing.Text = d.Foreshadowing;
             InputNarration.Text = d.Narration;
-
             InputDateEvent.Text = d.DateEvent;
             InputDateHour.Text = d.DateHour;
             InputDateOccurred.Text = d.DateOccurred;
-
             InputLocation.Text = d.Location;
             InputPurpose.Text = d.Purpose;
-
             InputLucidity.Value = d.Lucidity;
             InputImportance.Value = d.Importance ?? 0;
 
@@ -85,116 +101,152 @@ namespace Halun.Dreams.Desktop.Windows
             CheckIsimagination.IsChecked = d.IsImagination == 1;
         }
 
-        // -------------------- SAVE --------------------
+        private void MapUiToModel(Dream d)
+        {
+            d.Title = InputTitle.Text;
+            d.Body = InputBody.Text;
+            d.Opinion = InputOpinion.Text;
+            d.Cause = InputCause.Text;
+            d.Interpretation = InputInterpretation.Text;
+            d.Foreshadowing = InputForeshadowing.Text;
+            d.Narration = InputNarration.Text;
+            d.People = InputPeople.Text;
+            d.DateEvent = InputDateEvent.Text;
+            d.DateHour = InputDateHour.Text;
+            d.DateOccurred = InputDateOccurred.Text;
+            d.Location = InputLocation.Text;
+            d.Purpose = InputPurpose.Text;
+            d.Lucidity = (int)InputLucidity.Value;
+            d.Importance = (int)InputImportance.Value;
 
-        private void Save_Click(object sender, RoutedEventArgs e)
+            d.IsOccurred = CheckOccurred.IsChecked == true ? 1 : 0;
+            d.IsPublic = CheckPublic.IsChecked == true ? 1 : 0;
+            d.IsSpoiler = CheckSpoiled.IsChecked == true ? 1 : 0;
+            d.IsLocked = CheckLocked.IsChecked == true ? 1 : 0;
+            d.IsImagination = CheckIsimagination.IsChecked == true ? 1 : 0;
+        }
+
+        #endregion
+
+        #region Actions & Persistence
+
+        private async void Save_Click(object sender, RoutedEventArgs e)
         {
             if (!ValidateInputs()) return;
 
-            _dream.Title = InputTitle.Text;
-            _dream.Body = InputBody.Text;
-            _dream.Opinion = InputOpinion.Text;
-            _dream.Cause = InputCause.Text;
-            _dream.Interpretation = InputInterpretation.Text;
-            _dream.Foreshadowing = InputForeshadowing.Text;
-            _dream.Narration = InputNarration.Text;
-            _dream.People = InputPeople.Text;
+            MapUiToModel(_dream);
+            SetBusyState(true);
 
-            _dream.DateEvent = InputDateEvent.Text;
-            _dream.DateHour = InputDateHour.Text;
-            _dream.DateOccurred = InputDateOccurred.Text;
+            try
+            {
+                if (_isNewDream)
+                {
+                    ResultDream = await _client.DreamService.CreateAsync(_dream);
+                }
+                else
+                {
+                    await _client.DreamService.UpdateAsync(_client.Me.Username, _dream.Id, _dream);
+                    ResultDream = _dream;
+                }
 
-            _dream.Location = InputLocation.Text;
-            _dream.Purpose = InputPurpose.Text;
-
-            _dream.Lucidity = (int)InputLucidity.Value;
-            _dream.Importance = (int)InputImportance.Value;
-
-            _dream.IsOccurred = CheckOccurred.IsChecked == true ? 1 : 0;
-            _dream.IsPublic = CheckPublic.IsChecked == true ? 1 : 0;
-            _dream.IsSpoiler = CheckSpoiled.IsChecked == true ? 1 : 0;
-            _dream.IsLocked = CheckLocked.IsChecked == true ? 1 : 0;
-            _dream.IsImagination = CheckIsimagination.IsChecked == true ? 1 : 0;
-
-            ResultDream = _dream;
-            DialogResult = true;
-            Close();
+                DialogResult = true;
+                Close();
+            }
+            catch (Exception err)
+            {
+                LabelStatus.Text = $"Error: {err.Message}";
+                BtnSave.Content = "Retry";
+                await Task.Delay(3000);
+                SetBusyState(false);
+            }
         }
 
-        // -------------------- VALIDATION --------------------
+        private void SetBusyState(bool isBusy)
+        {
+            GridMain.IsEnabled = !isBusy;
+            MainScroller.Visibility = isBusy ? Visibility.Hidden : Visibility.Visible;
+            LabelStatus.Visibility = isBusy ? Visibility.Visible : Visibility.Collapsed;
+
+            if (isBusy)
+            {
+                LabelStatus.Text = _isNewDream ? "در حال ایجاد رویای جدید..." : "در حال اعمال تغییرات...";
+                BtnSave.Content = _isNewDream ? "Creating" : "Editing";
+            }
+        }
+
+        #endregion
+
+        #region Validation
 
         private bool ValidateInputs()
         {
-            bool ok = true;
-
-            ok &= ValidateHour(InputDateHour);
-            ok &= ValidatePersianDate(InputDateEvent);
+            bool isHourValid = ValidateHour(InputDateHour);
+            bool isEventDateValid = ValidatePersianDate(InputDateEvent);
+            bool isOccurredDateValid = true;
 
             if (CheckOccurred.IsChecked == true)
-                ok &= ValidatePersianDate(InputDateOccurred);
+                isOccurredDateValid = ValidatePersianDate(InputDateOccurred);
 
-            return ok;
+            return isHourValid && isEventDateValid && isOccurredDateValid;
         }
 
         private bool ValidateHour(TextBox tb)
         {
             var parts = tb.Text.Split(':');
-            bool valid =
-                parts.Length == 2 &&
-                int.TryParse(parts[0], out int h) &&
-                int.TryParse(parts[1], out int m) &&
-                h is >= 0 and <= 23 &&
-                m is >= 0 and <= 59;
+            bool valid = parts.Length == 2 &&
+                         int.TryParse(parts[0], out int h) &&
+                         int.TryParse(parts[1], out int m) &&
+                         h is >= 0 and <= 23 && m is >= 0 and <= 59;
 
-            SetBorder(tb, valid);
+            HighlightValidation(tb, valid);
             return valid;
         }
 
         private bool ValidatePersianDate(TextBox tb)
         {
             bool valid = DateConverter.TryParsePersian(tb.Text.Trim(), out _);
-            SetBorder(tb, valid);
+            HighlightValidation(tb, valid);
             return valid;
         }
 
-        private static void SetBorder(Control c, bool valid)
+        private void HighlightValidation(Control c, bool isValid)
         {
-            c.BorderBrush = valid ? Brushes.Green : Brushes.Red;
-            c.BorderThickness = valid ? new Thickness(0) : new Thickness(1.5);
+            c.BorderBrush = isValid ? Brushes.Green : Brushes.Red;
+            c.BorderThickness = new Thickness(isValid ? 0 : 1.5);
         }
 
-        // -------------------- WINDOW CHROME --------------------
+        #endregion
 
-        private void Cancel_Click(object _, RoutedEventArgs __)
+        #region Window Controls
+
+        private void Close_Click(object sender, RoutedEventArgs e) { DialogResult = false; Close(); }
+        private void Min_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+
+        private void MaxRestore_Click(object sender, RoutedEventArgs e)
         {
-            DialogResult = false;
-            Close();
-        }
-
-        private void Min_Click(object _, RoutedEventArgs __) =>
-            WindowState = WindowState.Minimized;
-
-        private void MaxRestore_Click(object _, RoutedEventArgs __)
-        {
-            bool normal = WindowState == WindowState.Normal;
-            WindowState = normal ? WindowState.Maximized : WindowState.Normal;
-            MaxHeight = normal ? SystemParameters.WorkArea.Height : double.PositiveInfinity;
-            MaxWidth = normal ? SystemParameters.WorkArea.Width : double.PositiveInfinity;
-        }
-
-        private void OnStateChanged(object? _, EventArgs __)
-        {
-            bool max = WindowState == WindowState.Maximized;
-            IconMax.Visibility = max ? Visibility.Collapsed : Visibility.Visible;
-            IconRestore.Visibility = max ? Visibility.Visible : Visibility.Collapsed;
-        }
-
-        private void TitleArea_MouseLeftButtonDown(object _, MouseButtonEventArgs e)
-        {
-            if (e.ClickCount == 2)
-                MaxRestore_Click(_, e);
+            if (WindowState == WindowState.Normal)
+            {
+                MaxHeight = SystemParameters.WorkArea.Height;
+                MaxWidth = SystemParameters.WorkArea.Width;
+                WindowState = WindowState.Maximized;
+            }
             else
-                DragMove();
+            {
+                WindowState = WindowState.Normal;
+            }
+        }
+
+        private void OnStateChanged(object? sender, EventArgs e)
+        {
+            bool isMaximized = WindowState == WindowState.Maximized;
+            IconMax.Visibility = isMaximized ? Visibility.Collapsed : Visibility.Visible;
+            IconRestore.Visibility = isMaximized ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private void TitleArea_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ClickCount == 2) MaxRestore_Click(sender, e);
+            else DragMove();
         }
 
         protected override void OnSourceInitialized(EventArgs e)
@@ -203,13 +255,6 @@ namespace Halun.Dreams.Desktop.Windows
             Desktop.Utils.WindowMaximizationHelper.EnsureMaximizedBounds(this);
         }
 
-        private void Close_Click(object sender, RoutedEventArgs e)
-        {
-            DialogResult = false;
-            Close();
-        }
-
-
-
+        #endregion
     }
 }

@@ -90,7 +90,7 @@
                     <ColumnDefinition Width="104"/>
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
-                <Border x:Name="BorderMain" Style="{StaticResource RowHeader}"  MouseLeftButtonUp="ToggleExpand" CornerRadius="0,0,0,0" Grid.Column="1" BorderBrush="{x:Null}"  >
+                <Border x:Name="BorderMain" Style="{StaticResource RowHeader}"   CornerRadius="0,0,0,0" Grid.Column="1" BorderBrush="{x:Null}"  >
 
                     <Border.Background>
                         <SolidColorBrush Color="Black" Opacity="1"/>
@@ -181,7 +181,7 @@
                             </Button.Background>
                             <TextBlock Text="👁️‍🗨️"  FontSize="20"  FontWeight="Bold" Foreground="#FFA593FF" VerticalAlignment="Top" Margin="0,0,0,30" HorizontalAlignment="Left" Padding="40,0,0,0"/>
                         </Button>
-                        <Button Visibility="Visible" x:Name="BtnLock"  Style="{StaticResource ModernSoftButton}" VerticalContentAlignment="Center" MinWidth="80" Foreground="{x:Null}" BorderThickness="0,1,0,1" BorderBrush="#FF272727" Margin="-10,0,0,0" >
+                        <Button Visibility="Visible" x:Name="BtnLock"  Style="{StaticResource ModernSoftButton}" VerticalContentAlignment="Center" MinWidth="80" Foreground="{x:Null}" BorderBrush="{x:Null}" Margin="-10,0,0,0" >
                             <Button.Background>
                                 <SolidColorBrush Color="Black" Opacity="1"/>
                             </Button.Background>
@@ -300,11 +300,7 @@
                         </StackPanel>
                         <Grid x:Name="PanelActions" Height="40">
 
-                            <Button x:Name="BtnCopy"
-                                Style="{StaticResource ModernSoftButton}"
-                                Background="#FF5959D6"
-                                BorderBrush="{x:Null}"
-                                Cursor="Hand" Foreground="{x:Null}" HorizontalAlignment="Left" MinWidth="100">
+                            <Button x:Name="BtnCopy"  Style="{StaticResource ModernSoftButton}" Background="#FF5959D6"  BorderBrush="{x:Null}"  Cursor="Hand" Foreground="{x:Null}" HorizontalAlignment="Left" MinWidth="100">
                                 <TextBlock x:Name="BtnCopyLabel" Text="Copy"
                                     FontSize="15"
                                     VerticalAlignment="Center"
@@ -316,7 +312,7 @@
                                 Background="#1D1D22"
                                 BorderBrush="{x:Null}"
                                 Cursor="Hand"
-                                Click="BtnEdit_Click" HorizontalAlignment="Right" Margin="0,0,85,0" MinWidth="114" Width="149">
+                                 HorizontalAlignment="Right" Margin="0,0,85,0" MinWidth="114" Width="149">
                                 <TextBlock Text="Edit"
                                     FontSize="15"
                                     VerticalAlignment="Center"
@@ -328,7 +324,7 @@
                                 Background="#FF7D1D1D"
                                 BorderBrush="{x:Null}"
                                 Cursor="Hand"
-                                Click="BtnDelete_Click" HorizontalAlignment="Right" MinWidth="72" Width="80">
+                                 HorizontalAlignment="Right" MinWidth="72" Width="80">
                                 <TextBlock Text="Delete"
                                     FontSize="15"
                                     VerticalAlignment="Center"

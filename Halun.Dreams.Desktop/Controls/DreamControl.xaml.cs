@@ -1,8 +1,9 @@
-﻿
-using Halun.Dreams.Desktop.Helpers;
+﻿using Halun.Dreams.Desktop.Helpers;
 using Halun.Dreams.Desktop.Windows;
 using Halun.Dreams.Net;
 using System;
+using System.Text;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -16,283 +17,109 @@ namespace Halun.Dreams.Desktop.Controls
         public event Action<Dream>? EditRequested;
         public event Action<Dream>? DeleteRequested;
 
-        public Dream _dream;
+        public Dream _dream = new();
         private readonly IDreamsClient _client;
-        bool isEditable;
+        private bool _isLocked = false;
+        private bool _isExpanded = false;
+
         public DreamControl(IDreamsClient client, bool isEditable)
         {
             _client = client;
-            this.isEditable = isEditable;
-
             InitializeComponent();
 
-            if (isEditable is false)
-            {
-                this.BtnDelete.Visibility = Visibility.Collapsed;
-                this.BtnEdit.Visibility = Visibility.Collapsed;
-            }
+            // Set Permissions
+            BtnDelete.Visibility = isEditable ? Visibility.Visible : Visibility.Collapsed;
+            BtnEdit.Visibility = isEditable ? Visibility.Visible : Visibility.Collapsed;
 
-            this.BtnSpoiler.Click += BtnSpoiler_Click;
-            this.BtnLock.Click += BtnLock_Click;
-            this.BtnCopy.Click += BtnCopy_Click;
+            // Wire up static events
+            BtnSpoiler.Click += BtnSpoiler_Click;
+            BtnLock.Click += BtnLock_Click;
+            BtnCopy.Click += BtnCopy_Click;
+            BtnEdit.Click += (s, e) => EditRequested?.Invoke(_dream);
+            BtnDelete.Click += (s, e) => DeleteRequested?.Invoke(_dream);
 
+            this.BorderMain.MouseLeftButtonDown += (s, e) => ToggleExpand();
         }
 
-        private async void BtnCopy_Click(object sender, RoutedEventArgs e)
-        {
-            string content = string.Empty;
-
-            content += "\nTitle: " + _dream.Title;
-            content += "\nBody: " + _dream.Body;
-            content += "\nPurpose: " + _dream.Purpose;
-            content += "\nNarration: " + _dream.Narration;
-            content += "\nPeople: " + _dream.People;
-            content += "\nInterpretation: " + _dream.Interpretation;
-
-            content += "\nDateHour: " + _dream.DateHour;
-            content += "\nCause: " + _dream.Cause;
-            content += "\nDateEvent: " + _dream.DateEvent;
-            content += "\nDateOccurred: " + _dream.DateOccurred;
-            content += "\nLocation: " + _dream.Location;
-            content += "\nOpinion: " + _dream.Opinion;
-            content += "\nIs_Imagination: " + _dream.IsImagination;
-            content += "\nImportance: " + _dream.Importance;
-
-
-
-            Clipboard.SetText(content);
-
-            this.BtnCopyLabel.Text = "Copied To Clipboard";
-            await Task.Delay(2000);
-            this.BtnCopyLabel.Text = "Copy";
-
-        }
-
-        private void BtnLock_Click(object sender, RoutedEventArgs e)
-        {
-            var login = new LoginWindow(_client, LoginWindow.LoginType.Lock);
-            var loginResult = login.ShowDialog();
-            if ((loginResult.HasValue && loginResult.Value) is true)
-            {
-                ApplyLock(false);
-            }
-        }
-
-        private void BtnSpoiler_Click(object sender, RoutedEventArgs e)
-        {
-            ApplySpoiler(TxtTitle.Visibility == Visibility.Visible);
-            _ = Task.Run(async () =>
-            {
-                await Task.Delay(3000);
-                this.Dispatcher.Invoke(() =>
-                {
-                    ApplySpoiler(true);
-                });
-
-            });
-        }
-        public void ApplySpoiler(bool spoiled)
-        {
-            if (spoiled)
-            {
-                TxtTitle.Visibility = Visibility.Hidden;
-                BtnSpoiler.Visibility = Visibility.Visible;
-            }
-            else
-            {
-                TxtTitle.Visibility = Visibility.Visible;
-                BtnSpoiler.Visibility = Visibility.Hidden;
-            }
-        }
-        private bool _islocked = false;
-        public void ApplyLock(bool locked)
-        {
-            _islocked = locked;
-            if (locked)
-            {
-                BtnLock.HorizontalAlignment = HorizontalAlignment.Stretch;
-                BtnLock.Visibility = Visibility.Visible;
-                if (_isExpanded)
-                    ToggleExpand(true);
-                BtnLockLabel.Text = "🔒";
-            }
-            else
-            {
-                if (_dream.IsLocked == 1)
-                {
-                    BtnLock.HorizontalAlignment = HorizontalAlignment.Right;
-                    BtnLockLabel.Text = "🔓";
-
-                }else
-                    BtnLock.Visibility = Visibility.Collapsed;
-
-
-            }
-        }
         public void SetDream(Dream dream)
         {
             _dream = dream ?? new Dream();
 
+            // 1. Security & Visibility States
             ApplyLock(_dream.IsLocked == 1);
-
             ApplySpoiler(_dream.IsSpoiler == 1);
 
+            // 2. Text Content
             TxtTitle.Text = string.IsNullOrWhiteSpace(_dream.Title) ? "[Untitled]" : _dream.Title;
+            TxtDisplayName.Text = _dream.Owner?.Username ?? _client.Me.Username;
 
-            // owner profile
-            if (_dream.Owner is null)
-                TxtDisplayName.Text = _client.Me.Username;
-            else
-                TxtDisplayName.Text = _dream.Owner.Username;
+            UpdateField(PanelBody, TxtBody, _dream.Body);
+            UpdateField(PanelPurpose, TxtPurpose, _dream.Purpose);
+            UpdateField(PanelOpinion, TxtOpinion, _dream.Opinion);
+            UpdateField(PanelCause, TxtCause, _dream.Cause);
+            UpdateField(PanelInterpretation, TxtInterpretation, _dream.Interpretation);
+            UpdateField(PanelForeshadowing, TxtForeshadowing, _dream.Foreshadowing);
+            UpdateField(PanelNarration, TxtNarration, _dream.Narration);
+            UpdateField(PanelPeople, TxtPeople, _dream.People);
 
-            // BODY
-            if (string.IsNullOrWhiteSpace(_dream.Body))
-                PanelBody.Visibility = Visibility.Collapsed;
-            else
-                TxtBody.Text = _dream.Body;
+            // 3. Metadata & Dates
+            SetupDateInfo();
+            SetupAgeAndOccurrence();
 
-            // PURPOSE
-            if (string.IsNullOrWhiteSpace(_dream.Purpose))
-            {
-                PanelPurpose.Visibility = Visibility.Collapsed;
-                TxtPurpose.Text = string.Empty;
-            }
-            else
-            {
-                PanelPurpose.Visibility = Visibility.Visible;
-                TxtPurpose.Text = _dream.Purpose;
-            }
+            // 4. Visual Styling (Lucidity/Imagination)
+            ApplyLucidityStyling();
+            BorderParent.Opacity = _dream.IsImagination == 1 ? 0.5 : 1.0;
 
-            // OPINION
-            if (string.IsNullOrWhiteSpace(_dream.Opinion))
-            {
-                PanelOpinion.Visibility = Visibility.Collapsed;
-                TxtOpinion.Text = string.Empty;
-            }
-            else
-            {
-                PanelOpinion.Visibility = Visibility.Visible;
-                TxtOpinion.Text = _dream.Opinion;
-            }
+            ApplyFlowDirectionPerElement();
+        }
 
-            // CAUSE
-            if (string.IsNullOrWhiteSpace(_dream.Cause))
-            {
-                PanelCause.Visibility = Visibility.Collapsed;
-                TxtCause.Text = string.Empty;
-            }
-            else
-            {
-                PanelCause.Visibility = Visibility.Visible;
-                TxtCause.Text = _dream.Cause;
-            }
+        #region UI Logic Helpers
 
-            // INTERPRETATION
-            if (string.IsNullOrWhiteSpace(_dream.Interpretation))
-                PanelInterpretation.Visibility = Visibility.Collapsed;
-            else
-            {
-                PanelInterpretation.Visibility = Visibility.Visible;
-                TxtInterpretation.Text = _dream.Interpretation;
-            }
-            // Foreshadowing
-            if (string.IsNullOrWhiteSpace(_dream.Foreshadowing))
-                PanelForeshadowing.Visibility = Visibility.Collapsed;
-            else
-            {
-                PanelForeshadowing.Visibility = Visibility.Visible;
-                TxtForeshadowing.Text = _dream.Foreshadowing;
-            }
+        private void UpdateField(FrameworkElement panel, TextBlock textControl, string? value)
+        {
+            bool hasValue = !string.IsNullOrWhiteSpace(value);
+            panel.Visibility = hasValue ? Visibility.Visible : Visibility.Collapsed;
+            if (hasValue) textControl.Text = value;
+        }
 
-            // Foreshadowing
-            if (string.IsNullOrWhiteSpace(_dream.Narration))
-                PanelNarration.Visibility = Visibility.Collapsed;
-            else
-            {
-                PanelNarration.Visibility = Visibility.Visible;
-                TxtNarration.Text = _dream.Narration;
-            }
-
-
-            // PEOPLE
-            if (string.IsNullOrWhiteSpace(_dream.People))
-            {
-                PanelPeople.Visibility = Visibility.Collapsed;
-                TxtPeople.Text = string.Empty;
-            }
-            else
-            {
-                PanelPeople.Visibility = Visibility.Visible;
-                TxtPeople.Text = _dream.People;
-            }
-
-            // DATE
+        private void SetupDateInfo()
+        {
             if (string.IsNullOrWhiteSpace(_dream.DateEvent))
             {
                 TxtDate.Text = "No date";
+                TxtCreatedTimeRelative.Text = "";
             }
             else
             {
-                TxtDate.Text = _dream.DateEvent + " : " + (_dream.DateHour ?? "00:00");
-
-
+                TxtDate.Text = $"{_dream.DateEvent} : {_dream.DateHour ?? "00:00"}";
                 try
                 {
                     TxtCreatedTimeRelative.FlowDirection = FlowDirection.RightToLeft;
-                    TxtCreatedTimeRelative.Text = DateConverter.DiffPersian(_dream.DateEvent, DateConverter.NowToPersianDate()).ToRelativeString();
+                    var diff = DateConverter.DiffPersian(_dream.DateEvent, DateConverter.NowToPersianDate());
+                    TxtCreatedTimeRelative.Text = diff.ToRelativeString();
                 }
-                catch
-                {
-                    TxtCreatedTimeRelative.Text = "";
-                }
+                catch { TxtCreatedTimeRelative.Text = ""; }
             }
 
-
-            // LOCATION
-            if (string.IsNullOrWhiteSpace(_dream.Location))
-                TxtLocation.Text = "Unknown";
-            else
-                TxtLocation.Text = _dream.Location;
-
-            // TxtImporatnce
-            if (string.IsNullOrWhiteSpace(_dream.Importance.ToString()))
-                TxtImporatnce.Text = "0";
-            else
-                TxtImporatnce.Text = _dream.Importance.ToString();
-
-
-            // LUCIDITY (treat 0 as "no value" and collapse lucidity part if you prefer)
-            if (_dream.Lucidity <= 0)
-                TxtLucidity.Text = string.Empty;
-            // If you had a containing panel for lucidity, collapse it; assuming it's inline, we hide text
-            else
-                TxtLucidity.Text = $" {_dream.Lucidity}";
-
-            // ------------- Imagination -----------
+            TxtLocation.Text = string.IsNullOrWhiteSpace(_dream.Location) ? "Unknown" : _dream.Location;
+            TxtImporatnce.Text = _dream.Importance.ToString();
+            TxtLucidity.Text = _dream.Lucidity > 0 ? $" {_dream.Lucidity}" : "";
             TxtIsImagination.Text = _dream.IsImagination == 0 ? "No" : "Yes";
+        }
 
-            // IS_OCCURRED
+        private void SetupAgeAndOccurrence()
+        {
+            // Occurrence logic
             if (_dream.IsOccurred == 1)
             {
                 BorderParent.BorderThickness = new Thickness(2);
-
-                if (!string.IsNullOrWhiteSpace(_dream.DateEvent) || !string.IsNullOrWhiteSpace(_dream.DateOccurred))
+                try
                 {
-                    try
-                    {
-                        var ageShamsi = DateConverter.DiffPersian(_dream.DateEvent, _dream.DateOccurred).ToRelativeString("بعد");
-
-                        var ageHijri = DateConverter.DiffHijri(_dream.DateEvent, _dream.DateOccurred).ToRelativeString("بعد");
-
-                        TxtIsOccurred.Text = $" 🌘 قمری: {ageHijri}  | ☀️ شمسی: {ageShamsi}";
-                    }
-                    catch
-                    {
-                        TxtIsOccurred.Text = _dream.DateOccurred + $" err";
-                    }
+                    var ageShamsi = DateConverter.DiffPersian(_dream.DateEvent, _dream.DateOccurred).ToRelativeString("بعد");
+                    var ageHijri = DateConverter.DiffHijri(_dream.DateEvent, _dream.DateOccurred).ToRelativeString("بعد");
+                    TxtIsOccurred.Text = $" 🌘 قمری: {ageHijri}  | ☀️ شمسی: {ageShamsi}";
                 }
-                else TxtIsOccurred.Text = $"Yes";
-
+                catch { TxtIsOccurred.Text = "Yes"; }
                 TxtIsOccurred.FlowDirection = FlowDirection.RightToLeft;
             }
             else
@@ -301,91 +128,109 @@ namespace Halun.Dreams.Desktop.Controls
                 TxtIsOccurred.Text = "No";
             }
 
-            // Age
-            if (string.IsNullOrWhiteSpace(_dream.DateEvent) || string.IsNullOrWhiteSpace(_client.Me.Birthday))
-                TxtLocation.Text = "0";
+            // User Age logic
+            try
+            {
+                var ageShamsi = DateConverter.DiffPersian(_client.Me.Birthday, _dream.DateEvent);
+                var ageHijri = DateConverter.DiffHijri(_client.Me.Birthday, _dream.DateEvent);
+                TxtUserAge.Text = $" 🌘 قمری: {ageHijri}  | ☀️ شمسی: {ageShamsi}";
+                TxtUserAge.FlowDirection = FlowDirection.RightToLeft;
+            }
+            catch { TxtUserAge.Text = "---"; }
+        }
+
+        private void ApplyLucidityStyling()
+        {
+            double rawOpacity = _dream.Lucidity / 10.0;
+            double opacity = Math.Clamp(rawOpacity, 0.08, 0.95);
+
+            if (BorderMain.Background is SolidColorBrush scb)
+            {
+                scb.Opacity = opacity;
+            }
             else
             {
-                try
-                {
-                    var ageShamsi = DateConverter.DiffPersian(_client.Me.Birthday, _dream.DateEvent);
-
-                    var ageHijri = DateConverter.DiffHijri(_client.Me.Birthday, _dream.DateEvent);
-
-                    TxtUserAge.Text = $" 🌘 قمری: {ageHijri}  | ☀️ شمسی: {ageShamsi}";
-
-                    TxtUserAge.FlowDirection = FlowDirection.RightToLeft;
-                }
-                catch
-                {
-                    TxtUserAge.Text = "000";
-
-                }
-            }
-
-
-            double rawOpacity = (_dream.Lucidity / 10.0); // 0..1 if lucidity is 0..5
-            double opacity = Math.Max(0.08, Math.Min(0.95, rawOpacity));
-            if (BorderMain.Background is SolidColorBrush scb)
-                scb.Opacity = opacity;
-            else
                 BorderMain.Background = new SolidColorBrush(Color.FromArgb((byte)(opacity * 255), 0, 0, 0));
+            }
+        }
 
+        #endregion
 
-            if (_dream.IsImagination == 1)
-                this.BorderParent.Opacity = 0.5;
+        #region Actions
+
+        private async void BtnCopy_Click(object sender, RoutedEventArgs e)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine($"Title: {_dream.Title}");
+            sb.AppendLine($"Body: {_dream.Body}");
+            sb.AppendLine($"Location: {_dream.Location}");
+            sb.AppendLine($"Date: {_dream.DateEvent} {_dream.DateHour}");
+
+            Clipboard.SetText(sb.ToString());
+
+            BtnCopyLabel.Text = "Copied To Clipboard";
+            await Task.Delay(2000);
+            BtnCopyLabel.Text = "Copy";
+        }
+
+        private void BtnLock_Click(object sender, RoutedEventArgs e)
+        {
+            var login = new LoginWindow(_client, LoginWindow.LoginType.Lock);
+            if (login.ShowDialog() == true)
+            {
+                ApplyLock(false);
+            }
+        }
+
+        private void BtnSpoiler_Click(object sender, RoutedEventArgs e)
+        {
+            ApplySpoiler(TxtTitle.Visibility == Visibility.Visible);
+
+            // Auto-hide after 3 seconds
+            Task.Delay(3000).ContinueWith(_ =>
+                Dispatcher.Invoke(() => ApplySpoiler(true)),
+                TaskScheduler.FromCurrentSynchronizationContext());
+        }
+
+        public void ApplySpoiler(bool isHidden)
+        {
+            TxtTitle.Visibility = isHidden ? Visibility.Hidden : Visibility.Visible;
+            BtnSpoiler.Visibility = isHidden ? Visibility.Visible : Visibility.Hidden;
+        }
+
+        public void ApplyLock(bool locked)
+        {
+            _isLocked = locked;
+            if (locked)
+            {
+                BtnLock.HorizontalAlignment = HorizontalAlignment.Stretch;
+                BtnLock.Visibility = Visibility.Visible;
+                if (_isExpanded) ToggleExpand(true);
+                BtnLockLabel.Text = "🔒";
+            }
             else
-                this.BorderParent.Opacity = 1;
-
-            ApplyFlowDirectionPerElement();
+            {
+                BtnLock.Visibility = _dream.IsLocked == 1 ? Visibility.Visible : Visibility.Collapsed;
+                BtnLock.HorizontalAlignment = HorizontalAlignment.Right;
+                BtnLockLabel.Text = "🔓";
+            }
         }
 
-        private void ApplyFlowDirectionPerElement()
-        {
-            TxtTitle.ApplyDirection();
-            //PanelContent.FlowDirection = TxtBody.GetDirection();
-            //PanelPurpose.FlowDirection = TxtPurpose.GetDirection();
-            //PanelOpinion.FlowDirection = TxtOpinion.GetDirection();
-            //PanelCause.FlowDirection = TxtCause.GetDirection();
-            //PanelInterpretation.FlowDirection = TxtInterpretation.GetDirection();
-            //PanelPeople.FlowDirection = TxtPeople.GetDirection();
-
-        }
-        private void BtnEdit_Click(object sender, RoutedEventArgs e)
-        {
-            EditRequested?.Invoke(_dream);
-        }
-
-        private void BtnDelete_Click(object sender, RoutedEventArgs e)
-        {
-            DeleteRequested?.Invoke(_dream);
-        }
-        private bool _isExpanded = false;
-
-        private void ToggleExpand(object sender, MouseButtonEventArgs e)
-        {
-            ToggleExpand();
-        }
-
-        // Public toggle method so you can call it from code too
         public void ToggleExpand(bool force = false)
         {
-            if (!force && _islocked) return;
+            if (!force && _isLocked) return;
 
-            var expandKey = _isExpanded ? "CollapseBox" : "ExpandBox";
-            if (TryFindResource(expandKey) is Storyboard sb)
-            {
-                // Stop the opposite storyboard if running, then begin the requested one
-                var otherKey = _isExpanded ? "ExpandBox" : "CollapseBox";
-                if (TryFindResource(otherKey) is Storyboard otherSb)
-                {
-                    otherSb.Stop(this);
-                }
+            string expandKey = _isExpanded ? "CollapseBox" : "ExpandBox";
+            string otherKey = _isExpanded ? "ExpandBox" : "CollapseBox";
 
-                sb.Begin(this, true);
-            }
+            if (TryFindResource(otherKey) is Storyboard otherSb) otherSb.Stop(this);
+            if (TryFindResource(expandKey) is Storyboard sb) sb.Begin(this, true);
 
             _isExpanded = !_isExpanded;
         }
+
+        private void ApplyFlowDirectionPerElement() => TxtTitle.ApplyDirection();
+
+        #endregion
     }
 }

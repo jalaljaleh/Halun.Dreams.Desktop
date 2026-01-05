@@ -97,8 +97,8 @@
     </ControlTemplate>
 
     <Style x:Key="ModernSoftButton" TargetType="Button">
-        <Setter Property="MinHeight" Value="30"/>
-        <Setter Property="MinWidth" Value="50"/>
+        <Setter Property="MinHeight" Value="20"/>
+        <Setter Property="MinWidth" Value="25"/>
         <Setter Property="Padding" Value="0"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="SemiBold"/>

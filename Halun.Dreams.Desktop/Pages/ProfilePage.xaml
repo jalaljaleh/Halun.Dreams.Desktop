@@ -51,8 +51,8 @@
                         </StackPanel>
                     </Border>
 
-                    <Button Style="{StaticResource ModernSoftButton}" Content="Edit" Background="#FF5C3CA4" Margin="10,10,10,0" IsEnabled="False" />
-                    <Button x:Name="BtnChangePassword" Style="{StaticResource ModernSoftButton}" Content="Change Password" Background="#FFAB4E3A" Margin="10,10,10,0"  />
+                    <Button Style="{StaticResource ModernSoftButton}" Content="Edit" Background="#FF5C3CA4" Margin="10,10,10,0" IsEnabled="False" Height="34" />
+                    <Button x:Name="BtnChangePassword" Style="{StaticResource ModernSoftButton}" Content="Change Password" Background="#FFAB4E3A" Margin="10,10,10,0" Height="34"  />
                     <Separator Margin="10" Background="#FF5B5B5B"/>
                     <StackPanel Margin="10,0,0,0">
                         <TextBlock x:Name="TxtId" Foreground="#FF989898" Text="[Id]"/>

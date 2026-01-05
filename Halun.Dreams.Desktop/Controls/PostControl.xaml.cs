@@ -1,5 +1,4 @@
-﻿using Halun.Dreams.Desktop.Pages;
-using Halun.Dreams.Net;
+﻿using Halun.Dreams.Net;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -11,38 +10,32 @@ namespace Halun.Dreams.Desktop.Controls
     public partial class PostControl : UserControl
     {
         public Post Post { get; private set; }
-        readonly PostsPage _parent;
-        public PostControl(PostsPage parent, Post post)
+
+        // DECOUPLING: Use Actions/Events instead of passing the Parent Page
+        public event Action<PostControl>? EditRequested;
+        public event Action<PostControl>? DeleteRequested;
+
+        public PostControl(Post post, bool isEditable)
         {
             InitializeComponent();
-            _parent = parent;
-
             Post = post;
 
+            // Set the visual data
+            TbBody.Text = post.Body;
             GridPost.FlowDirection = FlowDirection.RightToLeft;
 
+            // Permissions logic (no longer depends on parent class type)
+            CMenu.Visibility = isEditable ? Visibility.Visible : Visibility.Collapsed;
+
+            // Initialize selection visual state
             Loaded += (s, e) => UpdateSelectionVisual(IsSelected);
 
-            if(parent.is_editAble is false)
-            {
-                this.CMenu.Visibility = Visibility.Collapsed;
-            }
-
-            BtnEdit.Click += BtnEdit_Click;
-            BtnDelete.Click += BtnDelete_Click;
+            BtnEdit.Click += (s, e) => EditRequested?.Invoke(this);
+            BtnDelete.Click += (s, e) => DeleteRequested?.Invoke(this);
         }
 
-        private void BtnDelete_Click(object sender, RoutedEventArgs e)
-        {
-            _parent.DeletePost(this);
-        }
+        #region Dependency Properties
 
-        private void BtnEdit_Click(object sender, RoutedEventArgs e)
-        {
-            _parent.StartEditingPost(this);
-        }
-
-        // IsSelected dependency property
         public static readonly DependencyProperty IsSelectedProperty =
             DependencyProperty.Register(nameof(IsSelected), typeof(bool), typeof(PostControl),
                 new PropertyMetadata(false, OnIsSelectedChanged));
@@ -55,14 +48,20 @@ namespace Halun.Dreams.Desktop.Controls
 
         private static void OnIsSelectedChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            var ctl = (PostControl)d;
-            ctl.UpdateSelectionVisual((bool)e.NewValue);
-            ctl.RaiseSelectionChanged();
+            if (d is PostControl ctl)
+            {
+                ctl.UpdateSelectionVisual((bool)e.NewValue);
+                ctl.RaiseSelectionChanged();
+            }
         }
 
-        // Optional routed event so parent can listen
+        #endregion
+
+        #region Routed Events
+
         public static readonly RoutedEvent SelectionChangedEvent =
-            EventManager.RegisterRoutedEvent(nameof(SelectionChanged), RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(PostControl));
+            EventManager.RegisterRoutedEvent(nameof(SelectionChanged), RoutingStrategy.Bubble,
+                typeof(RoutedEventHandler), typeof(PostControl));
 
         public event RoutedEventHandler SelectionChanged
         {
@@ -72,37 +71,43 @@ namespace Halun.Dreams.Desktop.Controls
 
         private void RaiseSelectionChanged()
         {
-            var args = new RoutedEventArgs(SelectionChangedEvent, this);
-            RaiseEvent(args);
+            RaiseEvent(new RoutedEventArgs(SelectionChangedEvent, this));
         }
 
-        // Toggle on outer border click; ignore direct checkbox clicks
+        #endregion
+
+        #region UI Interactions & Animations
+
         private void OuterBorder_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
-            if (e.OriginalSource is CheckBox) return;
+            // Ignore if user clicked a button or checkbox specifically
+            if (e.OriginalSource is CheckBox || e.OriginalSource is Button) return;
+
             IsSelected = !IsSelected;
         }
 
-        // Animate overlay opacity and invoke shadow when selected
         private void UpdateSelectionVisual(bool isSelected)
         {
-            // overlay opacity animation
-            var overlayTo = isSelected ? 0.12 : 0.0;
-            var overlayAnim = new DoubleAnimation(overlayTo, TimeSpan.FromMilliseconds(140));
+            // 1. Overlay Animation
+            var overlayAnim = new DoubleAnimation(isSelected ? 0.12 : 0.0, TimeSpan.FromMilliseconds(140));
             SelectedOverlay.BeginAnimation(OpacityProperty, overlayAnim);
 
-            // animate scale pulse when selecting
+            // 2. Pulse Scale Animation
             if (isSelected)
             {
-                var pulse = new DoubleAnimation(1.02, 1.0, TimeSpan.FromMilliseconds(160)) { AutoReverse = false };
+                var pulse = new DoubleAnimation(1.02, 1.0, TimeSpan.FromMilliseconds(160));
                 RootScale.BeginAnimation(System.Windows.Media.ScaleTransform.ScaleXProperty, pulse);
                 RootScale.BeginAnimation(System.Windows.Media.ScaleTransform.ScaleYProperty, pulse);
             }
 
-            // animate shadow opacity directly (MainShadow referenced in XAML storyboard animations too)
-            var shadowTo = isSelected ? 0.35 : 0.0;
-            var shadowAnim = new DoubleAnimation(shadowTo, TimeSpan.FromMilliseconds(160));
-            MainShadow.BeginAnimation(System.Windows.Media.Effects.DropShadowEffect.OpacityProperty, shadowAnim);
+            // 3. Shadow Animation
+            if (MainShadow != null)
+            {
+                var shadowAnim = new DoubleAnimation(isSelected ? 0.35 : 0.0, TimeSpan.FromMilliseconds(160));
+                MainShadow.BeginAnimation(System.Windows.Media.Effects.DropShadowEffect.OpacityProperty, shadowAnim);
+            }
         }
+
+        #endregion
     }
 }

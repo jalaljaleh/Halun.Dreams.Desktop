@@ -1,68 +1,98 @@
 ﻿using Halun.Dreams.Net;
 using System;
-using System.Collections.Generic;
-using System.Text;
+using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace Halun.Dreams.Desktop.Windows
 {
-    /// <summary>
-    /// Interaction logic for ChangePasswordWindow.xaml
-    /// </summary>
     public partial class ChangePasswordWindow : Window
     {
-        private IDreamsClient _client;
+        private readonly IDreamsClient _client;
+        private bool _isSubmitting;
+
         public ChangePasswordWindow(IDreamsClient client)
         {
             InitializeComponent();
             _client = client;
 
-            this.BtnSubmit.Click += BtnSubmit_Click;
-            this.BtnCancel.Click += BtnCancel_Click;
-        }
-
-        private void BtnCancel_Click(object sender, RoutedEventArgs e)
-        {
-            this.DialogResult = false;
-            this.Close();
+            // Using XAML events is usually cleaner, but if doing it in code:
+            BtnSubmit.Click += BtnSubmit_Click;
+            BtnCancel.Click += BtnCancel_Click;
         }
 
         private async void BtnSubmit_Click(object sender, RoutedEventArgs e)
         {
-            if (PasswordBox.Text.Trim().Length < 6)
-            {
-                StatusText.Text = "Password must be 6+ characters.";
-                return;
-            }
-            if (PasswordBoxRepeat.Text.Trim() != PasswordBox.Text.Trim())
-            {
-                StatusText.Text = "Passwords do not match.";
-                return;
-            }
+            if (_isSubmitting) return;
+
+            string pass = PasswordBox.Text; // Use PasswordBox control in XAML
+            string repeat = PasswordBoxRepeat.Text;
+
+            if (!ValidateInputs(pass, repeat)) return;
+
             try
             {
-                var res = await _client.ChangeUserPassword(PasswordBox.Text.Trim());
-                if (res is false)
+                SetLoadingState(true);
+
+                bool success = await _client.ChangeUserPassword(pass);
+
+                if (success)
                 {
-                    StatusText.Text = "Can't change the password !";
-                    return;
+                    DialogResult = true;
+                    Close();
                 }
-                
-                this.DialogResult = true;
-                this.Close();
+                else
+                {
+                    ShowError("Server refused the password change.");
+                }
             }
-            catch
+            catch (Exception ex)
             {
-                StatusText.Text = "Can't change the password !";
-                return;
+                ShowError($"Connection error: {ex.Message}");
             }
+            finally
+            {
+                SetLoadingState(false);
+            }
+        }
+
+        private bool ValidateInputs(string p1, string p2)
+        {
+            if (string.IsNullOrWhiteSpace(p1) || p1.Length < 6)
+            {
+                ShowError("Password must be at least 6 characters.");
+                return false;
+            }
+
+            if (p1 != p2)
+            {
+                ShowError("Passwords do not match.");
+                return false;
+            }
+
+            return true;
+        }
+
+        private void SetLoadingState(bool busy)
+        {
+            _isSubmitting = busy;
+            BtnSubmit.IsEnabled = !busy;
+            BtnCancel.IsEnabled = !busy;
+            PasswordBox.IsEnabled = !busy;
+            PasswordBoxRepeat.IsEnabled = !busy;
+
+            StatusText.Text = busy ? "Updating password..." : string.Empty;
+        }
+
+        private void ShowError(string message)
+        {
+            StatusText.Foreground = System.Windows.Media.Brushes.Tomato;
+            StatusText.Text = message;
+        }
+
+        private void BtnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            DialogResult = false;
+            Close();
         }
     }
 }

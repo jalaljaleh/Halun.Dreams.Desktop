@@ -1,49 +1,39 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using Halun.Dreams.Net;
 
 namespace Halun.Dreams.Desktop.Controls
 {
-    /// <summary>
-    /// Interaction logic for UserControl.xaml
-    /// </summary>
     public partial class UserProfileControl : UserControl
     {
+        // Expose events for the parent page to handle navigation
         public event Action<UserProfile>? DreamsRequested;
         public event Action<UserProfile>? PostsRequested;
+
         private readonly UserProfile _userProfile;
+
         public UserProfileControl(UserProfile profile)
         {
-            _userProfile = profile;
             InitializeComponent();
+            _userProfile = profile ?? throw new ArgumentNullException(nameof(profile));
 
-            this.TxtDisplayName.Text = profile.DisplayName;
-            this.TxtUsername.Text = "  " + profile.Username;
+            LoadData();
 
-            this.BtnDreams.Click += BtnDreams_Click;
-            this.BtnPosts.Click += BtnDreams_Click;
+            // Wire events explicitly
+            BtnDreams.Click += (s, e) => DreamsRequested?.Invoke(_userProfile);
+            BtnPosts.Click += (s, e) => PostsRequested?.Invoke(_userProfile);
         }
 
-
-        private void BtnDreams_Click(object sender, RoutedEventArgs e)
+        private void LoadData()
         {
-            if ((sender as Button).Name == "BtnDreams")
-                DreamsRequested?.Invoke(this._userProfile);
-            else
-                PostsRequested?.Invoke(this._userProfile);
+            TxtDisplayName.Text = _userProfile.DisplayName;
+            // Use string interpolation for cleaner formatting
+            TxtUsername.Text = $" @{_userProfile.Username}";
 
+            // Set ToolTips for better UX
+            BtnDreams.ToolTip = $"View dreams by {_userProfile.DisplayName}";
+            BtnPosts.ToolTip = $"View posts by {_userProfile.DisplayName}";
         }
     }
 }

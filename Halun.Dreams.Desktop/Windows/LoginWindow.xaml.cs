@@ -35,8 +35,8 @@ namespace Halun.Dreams.Desktop.Windows
         private void ConfigureInitialState()
         {
             // Set default values from App state
-            TbUsername.Text = App.defaultusername;
-            PasswordBox.Password = App.defaultpassword;
+            TbUsername.Text = App.DefaultUsername;
+            //PasswordBox.Password = App.def;
 
             // Handle Lock Mode vs Auth Mode
             if (_loginType == LoginType.Lock)

@@ -3,6 +3,7 @@ using Halun.Dreams.Desktop.Windows;
 using Halun.Dreams.Net;
 using System;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -15,17 +16,13 @@ namespace Halun.Dreams.Desktop.Pages
         private readonly IDreamsClient _client;
         private readonly string _username;
         private readonly bool _useAuth;
-
-        private const int PageSize = 40;
-
-        private int _page;
-        private bool _hasMore;
-        private bool _isLoading;
-        private bool _isSearching;
-        private bool _isBulkLoading;
-
         private readonly DispatcherTimer _searchDebounce;
 
+        private const int PAGE_SIZE = 40;
+        private int _currentPage = 1;
+        private bool _hasMore = true;
+        private bool _isBusy; // Consolidates Loading/BulkLoading
+        private bool _editable = false;
         public DreamsPage(string username, IDreamsClient client, bool useAuth)
         {
             InitializeComponent();
@@ -34,256 +31,205 @@ namespace Halun.Dreams.Desktop.Pages
             _username = username;
             _useAuth = useAuth;
 
-            bool editable = _useAuth && client.Me.Username == username;
-            btnCreate.Visibility = editable ? Visibility.Visible : Visibility.Collapsed;
+            SetupUI();
 
-            TbProfile.Text = $"{username} Dreams";
+            // Search Debounce Setup
+            _searchDebounce = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
+            _searchDebounce.Tick += (s, e) => { _searchDebounce.Stop(); ApplySearch(); };
+            TbFilterSearch.TextChanged += (s, e) => { _searchDebounce.Stop(); _searchDebounce.Start(); };
 
-            btnGoToEnd.Click += BtnGoToEnd_Click;
-            btnCopyAll.Click += BtnCopyAll_Click;
-            btnCreate.Click += BtnCreate_Click;
-            btnRefresh.Click += (_, __) => Refresh();
-
-            Scroller.ScrollChanged += OnScroll;
-
-            _searchDebounce = new DispatcherTimer
-            {
-                Interval = TimeSpan.FromMilliseconds(250)
-            };
-            _searchDebounce.Tick += (_, __) =>
-            {
-                _searchDebounce.Stop();
-                ApplySearch();
-            };
-
-            TbFilterSearch.TextChanged += (_, __) =>
-            {
-                _searchDebounce.Stop();
-                _searchDebounce.Start();
-            };
-            btnFilterOccurred.Click += CheckBoxFilterOccurred_Click;
             Refresh();
         }
 
-        private void CheckBoxFilterOccurred_Click(object sender, RoutedEventArgs e)
+        private void SetupUI()
         {
-            if (TbFilterSearch.Text == "occurred:1")
-                TbFilterSearch.Text = "";
-            else TbFilterSearch.Text = "occurred:1";
+            TbProfile.Text = $"{_username}";
+            _editable = _useAuth && _client.Me.Username == _username;
+            btnCreate.Visibility = _editable ? Visibility.Visible : Visibility.Collapsed;
+
+            // Event Subscriptions
+            btnGoToEnd.Click += BtnGoToEnd_Click;
+            btnCopyAll.Click += BtnCopyAll_Click;
+            btnCreate.Click += BtnCreate_Click;
+            btnRefresh.Click += (s, e) => Refresh();
+            btnFilterOccurred.Click += (s, e) => ToggleOccurredFilter();
+            Scroller.ScrollChanged += OnScroll;
         }
 
-        /* =========================
-           Refresh / Paging
-           ========================= */
+        #region Data Loading & Paging
 
         private async void Refresh()
         {
-            if (_isLoading || _isBulkLoading)
-                return;
+            if (_isBusy) return;
 
-            _page = 1;
+            _currentPage = 1;
             _hasMore = true;
-            _isSearching = false;
-
             PanelDreams.Children.Clear();
+
             await LoadNextPage();
         }
 
         private async Task<int> LoadNextPage()
         {
-            if (_isLoading || !_hasMore || _isSearching)
-                return 0;
-
-            _isLoading = true;
+            if (_isBusy || !_hasMore) return 0;
 
             try
             {
-                var res = await _client.DreamService.GetAsync(
-                    _username,
-                    _page,
-                    PageSize,
-                    _useAuth
-                );
+                _isBusy = true;
+                var response = await _client.DreamService.GetAsync(_username, _currentPage, PAGE_SIZE, _useAuth);
 
-                if (res?.Data == null || res.Data.Count == 0)
+                if (response?.Data == null || !response.Data.Any())
                 {
                     _hasMore = false;
                     return 0;
                 }
 
-                foreach (var d in res.Data)
-                    AddDream(d);
+                foreach (var dream in response.Data)
+                    AddDreamToUI(dream);
 
-                if (res.Data.Count < PageSize)
+                if (response.Data.Count < PAGE_SIZE)
                     _hasMore = false;
 
-                _page++;
-                return res.Data.Count;
+                _currentPage++;
+                return response.Data.Count;
             }
             finally
             {
-                _isLoading = false;
+                _isBusy = false;
             }
         }
 
         private async void OnScroll(object sender, ScrollChangedEventArgs e)
         {
-            if (_isSearching || _isBulkLoading)
-                return;
-
-            if (e.VerticalOffset + e.ViewportHeight >= e.ExtentHeight - 50)
+            // Trigger load when 100px from bottom
+            if (e.VerticalOffset + e.ViewportHeight >= e.ExtentHeight - 100)
+            {
                 await LoadNextPage();
+            }
         }
 
         private async void BtnGoToEnd_Click(object sender, RoutedEventArgs e)
         {
-            if (_isBulkLoading)
-                return;
+            if (_isBusy) return;
 
-            try
+            btnGoToEnd.IsEnabled = false;
+            while (_hasMore)
             {
-                _isBulkLoading = true;
-                btnGoToEnd.IsEnabled = false;
+                int count = await LoadNextPage();
+                if (count == 0) break;
 
-                while (true)
-                {
-                    var loaded = await LoadNextPage();
-                    if (loaded == 0)
-                        break;
-
-                    await Dispatcher.Yield(DispatcherPriority.Background);
-                }
-
-                Scroller.ScrollToEnd();
+                // Keep UI responsive during bulk load
+                await Dispatcher.Yield(DispatcherPriority.Background);
             }
-            finally
-            {
-                _isBulkLoading = false;
-                btnGoToEnd.IsEnabled = true;
-            }
+            btnGoToEnd.IsEnabled = true;
+            Scroller.ScrollToEnd();
         }
 
-        /* =========================
-           Search
-           ========================= */
+        #endregion
+
+        #region Search & Filters
+
+        private void ToggleOccurredFilter()
+        {
+            TbFilterSearch.Text = (TbFilterSearch.Text == "occurred:1") ? "" : "occurred:1";
+        }
 
         private void ApplySearch()
         {
-            string q = TbFilterSearch.Text?.Trim().ToLowerInvariant();
-            _isSearching = !string.IsNullOrEmpty(q);
+            string query = TbFilterSearch.Text?.Trim().ToLowerInvariant();
+            bool isFiltered = !string.IsNullOrEmpty(query);
 
-            foreach (DreamControl c in PanelDreams.Children)
+            foreach (DreamControl control in PanelDreams.Children.OfType<DreamControl>())
             {
-                var d = c._dream;
-
-                static bool Contains(string s, string q) => !string.IsNullOrEmpty(s) && s.ToLowerInvariant().Contains(q);
-                bool match =
-                   Contains(d.Title, q) ||
-                   Contains(d.Body, q) ||
-                   Contains(d.Interpretation, q) ||
-                   Contains(d.Cause, q) ||
-                   Contains(d.People, q) ||
-
-                   Contains(d.DateEvent, q) ||
-                   Contains(d.Purpose, q) ||
-                   Contains(d.Location, q) ||
-                   Contains(d.DateHour, q) ||
-
-                   Contains(c.TxtCreatedTimeRelative.Text, q) ||
-
-                   Contains("occurred:" + d.IsOccurred.ToString(), q);
-
-                c.Visibility = match ? Visibility.Visible : Visibility.Collapsed;
+                control.Visibility = IsMatch(control, query) ? Visibility.Visible : Visibility.Collapsed;
             }
         }
 
+        private bool IsMatch(DreamControl ctrl, string q)
+        {
+            if (string.IsNullOrEmpty(q)) return true;
 
-        /* =========================
-           Copy / Create
-           ========================= */
+            var d = ctrl._dream;
+            return (d.Title?.ToLower().Contains(q) ?? false) ||
+                   (d.Body?.ToLower().Contains(q) ?? false) ||
+                   (d.Location?.ToLower().Contains(q) ?? false) ||
+                   (d.DateEvent?.Contains(q) ?? false) ||
+                   (ctrl.TxtCreatedTimeRelative.Text.ToLower().Contains(q)) ||
+                   ($"occurred:{d.IsOccurred}" == q);
+        }
+
+        #endregion
+
+        #region Clipboard & Commands
 
         private async void BtnCopyAll_Click(object sender, RoutedEventArgs e)
         {
-            string text =
-                $"user information:\n" +
-                $"fullname: {_client.Me.FirstName} {_client.Me.LastName}" +
-                $"\nbirthday: {_client.Me.Birthday}" +
-                $"\ndreams:\n";
+            var sb = new StringBuilder();
+            sb.AppendLine($"User: {_client.Me.DisplayName} (@{_client.Me.Username})");
+            sb.AppendLine($"Birthday: {_client.Me.Birthday}\n--- Dreams ---");
 
+            var visibleDreams = PanelDreams.Children.OfType<DreamControl>()
+                .Where(c => c.Visibility == Visibility.Visible)
+                .Select(c => c._dream);
 
-            foreach (var ctrl in PanelDreams.Children
-                .OfType<DreamControl>()
-                .Where(c => c.Visibility == Visibility.Visible))
+            foreach (var d in visibleDreams)
             {
-                var d = ctrl._dream;
-                text += $"Id:\n{d.Id}\n";
-                text += $"body:\n{d.Body}\n";
-                text += $"time:\n{d.DateEvent}:{d.DateHour}\n";
-                text += $"occurred_time:\n{d.DateOccurred}\n";
-                text += "\n";
+                sb.AppendLine($"ID: {d.Id}");
+                sb.AppendLine($"Time: {d.DateEvent} {d.DateHour}");
+                sb.AppendLine($"Content: {d.Body}");
+                sb.AppendLine();
             }
 
-            Clipboard.SetText(text);
+            Clipboard.SetText(sb.ToString());
 
             btnCopyAllLabel.Text = "✔ Done";
             await Task.Delay(1500);
             btnCopyAllLabel.Text = "📄 Copy all";
         }
 
-        private async void BtnCreate_Click(object sender, RoutedEventArgs e)
+        private void BtnCreate_Click(object sender, RoutedEventArgs e)
         {
-            var win = new DreamEditorWindow();
-            if (win.ShowDialog() != true)
-                return;
+            // Get default location from last dream that had one
+            string lastLoc = PanelDreams.Children.OfType<DreamControl>()
+                .FirstOrDefault(c => !string.IsNullOrWhiteSpace(c._dream.Location))?._dream.Location ?? "";
 
-            var saved = await _client.DreamService.CreateAsync(win.ResultDream);
-            AddDream(saved, insertTop: true);
+            var win = new DreamEditorWindow(_client, null, lastLoc);
+            if (win.ShowDialog() == true)
+            {
+                AddDreamToUI(win.ResultDream, insertTop: true);
+            }
         }
 
-        /* =========================
-           Dream UI
-           ========================= */
+        #endregion
 
-        private void AddDream(Dream dream, bool insertTop = false)
+        #region Dream UI Helpers
+
+        private void AddDreamToUI(Dream dream, bool insertTop = false)
         {
-            var ctrl = new DreamControl(
-                _client,
-                _username == _client.Me.Username
-            );
+            if (dream == null) return;
 
+            var ctrl = new DreamControl(_client, _editable);
             ctrl.SetDream(dream);
 
-            ctrl.EditRequested += async d =>
+            ctrl.EditRequested += d =>
             {
-                var win = new DreamEditorWindow(d);
-                if (win.ShowDialog() == true)
-                {
-                    await _client.DreamService.UpdateAsync(
-                        _username,
-                        d.Id,
-                        win.ResultDream
-                    );
-                    ctrl.SetDream(win.ResultDream);
-                }
+                var win = new DreamEditorWindow(_client, d, null);
+                if (win.ShowDialog() == true) ctrl.SetDream(win.ResultDream);
             };
 
             ctrl.DeleteRequested += async d =>
             {
-                if (MessageBox.Show(
-                        "Delete this dream?",
-                        "Confirm",
-                        MessageBoxButton.YesNo
-                    ) == MessageBoxResult.Yes)
+                if (MessageBox.Show("Delete this dream?", "Confirm", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
                 {
                     await _client.DreamService.DeleteAsync(_username, d.Id);
                     PanelDreams.Children.Remove(ctrl);
                 }
             };
 
-            if (insertTop)
-                PanelDreams.Children.Insert(0, ctrl);
-            else
-                PanelDreams.Children.Add(ctrl);
+            if (insertTop) PanelDreams.Children.Insert(0, ctrl);
+            else PanelDreams.Children.Add(ctrl);
         }
+
+        #endregion
     }
 }

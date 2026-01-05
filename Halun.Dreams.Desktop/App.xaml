@@ -14,6 +14,7 @@
                 <ResourceDictionary Source="/Styles/ContextMenu/Modern.xaml"/>
                 <ResourceDictionary Source="/Styles/Scrollbar/Modern.xaml"/>
                 <ResourceDictionary Source="/Styles/Slider/Dark.xaml"/>
+                <ResourceDictionary Source="/Styles/CheckBox/Modern.xaml"/>
 
 
                 <ResourceDictionary Source="/Styles/Icons.xaml"/>

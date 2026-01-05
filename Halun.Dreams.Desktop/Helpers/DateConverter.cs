@@ -18,7 +18,11 @@ namespace Halun.Dreams.Desktop.Helpers
             var now = DateTime.Now;
             return $"{Persian.GetYear(now):0000}/{Persian.GetMonth(now):00}/{Persian.GetDayOfMonth(now):00}";
         }
-
+        public static string NowToPersian24Hour()
+        {
+            var now = DateTime.Now;
+            return $"{Persian.GetHour(now):00}:{Persian.GetMinute(now):00}";
+        }
         public static bool TryParsePersian(string date, out DateTime result)
         {
             result = DateTime.MinValue;

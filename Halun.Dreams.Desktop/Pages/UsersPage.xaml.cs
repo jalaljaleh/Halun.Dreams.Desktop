@@ -2,56 +2,78 @@
 using Halun.Dreams.Net;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace Halun.Dreams.Desktop.Pages
 {
-    /// <summary>
-    /// Interaction logic for UsersPage.xaml
-    /// </summary>
     public partial class UsersPage : Page
     {
-        readonly IDreamsClient _client;
+        private readonly IDreamsClient _client;
+
+        // Define an event so the MainWindow can handle the actual navigation
+        public event Action<string, string> NavigationRequested;
+
         public UsersPage(IDreamsClient client)
         {
             InitializeComponent();
             _client = client;
 
-            Refresh();
-
+            // Use the Loaded event for initial data fetch
+            Loaded += async (s, e) => await Refresh();
         }
-        public async void Refresh()
+
+        public async Task Refresh()
         {
-            var users = await _client.GetUsersAsync();
-            foreach (var user in users)
+            try
             {
-                AddControl(user);
+                PanelUsers.Children.Clear();
+                // Show a loading state if you have a spinner
+                var users = await _client.GetUsersAsync();
+
+                if (users != null)
+                {
+                    foreach (var user in users)
+                    {
+                        AddUserControl(user);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Could not load users: {ex.Message}");
             }
         }
-        public void AddControl(UserProfile profile)
+
+        private void AddUserControl(UserProfile profile)
         {
-            var ctr = new UserProfileControl(profile);
-            ctr.DreamsRequested += async (c) =>
-            {
-                (App.Current.MainWindow as MainWindow).View.Content = new DreamsPage(c.Username, _client, false);
-            };
-            ctr.PostsRequested += async (c) =>
-            {
-                (App.Current.MainWindow as MainWindow).View.Content = new PostsPage(c.Username, _client, false);
-            };
-            this.PanelUsers.Children.Add(ctr);
+            var userCtrl = new UserProfileControl(profile);
+
+            // Using the event-driven approach we discussed for PostControl
+            userCtrl.DreamsRequested += (p) =>
+                OnNavigate("Dreams", p.Username);
+
+            userCtrl.PostsRequested += (p) =>
+                OnNavigate("Posts", p.Username);
+
+            PanelUsers.Children.Add(userCtrl);
         }
 
+        private void OnNavigate(string targetPage, string username)
+        {
+            // If the MainWindow is listening, it will handle the switch.
+            // This keeps UsersPage "dumb" and reusable.
+            NavigationRequested?.Invoke(targetPage, username);
+
+            // Fallback: If not using events yet, use a cleaner reference
+            if (App.Current.MainWindow is MainWindow mainWin)
+            {
+                if (targetPage == "Dreams")
+                    mainWin.View.Content = new DreamsPage(username, _client, false);
+                else
+                    mainWin.View.Content = new PostsPage(username, _client, false);
+            }
+        }
     }
 }
