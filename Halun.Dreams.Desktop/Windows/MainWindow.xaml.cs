@@ -39,7 +39,7 @@ namespace Halun.Dreams.Desktop
         private void InitializeNavigation()
         {
             // Set default view on load
-            Loaded += (s, e) => NavigateTo("Main");
+         //   Loaded += (s, e) => NavigateTo("Main");
         }
 
         public void Init()

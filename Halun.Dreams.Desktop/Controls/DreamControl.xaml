@@ -248,11 +248,17 @@
                         <StackPanel x:Name="PanelNarration" Margin="10">
                             <TextBlock Text="What Occurred"
                                 FontWeight="SemiBold"
-                                Foreground="#DADAE0"/>
+                                Foreground="#FFDDC7FF"/>
                             <TextBlock x:Name="TxtNarration"
                                 TextWrapping="Wrap"
-                                Foreground="#C8C8CC"
-                                FontSize="14"/>
+                                FontSize="14">
+                                <TextBlock.Foreground>
+                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                        <GradientStop Color="#FFD8C0FF" Offset="1"/>
+                                        <GradientStop Color="#FFECE0FF" Offset="0"/>
+                                    </LinearGradientBrush>
+                                </TextBlock.Foreground>
+                            </TextBlock>
                         </StackPanel>
 
                         <!-- PURPOSE -->
@@ -270,10 +276,10 @@
                         <StackPanel x:Name="PanelOpinion" Margin="10">
                             <TextBlock Text="Opinion"
                                 FontWeight="SemiBold"
-                                Foreground="#DADAE0"/>
+                                Foreground="#FFD7FFBD"/>
                             <TextBlock x:Name="TxtOpinion"
                                 TextWrapping="Wrap"
-                                Foreground="#C8C8CC"
+                                Foreground="#FFD7FFBD"
                                 FontSize="14"/>
                         </StackPanel>
 
@@ -300,7 +306,7 @@
                         </StackPanel>
                         <Grid x:Name="PanelActions" Height="40">
 
-                            <Button x:Name="BtnCopy"  Style="{StaticResource ModernSoftButton}" Background="#FF5959D6"  BorderBrush="{x:Null}"  Cursor="Hand" Foreground="{x:Null}" HorizontalAlignment="Left" MinWidth="100">
+                            <Button x:Name="BtnCopy"  Style="{StaticResource ModernSoftButton}" Background="#FF5959D6"  BorderBrush="{x:Null}"  Cursor="Hand" Foreground="{x:Null}" HorizontalAlignment="Left" MinWidth="100" Padding="10,0,10,0">
                                 <TextBlock x:Name="BtnCopyLabel" Text="Copy"
                                     FontSize="15"
                                     VerticalAlignment="Center"

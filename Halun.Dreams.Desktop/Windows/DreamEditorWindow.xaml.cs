@@ -70,6 +70,8 @@ namespace Halun.Dreams.Desktop.Windows
             // Quick Date Buttons
             BtnEventDateToday.Click += (s, e) => InputDateEvent.Text = DateConverter.NowToPersianDate();
             BtnEventDateHour.Click += (s, e) => InputDateHour.Text = DateConverter.NowToPersian24Hour();
+
+            BtnOccurredDateToday.Click += (s, e) => InputDateOccurred.Text = DateConverter.NowToPersianDate();
         }
 
         #endregion
