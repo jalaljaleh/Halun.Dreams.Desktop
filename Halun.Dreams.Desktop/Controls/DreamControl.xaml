@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:av="http://schemas.microsoft.com/expression/blend/2008" 
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:local="clr-namespace:Halun.Dreams.Desktop.Controls"
     mc:Ignorable="av" 
     x:Class="Halun.Dreams.Desktop.Controls.DreamControl" 
     av:DesignWidth="812.868" Margin="0,2,0,0"
@@ -98,12 +99,9 @@
 
                     <Grid>
                         <!-- دکمه‌ها -->
-
-
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition/>
                         </Grid.ColumnDefinitions>
-
                         <!-- اطلاعات سمت چپ -->
                         <StackPanel>
 
@@ -181,7 +179,11 @@
                             </Button.Background>
                             <TextBlock Text="👁️‍🗨️"  FontSize="20"  FontWeight="Bold" Foreground="#FFA593FF" VerticalAlignment="Top" Margin="0,0,0,30" HorizontalAlignment="Left" Padding="40,0,0,0"/>
                         </Button>
-                        <Button Visibility="Visible" x:Name="BtnLock"  Style="{StaticResource ModernSoftButton}" VerticalContentAlignment="Center" MinWidth="80" Foreground="{x:Null}" BorderBrush="{x:Null}" Margin="-10,0,0,0" >
+
+                        <local:MoonPhaseControl x:Name="Moon" IsEnabled="True" Phase="0.5" Height="60" HorizontalAlignment="Right" MoonAtmosphereColor="#7FFFE87D"/>
+                        <local:MoonPhaseControl x:Name="MoonOccurred" Margin="0,0,65,0" IsEnabled="True" Phase="0.5" Height="60" HorizontalAlignment="Right" MoonAtmosphereColor="#7F7D8BFF"/>
+                    
+                        <Button Visibility="Visible" x:Name="BtnLock"  Style="{StaticResource ModernSoftButton}" VerticalContentAlignment="Center" MinWidth="80" Foreground="{x:Null}" BorderBrush="{x:Null}" Margin="-10,0,0,0" av:IsHidden="True" >
                             <Button.Background>
                                 <SolidColorBrush Color="Black" Opacity="1"/>
                             </Button.Background>

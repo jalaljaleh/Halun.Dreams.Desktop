@@ -1,4 +1,5 @@
-﻿using Halun.Dreams.Desktop.Helpers;
+﻿using Halun.Dreams.Desktop.Controls;
+using Halun.Dreams.Desktop.Helpers;
 using Halun.Dreams.Net;
 using System;
 using System.Threading.Tasks;
@@ -27,6 +28,8 @@ namespace Halun.Dreams.Desktop.Windows
 
             SetupUI(defaultLocation);
             InitializeEventHandlers();
+
+            SetMoonPhase(InputDateEvent.Text);
         }
 
         #region Initialization
@@ -39,8 +42,8 @@ namespace Halun.Dreams.Desktop.Windows
 
             if (_isNewDream)
             {
-                InputDateEvent.Text = DateConverter.NowToPersianDate();
-                InputDateHour.Text = DateConverter.NowToPersian24Hour();
+                InputDateEvent.Text = DateTime.Now.ToPersianString();
+                InputDateHour.Text = DateTime.Now.ToString("HH:mm");
                 if (!string.IsNullOrWhiteSpace(defaultLocation))
                     InputLocation.Text = defaultLocation;
             }
@@ -52,7 +55,26 @@ namespace Halun.Dreams.Desktop.Windows
             SizeToContent = SizeToContent.Manual;
             StateChanged += OnStateChanged;
         }
-
+        private void SetMoonPhase(string datetime)
+        {
+            if (DateConverter.TryParsePersian(datetime, out DateTime dateTime))
+            {
+                Moon.IsEnabled = true;
+                Moon.Phase = MoonPhaseCalculator.GetPhase(dateTime.ToUniversalTime());
+            }
+            else
+                Moon.IsEnabled = false;
+        }
+        private void SetMoonOccurredPhase(string datetime)
+        {
+            if (DateConverter.TryParsePersian(datetime, out DateTime dateTime))
+            {
+                MoonOccurred.IsEnabled = true;
+                MoonOccurred.Phase = MoonPhaseCalculator.GetPhase(dateTime.ToUniversalTime());
+            }
+            else
+                MoonOccurred.IsEnabled = false;
+        }
         private void InitializeEventHandlers()
         {
             // Sliders
@@ -67,11 +89,13 @@ namespace Halun.Dreams.Desktop.Windows
             foreach (var tb in textInputs)
                 tb.TextChanged += (s, _) => (s as TextBox)?.ApplyDirection();
 
-            // Quick Date Buttons
-            BtnEventDateToday.Click += (s, e) => InputDateEvent.Text = DateConverter.NowToPersianDate();
-            BtnEventDateHour.Click += (s, e) => InputDateHour.Text = DateConverter.NowToPersian24Hour();
+            InputDateEvent.TextChanged += (s, e) => SetMoonPhase(InputDateEvent.Text);
+            InputDateOccurred.TextChanged += (s, e) => SetMoonOccurredPhase(InputDateOccurred.Text);
 
-            BtnOccurredDateToday.Click += (s, e) => InputDateOccurred.Text = DateConverter.NowToPersianDate();
+            BtnEventDateToday.Click += (s, e) => InputDateEvent.Text = DateTime.Now.ToPersianString();
+            BtnEventDateHour.Click += (s, e) => InputDateHour.Text = DateTime.Now.ToString("HH:mm");
+
+            BtnOccurredDateToday.Click += (s, e) => InputDateOccurred.Text = DateTime.Now.ToPersianString();
         }
 
         #endregion

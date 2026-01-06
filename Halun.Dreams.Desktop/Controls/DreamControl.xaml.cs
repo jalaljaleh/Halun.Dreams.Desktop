@@ -91,11 +91,29 @@ namespace Halun.Dreams.Desktop.Controls
             }
             else
             {
+                // moon
+                if (DateConverter.TryParsePersian(_dream.DateEvent, out DateTime dateTime))
+                {
+                    Moon.Visibility = Visibility.Visible;
+                    Moon.Phase = MoonPhaseCalculator.GetPhase(dateTime.ToUniversalTime());
+                }
+                else
+                    Moon.Visibility = Visibility.Hidden;
+
+                // moon occurred
+                if (_dream.IsOccurred == 1 && DateConverter.TryParsePersian(_dream.DateOccurred, out DateTime dateTimeOccurred))
+                {
+                    MoonOccurred.Visibility = Visibility.Visible;
+                    MoonOccurred.Phase = MoonPhaseCalculator.GetPhase(dateTimeOccurred.ToUniversalTime());
+                }
+                else
+                    MoonOccurred.Visibility = Visibility.Hidden;
+
                 TxtDate.Text = $"{_dream.DateEvent} : {_dream.DateHour ?? "00:00"}";
                 try
                 {
                     TxtCreatedTimeRelative.FlowDirection = FlowDirection.RightToLeft;
-                    var diff = DateConverter.DiffPersian(_dream.DateEvent, DateConverter.NowToPersianDate());
+                    var diff = DateConverter.GetPersianDiff(_dream.DateEvent, DateTime.Now.ToPersianString());
                     TxtCreatedTimeRelative.Text = diff.ToRelativeString();
                 }
                 catch { TxtCreatedTimeRelative.Text = ""; }
@@ -115,9 +133,9 @@ namespace Halun.Dreams.Desktop.Controls
                 BorderParent.BorderThickness = new Thickness(2);
                 try
                 {
-                    var ageShamsi = DateConverter.DiffPersian(_dream.DateEvent, _dream.DateOccurred).ToRelativeString("بعد");
-                    var ageHijri = DateConverter.DiffHijri(_dream.DateEvent, _dream.DateOccurred).ToRelativeString("بعد");
-                    TxtIsOccurred.Text = $" 🌘 قمری: {ageHijri}  | ☀️ شمسی: {ageShamsi}";
+                    var ageShamsi = DateConverter.GetPersianDiff(_dream.DateEvent, _dream.DateOccurred).ToRelativeString("بعد");
+                  //  var ageHijri = DateConverter.(_dream.DateEvent, _dream.DateOccurred).ToRelativeString("بعد");
+                    TxtIsOccurred.Text = $" 🌘 قمری: ageHijri  | ☀️ شمسی: {ageShamsi}";
                 }
                 catch { TxtIsOccurred.Text = "Yes"; }
                 TxtIsOccurred.FlowDirection = FlowDirection.RightToLeft;
@@ -131,9 +149,9 @@ namespace Halun.Dreams.Desktop.Controls
             // User Age logic
             try
             {
-                var ageShamsi = DateConverter.DiffPersian(_client.Me.Birthday, _dream.DateEvent);
-                var ageHijri = DateConverter.DiffHijri(_client.Me.Birthday, _dream.DateEvent);
-                TxtUserAge.Text = $" 🌘 قمری: {ageHijri}  | ☀️ شمسی: {ageShamsi}";
+                var ageShamsi = DateConverter.GetPersianDiff(_client.Me.Birthday, _dream.DateEvent);
+            //    var ageHijri = DateConverter.DiffHijri(_client.Me.Birthday, _dream.DateEvent);
+                TxtUserAge.Text = $" 🌘 قمری: ageHijri  | ☀️ شمسی: {ageShamsi}";
                 TxtUserAge.FlowDirection = FlowDirection.RightToLeft;
             }
             catch { TxtUserAge.Text = "---"; }

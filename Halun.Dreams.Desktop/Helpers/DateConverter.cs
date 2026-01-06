@@ -4,164 +4,138 @@ using System.Text;
 
 namespace Halun.Dreams.Desktop.Helpers
 {
+    public readonly record struct DateDifference(int Years, int Months, int Days)
+    {
+        public override string ToString() => $"{Years} سال و {Months} ماه و {Days} روز";
+
+        public string ToRelativeString(string suffix = "پیش")
+        {
+            if (Years == 0 && Months == 0 && Days == 0) return "امروز";
+
+            var sb = new StringBuilder();
+            if (Years > 0) sb.Append($"{Years} سال");
+
+            if (Months > 0)
+            {
+                if (sb.Length > 0) sb.Append(" و ");
+                sb.Append($"{Months} ماه");
+            }
+
+            if (Days > 0)
+            {
+                if (sb.Length > 0) sb.Append(" و ");
+                sb.Append($"{Days} روز");
+            }
+
+            return sb.Append(' ').Append(suffix).ToString();
+        }
+    }
+
     public static class DateConverter
     {
-        private static readonly PersianCalendar Persian = new PersianCalendar();
-        private static readonly UmAlQuraCalendar Hijri = new UmAlQuraCalendar();
+        private static readonly PersianCalendar Persian = new();
+        private static readonly UmAlQuraCalendar Hijri = new();
 
-        // =========================
-        // Persian helpers
-        // =========================
+        #region Persian Extensions
 
-        public static string NowToPersianDate()
+        /// <summary>
+        /// Formats a DateTime to a Persian string (yyyy/MM/dd).
+        /// </summary>
+        public static string ToPersianString(this DateTime date, string separator = "/")
         {
-            var now = DateTime.Now;
-            return $"{Persian.GetYear(now):0000}/{Persian.GetMonth(now):00}/{Persian.GetDayOfMonth(now):00}";
+            return $"{Persian.GetYear(date):0000}{separator}{Persian.GetMonth(date):00}{separator}{Persian.GetDayOfMonth(date):00}";
         }
-        public static string NowToPersian24Hour()
+
+        /// <summary>
+        /// Parses a Persian date string (yyyy/MM/dd or yyyy-MM-dd) into a DateTime object.
+        /// Uses Span for high-performance, allocation-free parsing.
+        /// </summary>
+        public static bool TryParsePersian(string? dateText, out DateTime result)
         {
-            var now = DateTime.Now;
-            return $"{Persian.GetHour(now):00}:{Persian.GetMinute(now):00}";
-        }
-        public static bool TryParsePersian(string date, out DateTime result)
-        {
-            result = DateTime.MinValue;
-            if (string.IsNullOrWhiteSpace(date)) return false;
+            result = default;
+            if (string.IsNullOrWhiteSpace(dateText)) return false;
 
-            var sep = date.Contains("/") ? '/' : date.Contains("-") ? '-' : '\0';
-            if (sep == '\0') return false;
+            ReadOnlySpan<char> span = dateText.AsSpan().Trim();
 
-            var p = date.Split(sep);
-            if (p.Length != 3) return false;
+            // Expected format: YYYY/MM/DD (at least 8-10 chars)
+            int firstSep = span.IndexOfAny('/', '-');
+            int lastSep = span.LastIndexOfAny('/', '-');
 
-            if (!int.TryParse(p[0], out int y)) return false;
-            if (!int.TryParse(p[1], out int m)) return false;
-            if (!int.TryParse(p[2], out int d)) return false;
+            if (firstSep <= 0 || lastSep <= firstSep) return false;
 
             try
             {
-                result = Persian.ToDateTime(y, m, d, 0, 0, 0, 0);
+                if (!int.TryParse(span[..firstSep], out int year)) return false;
+                if (!int.TryParse(span[(firstSep + 1)..lastSep], out int month)) return false;
+                if (!int.TryParse(span[(lastSep + 1)..], out int day)) return false;
+
+                result = Persian.ToDateTime(year, month, day, 0, 0, 0, 0);
                 return true;
             }
-            catch { return false; }
-        }
-
-        // =========================
-        // Hijri conversion
-        // =========================
-
-        public static string PersianToHijriString(string persianDate)
-        {
-            if (!TryParsePersian(persianDate, out var g))
-                throw new ArgumentException("Invalid Persian date");
-
-            return $"{Hijri.GetYear(g):0000}/{Hijri.GetMonth(g):00}/{Hijri.GetDayOfMonth(g):00}";
-        }
-
-        public static DateTime PersianToHijriDateTime(string persianDate)
-        {
-            if (!TryParsePersian(persianDate, out var g))
-                throw new ArgumentException("Invalid Persian date");
-
-            return g;
-        }
-
-        // =========================
-        // Date difference
-        // =========================
-
-        public struct DateDifference
-        {
-            public int Years;
-            public int Months;
-            public int Days;
-
-            public override string ToString()
-                => $"{Years} سال و {Months} ماه و {Days} روز";
-        }
-
-        // --- Persian diff (correct)
-        public static DateDifference DiffPersian(string from, string to)
-        {
-            if (!TryParsePersian(from, out var f))
-                throw new ArgumentException("Invalid from date");
-            if (!TryParsePersian(to, out var t))
-                throw new ArgumentException("Invalid to date");
-
-            return DiffWithCalendar(f, t, Persian);
-        }
-
-        // --- Hijri diff (correct)
-        public static DateDifference DiffHijri(string fromPersian, string toPersian)
-        {
-            var f = PersianToHijriDateTime(fromPersian);
-            var t = PersianToHijriDateTime(toPersian);
-
-            return DiffWithCalendar(f, t, Hijri);
-        }
-
-        // =========================
-        // Core calendar-aware diff
-        // =========================
-
-        private static DateDifference DiffWithCalendar(DateTime from, DateTime to, Calendar cal)
-        {
-            if (to < from) (from, to) = (to, from);
-
-            int y1 = cal.GetYear(from);
-            int m1 = cal.GetMonth(from);
-            int d1 = cal.GetDayOfMonth(from);
-
-            int y2 = cal.GetYear(to);
-            int m2 = cal.GetMonth(to);
-            int d2 = cal.GetDayOfMonth(to);
-
-            int y = y2 - y1;
-            int m = m2 - m1;
-            int d = d2 - d1;
-
-            if (d < 0)
+            catch
             {
-                m--;
-                var prevMonth = cal.AddMonths(to, -1);
-                d += cal.GetDaysInMonth(
-                    cal.GetYear(prevMonth),
-                    cal.GetMonth(prevMonth)
-                );
+                return false;
+            }
+        }
+
+        #endregion
+
+        #region Hijri Extensions
+
+        /// <summary>
+        /// Converts a Persian date string directly to a Hijri date string.
+        /// </summary>
+        public static string PersianToHijriString(string persianDate, string separator = "/")
+        {
+            if (!TryParsePersian(persianDate, out var dt))
+                throw new ArgumentException("Invalid Persian date format.");
+
+            return $"{Hijri.GetYear(dt):0000}{separator}{Hijri.GetMonth(dt):00}{separator}{Hijri.GetDayOfMonth(dt):00}";
+        }
+
+        #endregion
+
+        #region Calculations
+
+        /// <summary>
+        /// Calculates difference between two Persian dates.
+        /// </summary>
+        public static DateDifference GetPersianDiff(string fromPersian, string toPersian)
+        {
+            if (!TryParsePersian(fromPersian, out var f) || !TryParsePersian(toPersian, out var t))
+                throw new ArgumentException("One or both Persian dates are invalid.");
+
+            return GetDiff(f, t, Persian);
+        }
+
+        /// <summary>
+        /// Core logic to calculate Year/Month/Day difference based on a specific calendar.
+        /// </summary>
+        public static DateDifference GetDiff(DateTime start, DateTime end, Calendar calendar)
+        {
+            if (end < start) (start, end) = (end, start);
+
+            int years = calendar.GetYear(end) - calendar.GetYear(start);
+            int months = calendar.GetMonth(end) - calendar.GetMonth(start);
+            int days = calendar.GetDayOfMonth(end) - calendar.GetDayOfMonth(start);
+
+            if (days < 0)
+            {
+                months--;
+                // Calculate days by looking at the previous month length
+                var prevMonth = calendar.AddMonths(end, -1);
+                days += calendar.GetDaysInMonth(calendar.GetYear(prevMonth), calendar.GetMonth(prevMonth));
             }
 
-            if (m < 0)
+            if (months < 0)
             {
-                m += cal.GetMonthsInYear(y2);
-                y--;
+                years--;
+                months += calendar.GetMonthsInYear(calendar.GetYear(end));
             }
 
-            return new DateDifference { Years = y, Months = m, Days = d };
+            return new DateDifference(years, months, days);
         }
 
-        // =========================
-        // Relative string
-        // =========================
-
-        public static string ToRelativeString(this DateDifference diff, string perfix = "پیش")
-        {
-            if (diff.Years == 0 && diff.Months == 0 && diff.Days == 0)
-                return "همین الان";
-
-            var sb = new StringBuilder();
-            if (diff.Years > 0) sb.Append($"{diff.Years} سال");
-            if (diff.Months > 0)
-            {
-                if (sb.Length > 0) sb.Append(" و ");
-                sb.Append($"{diff.Months} ماه");
-            }
-            if (diff.Days > 0)
-            {
-                if (sb.Length > 0) sb.Append(" و ");
-                sb.Append($"{diff.Days} روز");
-            }
-
-            return sb + " " + perfix;
-        }
+        #endregion
     }
 }
