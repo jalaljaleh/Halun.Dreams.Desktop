@@ -83,7 +83,7 @@
                 <!-- Actions -->
             </Grid>
         </Border>
-        <Border x:Name="BorderSignUp" Padding="10" Effect="{DynamicResource DropShadowEffect}" SnapsToDevicePixels="True" BorderThickness="3" CornerRadius="0">
+        <Border x:Name="BorderSignUp" Padding="10" Effect="{DynamicResource DropShadowEffect}" SnapsToDevicePixels="True" BorderThickness="3" CornerRadius="10,10,10,10">
 
             <Border.Background>
                 <RadialGradientBrush Center="0.5,0" RadiusY="0.5" RadiusX="0.5" GradientOrigin="0.5,0">

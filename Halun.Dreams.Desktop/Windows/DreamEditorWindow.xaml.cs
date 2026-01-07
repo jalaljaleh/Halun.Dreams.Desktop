@@ -189,7 +189,7 @@ namespace Halun.Dreams.Desktop.Windows
 
         private void SetBusyState(bool isBusy)
         {
-            GridMain.IsEnabled = !isBusy;
+            GridBody.IsEnabled = !isBusy;
             MainScroller.Visibility = isBusy ? Visibility.Hidden : Visibility.Visible;
             LabelStatus.Visibility = isBusy ? Visibility.Visible : Visibility.Collapsed;
 

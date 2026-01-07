@@ -6,7 +6,7 @@
     xmlns:local="clr-namespace:Halun.Dreams.Desktop.Controls"
     mc:Ignorable="av" 
     x:Class="Halun.Dreams.Desktop.Controls.DreamControl" 
-    av:DesignWidth="812.868" Margin="0,2,0,0"
+    av:DesignWidth="800" Margin="5,2"
     >
 
     <UserControl.Resources>
@@ -181,8 +181,8 @@
                         </Button>
 
                         <local:MoonPhaseControl x:Name="Moon" IsEnabled="True" Phase="0.5" Height="60" HorizontalAlignment="Right" MoonAtmosphereColor="#7FFFE87D"/>
-                        <local:MoonPhaseControl x:Name="MoonOccurred" Margin="0,0,65,0" IsEnabled="True" Phase="0.5" Height="60" HorizontalAlignment="Right" MoonAtmosphereColor="#7F7D8BFF"/>
-                    
+                        <local:MoonPhaseControl x:Name="MoonOccurred" Width="30" Margin="0,2,65,23" IsEnabled="True" Phase="0.5" HorizontalAlignment="Right" MoonAtmosphereColor="#7F7D8BFF" />
+
                         <Button Visibility="Visible" x:Name="BtnLock"  Style="{StaticResource ModernSoftButton}" VerticalContentAlignment="Center" MinWidth="80" Foreground="{x:Null}" BorderBrush="{x:Null}" Margin="-10,0,0,0" av:IsHidden="True" >
                             <Button.Background>
                                 <SolidColorBrush Color="Black" Opacity="1"/>

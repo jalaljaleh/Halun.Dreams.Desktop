@@ -8,9 +8,9 @@
     xmlns:local="clr-namespace:Halun.Dreams.Desktop.Controls"
     mc:Ignorable="av"
     Title="Dream Editor" WindowStartupLocation="CenterScreen"
-    Background="#0F0F10" Foreground="#E5E5E7" FontFamily="Segoe UI" Icon="/eye.ico"
+    Background="{x:Null}" Foreground="#E5E5E7" FontFamily="Segoe UI" Icon="/eye.ico"
     WindowStyle="None"
-    av:DesignWidth="1130" av:DesignHeight="1000" BorderBrush="#FF312758" BorderThickness="2,2,2,2">
+    av:DesignWidth="1130" av:DesignHeight="1000" BorderBrush="#FF312758" BorderThickness="3">
 
     <Window.Resources>
 
@@ -113,10 +113,11 @@
         <shell:WindowChrome CaptionHeight="30" CornerRadius="6" GlassFrameThickness="0" ResizeBorderThickness="6" UseAeroCaptionButtons="False"/>
     </WindowChrome.WindowChrome>
 
-    <Grid x:Name="GridMain">
+    <Grid Background="#FF1C1C1F">
         <Grid.RowDefinitions>
             <RowDefinition Height="30"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition/>
+            <RowDefinition Height="61.936"/>
         </Grid.RowDefinitions>
 
 
@@ -170,17 +171,9 @@
             </Grid>
         </Border>
 
-        <Border x:Name="BorderMain"  BorderBrush="#2A2A2E" CornerRadius="0" Grid.Row="1">
+        <Border x:Name="BorderBody"  Padding="5" CornerRadius="0,0,30,30" BorderBrush="#2A2A2E"  Grid.Row="1"  Background="#FF0F0F10">
 
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition/>
-                    <RowDefinition Height="62"/>
-                </Grid.RowDefinitions>
-
-                <TextBlock Name="LabelStatus" FlowDirection="RightToLeft" Visibility="Collapsed" Text="Loading .." FontWeight="Bold" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#FFB5A6FF"/>
-
-                <!-- ==================== MAIN CONTENT ==================== -->
+            <Grid x:Name="GridBody">
                 <ScrollViewer x:Name="MainScroller" Style="{StaticResource ModernVsScrollViewer}" VerticalScrollBarVisibility="Auto"  Padding="5"  Margin="5">
 
                     <!-- Main Grid Splitting Left/Right -->
@@ -192,71 +185,19 @@
                         </Grid.ColumnDefinitions>
 
                         <!-- Seperator -->
-                        <Border Grid.Column="1" Background="#FF171717" HorizontalAlignment="Center" Width="2" CornerRadius="10" />
 
                         <!-- ==================== LEFT SIDE (Main Content) ==================== -->
-                        <StackPanel x:Name="LeftPanel" Grid.Column="0" >
-                           
-                            <!-- Body -->
-                            <StackPanel>
-                                <TextBlock Padding="5"  Text="Body  |  شرح خواب"  FontWeight="SemiBold" FontSize="14"/>
-                                <TextBox x:Name="InputBody" Text="" MinHeight="140"  AcceptsReturn="True" TextWrapping="Wrap"  Background="#1D1D22" BorderBrush="{x:Null}" Foreground="White" Padding="8" FontSize="15"/>
-                            </StackPanel>
-
-                            <!-- Interpretation -->
-                            <StackPanel Margin="0,15,0,0">
-                                <TextBlock Padding="5" Text="Interpretation  | تعبیر  " FontWeight="SemiBold"  FontSize="14" Foreground="#FFEC9A48"/>
-                                <TextBox x:Name="InputInterpretation"   AcceptsReturn="True"  TextWrapping="Wrap" Background="#FF1D1D22" BorderBrush="{x:Null}" Foreground="White"  Padding="8" MinHeight="30"/>
-                            </StackPanel>
-                            <!-- Foreshadowing -->
-                            <StackPanel Margin="0,15,0,0">
-                                <TextBlock Padding="5" Text="Foreshadowing  |  پیشگویی" FontWeight="SemiBold"  FontSize="14" Foreground="#FFAAAAFF"/>
-                                <TextBox x:Name="InputForeshadowing" AcceptsReturn="True"  TextWrapping="Wrap"  Background="#1D1D22"  BorderBrush="{x:Null}"  Foreground="White"  Padding="8" MinHeight="30"/>
-                            </StackPanel>
-
-                            <!-- Date Occurred -->
-                            <Border Padding="5" Margin="0,10,0,0" CornerRadius="3" BorderBrush="#FF27233E" BorderThickness="2,2,2,2">
-                                <Grid>
-                                    <local:MoonPhaseControl IsEnabled="{Binding CheckOccurred.IsChecked}" Margin="20" x:Name="MoonOccurred" Phase="0.65" Width="80" Foreground="{x:Null}" MoonAtmosphereColor="#7F7D8BFF" HorizontalAlignment="Right" VerticalAlignment="Top"/>
-
-                                    <StackPanel x:Name="Occurred_Input">
-                                        <CheckBox Style="{StaticResource ModernDarkCheckBox}" Margin="10" x:Name="CheckOccurred" Content="Foreshadowing Occurred ? |  پیشگویی اتفاق افتاد ؟" Foreground="#FFD3CDFF" FontWeight="Bold" Background="#FFB290FF" BorderBrush="Black"/>
-
-                                        <!-- Date Occurred -->
-                                        <TextBlock Padding="5" Text="Date Occurred  | تاریخ رویداد" FontWeight="SemiBold"/>
-                                        <Grid HorizontalAlignment="Left" Width="250">
-                                            <Button x:Name="BtnOccurredDateToday" IsEnabled="{Binding CheckOccurred.IsChecked}" Style="{StaticResource ModernSoftButton}" Content="   امروز" HorizontalAlignment="Right" FontSize="12" BorderBrush="#FF232323" Background="#FF414179" Foreground="#FFCADAFF" Width="55" Height="32" />
-                                            <TextBox x:Name="InputDateOccurred" IsEnabled="{Binding CheckOccurred.IsChecked}" Background="#FF1E1E3C"  BorderBrush="#FF232323"  Foreground="White"   Padding="6"  ToolTip="Example: 2025-11-15" Margin="0,0,50,0"/>
-
-                                        </Grid>
-
-                                        <!-- Narration -->
-                                        <StackPanel>
-                                            <TextBlock Padding="5" Text="What Occurred ?  |  چه اتفاقی افتاد ؟" FontWeight="SemiBold"/>
-                                            <TextBox x:Name="InputNarration" IsEnabled="{Binding CheckOccurred.IsChecked}" AcceptsReturn="True" TextWrapping="Wrap" Background="#FF1E1E3C" BorderBrush="{x:Null}" Foreground="White"  Padding="8" MinHeight="80"/>
-                                        </StackPanel>
-
-                                        <!-- Purpose -->
-                                        <StackPanel>
-                                            <TextBlock  Padding="5" Text="Purpose  |  هدف" FontWeight="SemiBold"/>
-                                            <TextBox x:Name="InputPurpose" IsEnabled="{Binding CheckOccurred.IsChecked}" Height="32" Background="#FF1E1E3C"  BorderBrush="{x:Null}" Foreground="White" Padding="6"/>
-                                        </StackPanel>
-                                    </StackPanel>
-                                </Grid>
-                            </Border>
-
-                        </StackPanel>
-
-                        <!-- ==================== RIGHT SIDE (Details) ==================== -->
                         <StackPanel x:Name="RightPanel" Grid.Column="2" >
 
+                            <!--<Slider  Style="{StaticResource ModernDarkSlider}" Minimum="0" Maximum="1" Value="{Binding ElementName=Moon, Path=Phase}" Background="#FF343434" Foreground="#FFF5F3CE" />-->
+
                             <!-- Title -->
-                            <StackPanel>
+                            <StackPanel x:Name="PanelTitle">
                                 <TextBlock Padding="5" Text="Title  |  عنوان"  FontWeight="SemiBold"  FontSize="14" Foreground="#FFE7E7FF" HorizontalAlignment="Left"/>
                                 <TextBox Padding="5" x:Name="InputTitle"   Height="34"  Background="#1D1D22"   BorderBrush="#33333A"   Foreground="White"  />
                             </StackPanel>
 
-                         
+
                             <!-- DateEvent -->
                             <Grid x:Name="DateEvent" Margin="0,10,0,0">
                                 <Grid.ColumnDefinitions>
@@ -265,7 +206,7 @@
                                 </Grid.ColumnDefinitions>
                                 <!-- InputDateEvent -->
                                 <StackPanel x:Name="DateEventTime" Grid.Column="0">
-                                    <TextBlock Padding="5" Text="Date Event  | تاریخ " FontWeight="SemiBold" Foreground="#FFA0AAFF" HorizontalAlignment="Left"/>
+                                    <TextBlock Padding="5" Text="Date Event  | تاریخ " FontWeight="SemiBold" Foreground="#FFEFE4AE" HorizontalAlignment="Left"/>
                                     <Grid>
                                         <Button x:Name="BtnEventDateToday" Style="{StaticResource ModernSoftButton}" Content="   امروز" HorizontalAlignment="Right" FontSize="12" BorderBrush="#FF232323" Background="#FF1D1D22" Foreground="#FFFFFAE5" Width="50" Height="32" Margin="0,0,5,0" />
                                         <TextBox x:Name="InputDateEvent"  Background="#1D1D22"  BorderBrush="#FF232323"  Foreground="#FFFFFAE5"  Padding="6"  ToolTip="Example: 2025-11-15" Height="32" Margin="0,0,45,0" BorderThickness="1,1,0,1" FontSize="14"/>
@@ -281,40 +222,39 @@
 
                                 </StackPanel>
                             </Grid>
-                          
+
                             <!-- Location -->
-                            <StackPanel Margin="0,5,0,0">
+                            <StackPanel x:Name="PanelLocation" Margin="0,5,0,0">
                                 <TextBlock Padding="5" Text="Location | مکان " FontWeight="SemiBold" />
                                 <TextBox x:Name="InputLocation"  Height="32"  Background="#1D1D22"  BorderBrush="{x:Null}"  Foreground="White" Padding="6"/>
                             </StackPanel>
 
                             <!-- Moon -->
-                            <StackPanel Margin="20" Orientation="Vertical" HorizontalAlignment="Center" >
+                            <StackPanel x:Name="PanelMoon" Margin="20" Orientation="Vertical" HorizontalAlignment="Center" >
                                 <local:MoonPhaseControl x:Name="Moon" Phase="0.2" Width="100" Height="100" Foreground="{x:Null}" MoonAtmosphereColor="#7FFFE87D"/>
                             </StackPanel>
-                                <!--<Slider  Style="{StaticResource ModernDarkSlider}" Minimum="0" Maximum="1" Value="{Binding ElementName=Moon, Path=Phase}" Background="#FF343434" Foreground="#FFF5F3CE" />-->
 
                             <!-- Separator -->
-                            <Separator Margin="10" Background="#FF444444"/>
+                            <Separator Margin="10" Background="#FF312758"/>
 
-                            <StackPanel Margin="10,0" FlowDirection="RightToLeft" Orientation="Vertical">
+                            <StackPanel x:Name="PanelImagnation" Margin="10,0" FlowDirection="RightToLeft" Orientation="Vertical">
                                 <CheckBox Style="{StaticResource ModernDarkCheckBox}" x:Name="CheckIsimagination"  Content="این خواب تخیل یا توهم بوده ؟ " Foreground="#FFB4B0E8" Background="#FFB4B0E8" BorderBrush="Black" FontSize="14" FontWeight="Bold"/>
                             </StackPanel>
 
                             <!-- Cause -->
-                            <StackPanel>
+                            <StackPanel x:Name="PanelCause">
                                 <TextBlock Padding="5" Text="Cause  |  علت" FontWeight="SemiBold"/>
                                 <TextBox x:Name="InputCause"  AcceptsReturn="True"  TextWrapping="Wrap"  Background="#1D1D22"  BorderBrush="{x:Null}" Foreground="White" Padding="8"/>
                             </StackPanel>
 
                             <!-- Opinion -->
-                            <StackPanel Margin="0,5,0,0">
+                            <StackPanel x:Name="PanelOpenion" Margin="0,5,0,0">
                                 <TextBlock Padding="5" Text="Opinion  |  دیدگاه" FontWeight="SemiBold"/>
                                 <TextBox x:Name="InputOpinion" AcceptsReturn="True" Height="110" TextWrapping="Wrap" Background="#1D1D22" BorderBrush="{x:Null}"  Foreground="White" Padding="8"/>
                             </StackPanel>
 
                             <!-- People -->
-                            <StackPanel Margin="0,5,0,0">
+                            <StackPanel x:Name="PanelPeople" Margin="0,5,0,0">
                                 <TextBlock Padding="5" Text="People Names  |   اسامی افراد" FontWeight="SemiBold" FontSize="14" Foreground="#FFAAAAFC"/>
                                 <TextBox x:Name="InputPeople" AcceptsReturn="True"   Height="38"   TextWrapping="Wrap"  Background="#1D1D22"  BorderBrush="{x:Null}"  Foreground="White"  Padding="8"/>
                             </StackPanel>
@@ -323,11 +263,7 @@
                             <StackPanel x:Name="Sliders" Margin="0,5,0,0">
                                 <StackPanel x:Name="Lucidity">
                                     <TextBlock x:Name="TxtLucidity" Padding="10" Text="Lucidity  | شفافیت " FontWeight="SemiBold"/>
-                                    <Slider x:Name="InputLucidity" Style="{StaticResource ModernDarkSlider}"   Minimum="0" Maximum="10"  TickFrequency="1" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True"    SmallChange="1"  LargeChange="1"   IsDirectionReversed="False" TickPlacement="BottomRight" AutoToolTipPlacement="TopLeft"  AutoToolTipPrecision="0" BorderBrush="{x:Null}" Foreground="#FFBB98FF" >
-                                        <Slider.Background>
-                                            <SolidColorBrush Color="#FF26262B"/>
-                                        </Slider.Background>
-                                    </Slider>
+                                    <Slider x:Name="InputLucidity" Style="{StaticResource ModernDarkSlider}"   Minimum="0" Maximum="10"  TickFrequency="1" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True"    SmallChange="1"  LargeChange="1"   IsDirectionReversed="False" TickPlacement="BottomRight" AutoToolTipPlacement="TopLeft"  AutoToolTipPrecision="0" BorderBrush="{x:Null}" Foreground="#FFBB98FF" Background="#FF26262B" />
                                 </StackPanel>
                                 <StackPanel x:Name="Importance">
                                     <TextBlock x:Name="TxtImportance" Padding="10" Text="Importance  | اهمیت" FontWeight="SemiBold"/>
@@ -342,27 +278,84 @@
                                 <CheckBox Style="{StaticResource ModernDarkCheckBox}" x:Name="CheckPublic" Margin="5" Content="🌐 بطور عمومی منتشرش کن"  Foreground="#FFFF8A8A" Background="#FFFF8A8A" BorderBrush="Black" FontSize="14"  FontWeight="Bold"/>
                             </StackPanel>
                         </StackPanel>
+                        <Border x:Name="Seperator" Grid.Column="1" Background="#FF312758" HorizontalAlignment="Center" Width="2" CornerRadius="10" />
+                        <StackPanel x:Name="LeftPanel" Grid.Column="0" >
+
+                            <!-- Body -->
+                            <StackPanel x:Name="PanelBody">
+                                <TextBlock Padding="5"  Text="Body  |  شرح خواب"  FontWeight="SemiBold" FontSize="14"/>
+                                <Border Padding="8" MinHeight="140" Background="#FF1B1B1B"  CornerRadius="5"   >
+                                    <TextBox  x:Name="InputBody" Text=""  AcceptsReturn="True" TextWrapping="Wrap"  Background="{x:Null}" BorderBrush="{x:Null}" Foreground="White"  FontSize="15"/>
+                                </Border>
+                            </StackPanel>
+
+                            <StackPanel x:Name="PanelInterpretation" Margin="0,10">
+                                <TextBlock Padding="5" Text="Interpretation  | تعبیر  " FontWeight="SemiBold"  FontSize="14" Foreground="#FFEC9A48"/>
+                                <Border  MinHeight="30" Background="#FF1B1B1B" CornerRadius="5,5,5,5"   >
+                                    <TextBox  Padding="10" Margin="5,0" x:Name="InputInterpretation"   AcceptsReturn="True"  TextWrapping="Wrap" Background="#FF1D1D22" BorderBrush="{x:Null}" Foreground="White"  />
+                                </Border>
+                            </StackPanel>
+
+
+
+                            <StackPanel x:Name="PanelForeshadowing" Margin="0,15,0,0">
+                                <TextBlock Padding="5" Text="Foreshadowing  |  پیشگویی" FontWeight="SemiBold"  FontSize="14" Foreground="#FFAAAAFF"/>
+                                <Border MinHeight="30" Background="#FF1B1B1B"  CornerRadius="3,3,3,3" BorderThickness="1,1,1,1" BorderBrush="#FF292929"   >
+                                    <TextBox Padding="10" Margin="5,0" x:Name="InputForeshadowing" AcceptsReturn="True"  TextWrapping="Wrap"  Background="#1D1D22"  BorderBrush="{x:Null}"  Foreground="White"/>
+                                </Border>
+                            </StackPanel>
+
+                            
+                            
+                            <Border x:Name="PanelOccurred" Margin="3,15" BorderThickness="1,1,1,1" CornerRadius="3" Background="#FF0E0E0E" BorderBrush="#FF232323">
+                                <Grid>
+                                    <local:MoonPhaseControl IsEnabled="{Binding CheckOccurred.IsChecked}" Margin="20" x:Name="MoonOccurred" Phase="0.65" Width="80" Foreground="{x:Null}" MoonAtmosphereColor="#7F7D8BFF" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+
+                                    <StackPanel x:Name="Occurred_Input" Margin="10">
+                                        <CheckBox Style="{StaticResource ModernDarkCheckBox}" Margin="10" x:Name="CheckOccurred" Content="Foreshadowing Occurred ? |  پیشگویی اتفاق افتاد ؟" Foreground="#FFD3CDFF" FontWeight="Bold" Background="#FFB290FF" BorderBrush="Black"/>
+
+                                        <!-- Date Occurred -->
+                                        <TextBlock Padding="5" Text="Date Occurred  | تاریخ رویداد" FontWeight="SemiBold"/>
+                                        <Grid HorizontalAlignment="Left" Width="250">
+                                            <Button x:Name="BtnOccurredDateToday" IsEnabled="{Binding CheckOccurred.IsChecked}" Style="{StaticResource ModernSoftButton}" Content="   امروز" HorizontalAlignment="Right" FontSize="12" BorderBrush="#FF232323" Background="#FF414179" Foreground="#FFCADAFF" Width="55" Height="32" />
+                                            <TextBox x:Name="InputDateOccurred" IsEnabled="{Binding CheckOccurred.IsChecked}" Background="#FF1D1D22"  BorderBrush="{x:Null}"  Foreground="White"   Padding="6"  ToolTip="Example: 2025-11-15" Margin="0,0,50,0"/>
+
+                                        </Grid>
+
+                                        <!-- Narration -->
+                                        <StackPanel Margin="0,10,0,0">
+                                            <TextBlock Padding="5" Text="What Occurred ?  |  چه اتفاقی افتاد ؟" FontWeight="SemiBold"/>
+                                            <TextBox x:Name="InputNarration" IsEnabled="{Binding CheckOccurred.IsChecked}" AcceptsReturn="True" TextWrapping="Wrap" Background="#FF1B1B1B" BorderBrush="{x:Null}" Foreground="White"  Padding="8" MinHeight="80"/>
+                                        </StackPanel>
+
+                                        <!-- Purpose -->
+                                        <StackPanel>
+                                            <TextBlock  Padding="5" Text="Purpose  |  هدف" FontWeight="SemiBold"/>
+                                            <TextBox x:Name="InputPurpose" IsEnabled="{Binding CheckOccurred.IsChecked}" Height="32" Background="#FF1B1B1B"  BorderBrush="{x:Null}" Foreground="White" Padding="6"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                        </StackPanel>
+
+                        <!-- ==================== RIGHT SIDE (Details) ==================== -->
 
                     </Grid>
                 </ScrollViewer>
 
+                <TextBlock x:Name="LabelStatus" FlowDirection="RightToLeft" Text="Loading .." FontWeight="Bold" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#FFB5A6FF" Visibility="Collapsed"/>
+
+                <!-- ==================== MAIN CONTENT ==================== -->
+
                 <!-- ==================== BUTTONS ==================== -->
-                <Border x:Name="Buttons" Background="#151518" Grid.Row="1">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Button Content="Cancel" Style="{StaticResource ModernSoftButton}"  Width="110" Height="40" Grid.Column="1" Margin="10"  Background="#2A2A2E" Foreground="White"   BorderBrush="{x:Null}" Click="Close_Click"/>
-
-                        <Button x:Name="BtnSave" Content="Save" Style="{StaticResource ModernSoftButton}" Width="130" Height="40" Grid.Column="2" Margin="10" Background="#FF3F459A" Foreground="White"  BorderBrush="{x:Null}" Cursor="Hand"  Click="Save_Click"/>
-                    </Grid>
-                </Border>
 
             </Grid>
         </Border>
+        <StackPanel x:Name="PanelBottom" Margin="0,0,20,0" Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Center" >
+            <Button Margin="10,0" x:Name="BtnCancel" Content="Cancel" Style="{StaticResource ModernSoftButton}"  Background="#2A2A2E" Foreground="White"   BorderBrush="{x:Null}" Width="100" Height="50"/>
+            <Button x:Name="BtnSave" Content="Save" Style="{StaticResource ModernSoftButton}" Background="#FF3F459A" Foreground="White"  BorderBrush="{x:Null}" Cursor="Hand" Width="144" Height="50"/>
+        </StackPanel>
     </Grid>
 
 </Window>
