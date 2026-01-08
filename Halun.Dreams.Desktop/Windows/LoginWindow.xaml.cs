@@ -35,20 +35,20 @@ namespace Halun.Dreams.Desktop.Windows
         private void ConfigureInitialState()
         {
             // Set default values from App state
-            TbUsername.Text = App.DefaultUsername;
-            //PasswordBox.Password = App.def;
+            InputUsername.Text = App.DefaultUsername;
+            //InputPassword.Password = App.def;
 
             // Handle Lock Mode vs Auth Mode
             if (_loginType == LoginType.Lock)
             {
-                TbUsername.Text = _client.Me.Username;
-                TbUsername.IsEnabled = false; // Prevent changing user in lock mode
-                PasswordBox.Focus();
+                InputUsername.Text = _client.Me.Username;
+                InputUsername.IsEnabled = false; // Prevent changing user in lock mode
+                InputPassword.Focus();
             }
             else
             {
-                if (string.IsNullOrEmpty(TbUsername.Text)) TbUsername.Focus();
-                else PasswordBox.Focus();
+                if (string.IsNullOrEmpty(InputUsername.Text)) InputUsername.Focus();
+                else InputPassword.Focus();
             }
 
             SwitchView(isSignup: false);
@@ -64,8 +64,8 @@ namespace Halun.Dreams.Desktop.Windows
 
             // Handle Enter key across inputs
             KeyEventHandler onEnterLogin = (s, e) => { if (e.Key == Key.Enter) _ = TryLoginAsync(); };
-            TbUsername.KeyDown += onEnterLogin;
-            PasswordBox.KeyDown += onEnterLogin;
+            InputUsername.KeyDown += onEnterLogin;
+            InputPassword.KeyDown += onEnterLogin;
 
             // Button Event Wiring
             BtnSwitchToSignup.Click += (s, e) => SwitchView(isSignup: true);
@@ -82,8 +82,8 @@ namespace Halun.Dreams.Desktop.Windows
 
         private async Task TryLoginAsync()
         {
-            var user = TbUsername.Text?.Trim();
-            var pass = PasswordBox.Password;
+            var user = InputUsername.Text?.Trim();
+            var pass = InputPassword.Text;
 
             if (string.IsNullOrEmpty(user) || string.IsNullOrEmpty(pass))
             {
@@ -108,8 +108,8 @@ namespace Halun.Dreams.Desktop.Windows
         private void ShowAuthError()
         {
             StatusText.Text = "Invalid credentials.";
-            if (_loginType == LoginType.Auth) TbUsername.Focus();
-            else PasswordBox.Focus();
+            if (_loginType == LoginType.Auth) InputUsername.Focus();
+            else InputPassword.Focus();
         }
 
         #endregion
@@ -177,8 +177,8 @@ namespace Halun.Dreams.Desktop.Windows
 
             if (ok)
             {
-                TbUsername.Text = InputSignupUsername.Text;
-                PasswordBox.Password = InputSignupPassword.Text;
+                InputUsername.Text = InputSignupUsername.Text;
+                InputPassword.Text = InputSignupPassword.Text;
                 await TryLoginAsync();
             }
             else SignupStatusText.Text = msg;

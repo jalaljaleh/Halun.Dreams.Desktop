@@ -96,6 +96,9 @@ namespace Halun.Dreams.Desktop.Windows
             BtnEventDateHour.Click += (s, e) => InputDateHour.Text = DateTime.Now.ToString("HH:mm");
 
             BtnOccurredDateToday.Click += (s, e) => InputDateOccurred.Text = DateTime.Now.ToPersianString();
+
+            BtnSave.Click += Save_Click;
+            BtnCancel.Click += (s, e) => Close();
         }
 
         #endregion

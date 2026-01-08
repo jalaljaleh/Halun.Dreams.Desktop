@@ -12,7 +12,7 @@
     </Window.Resources>
     <Grid>
 
-        <Border x:Name="BorderLogin"  Effect="{DynamicResource DropShadowEffect}" SnapsToDevicePixels="True" BorderThickness="3" CornerRadius="3,3,3,3" Margin="1,0,0,0" Padding="10,10,10,10">
+        <Border x:Name="BorderLogin"  Effect="{DynamicResource DropShadowEffect}" SnapsToDevicePixels="True" BorderThickness="3" CornerRadius="10,10,10,10" Margin="1,0,0,0" Padding="10,10,10,10" d:IsHidden="True">
 
             <Border.Background>
                 <RadialGradientBrush Center="0.5,0" RadiusY="0.5" RadiusX="0.5" GradientOrigin="0.5,0">
@@ -32,14 +32,10 @@
 
 
             <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="227"/>
-                    <RowDefinition Height="173"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
+
 
                 <!-- Header -->
-                <StackPanel>
+                <StackPanel x:Name="Header">
                     <Image Source="/eye.ico" Height="102"/>
 
                     <TextBlock Foreground="#FFD2B7FF" FontSize="24" FontWeight="Bold" Text="Dreams " HorizontalAlignment="Center" Height="38" Margin="0,10,0,0"/>
@@ -47,28 +43,14 @@
                 </StackPanel>
 
                 <!-- Input card -->
-                <Border Grid.Row="1" CornerRadius="3" Padding="12" Margin="5,5,5,5">
-                    <StackPanel>
-                        <TextBlock Text="Username" Foreground="#FFEDF2EF" Margin="2,0" Height="22" FontSize="14"/>
-                        <TextBox x:Name="TbUsername" Height="40" Padding="8" Background="#FF0C0C0C"
-                            Foreground="#FFDDCAFF" BorderBrush="#FF2B2B2B" BorderThickness="1" FontSize="14"
-                            HorizontalContentAlignment="Left" Margin="5,0,5,0" FontWeight="Bold"/>
-
-                        <TextBlock Text="Password" Foreground="White" Margin="2,10,2,0" Height="23" FontSize="14"/>
-                        <PasswordBox x:Name="PasswordBox" Height="40" Padding="8" Background="#FF0C0C0C"
-                            Foreground="#FF9A7FC9" BorderBrush="#FF2B2B2B" BorderThickness="1" FontSize="14" Margin="5,0,5,0"/>
-
-
-                    </StackPanel>
-                </Border>
-                <StackPanel Orientation="Vertical" Grid.Row="2" VerticalAlignment="Top">
+                <StackPanel x:Name="Actions" Orientation="Vertical" VerticalAlignment="Top" Height="195" Margin="0,391,0,0">
                     <TextBlock x:Name="StatusText" Foreground="#FFFF6B6B" FontSize="12" TextWrapping="Wrap" FontWeight="Bold" TextAlignment="Center" MinHeight="50" Width="441"/>
 
                     <StackPanel Orientation="Horizontal" Height="40" Width="286" Margin="0,10,0,0" >
                         <Button x:Name="CancelBtn" Style="{StaticResource ModernSoftButton}" Content="Cancel" Width="90" Height="36" Margin="0,0,8,0"  Background="#002B2B2F" Foreground="#FFB3B6BD" BorderBrush="{x:Null}" Click="CancelBtn_Click"/>
                         <Button x:Name="BtnLogin" Style="{StaticResource ModernSoftButton}" Content=" Login" Width="188" Height="36" Background="#FF593E86" Foreground="White" BorderThickness="0" FontWeight="SemiBold" BorderBrush="{x:Null}"/>
                     </StackPanel>
-                    <Button Style="{StaticResource ModernSoftButton}" x:Name="BtnSwitchToSignup" Content="Don't have account ? Create One !" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="16" Width="441" Height="50" Margin="0,5,0,0">
+                    <Button Style="{StaticResource ModernSoftButton}" x:Name="BtnSwitchToSignup" Content="Don't have account ? Create One !" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="16"  Height="50" Margin="0,15,0,0">
                         <Button.Foreground  >
                             <RadialGradientBrush  >
                                 <GradientStop Color="#FFDBC3FF" Offset="0"/>
@@ -77,13 +59,19 @@
                         </Button.Foreground>
                     </Button>
                 </StackPanel>
+                <StackPanel x:Name="Inputs" VerticalAlignment="Bottom" Margin="20,0,20,200">
+                    <TextBox x:Name="InputUsername" Height="50" Tag="Username" Style="{StaticResource ModernDarkTextBox}" Padding="10"   Margin="10,2,10,2" BorderBrush="#FF212121"  Foreground="#FFC1A7FF"  FontSize="14"   VerticalContentAlignment="Center" FontWeight="Bold" Background="#FF0E0E0E"/>
+
+                    <TextBox x:Name="InputPassword" Height="50" Tag="Password" Style="{StaticResource ModernDarkTextBox}" Padding="10"   Margin="10,10,10,2" BorderBrush="#FF212121"  Foreground="#FFC1A7FF"  FontSize="14"   VerticalContentAlignment="Center" FontWeight="Bold" Background="#FF0E0E0E"/>
+
+                </StackPanel>
 
                 <!-- Status -->
 
                 <!-- Actions -->
             </Grid>
         </Border>
-        <Border x:Name="BorderSignUp" Padding="10" Effect="{DynamicResource DropShadowEffect}" SnapsToDevicePixels="True" BorderThickness="3" CornerRadius="10,10,10,10">
+        <Border x:Name="BorderSignUp" Padding="10" Effect="{DynamicResource DropShadowEffect}" SnapsToDevicePixels="True" BorderThickness="3" CornerRadius="10,10,10,10" d:IsHidden="True">
 
             <Border.Background>
                 <RadialGradientBrush Center="0.5,0" RadiusY="0.5" RadiusX="0.5" GradientOrigin="0.5,0">
@@ -105,9 +93,9 @@
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="183"/>
-                    <RowDefinition Height="255"/>
-                    <RowDefinition Height="50"/>
-                    <RowDefinition Height="98.215"/>
+                    <RowDefinition Height="244"/>
+                    <RowDefinition Height="53"/>
+                    <RowDefinition Height="106.215"/>
                 </Grid.RowDefinitions>
 
                 <!-- Header -->
@@ -120,40 +108,21 @@
 
                 <!-- Input card -->
                 <Border Grid.Row="1" CornerRadius="3" Padding="10" Margin="5,0,5,0">
-
-
                     <Grid>
-
-
                         <StackPanel x:Name="PanelUserData">
 
-                            <StackPanel Margin="0,0,0,0" x:Name="PanelNames" Orientation="Horizontal" HorizontalAlignment="Center">
-
-                                <StackPanel x:Name="FirstName" Orientation="Vertical">
-                                    <TextBlock  Text="First Name" Margin="5" Foreground="#FFEDF2EF" Height="22" FontSize="14"/>
-                                    <TextBox x:Name="InputSignupFirstName" MaxLength="20" Margin="5" Width="160"  Height="40" Padding="8" Background="#FF0C0C0C"  Foreground="#FFDDCAFF" BorderBrush="#FF2B2B2B" BorderThickness="1" FontSize="14" HorizontalContentAlignment="Center" FontWeight="Bold"/>
-
-                                </StackPanel>
-                                <StackPanel x:Name="LastName" Orientation="Vertical">
-
-                                    <TextBlock  Text="Last Name" Margin="5" Foreground="White" Height="23" FontSize="14"/>
-                                    <TextBox x:Name="InputSignupLastName" MaxLength="20" Margin="5" Width="160" Height="40" Padding="8" Background="#FF0C0C0C"  Foreground="#FFDDCAFF" BorderBrush="#FF2B2B2B" BorderThickness="1" FontSize="14" HorizontalContentAlignment="Center" FontWeight="Bold"/>
-
-                                </StackPanel>
+                            <StackPanel Height="50" Margin="0,0,0,0" x:Name="PanelNames" Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBox x:Name="InputSignupFirstName"  Tag="First Name" Width="150" Style="{StaticResource ModernDarkTextBox}" Padding="10"  FocusVisualStyle="{x:Null}" Margin="10,2,10,2"   AcceptsReturn="True"  TextWrapping="Wrap"  BorderBrush="{x:Null}"  Foreground="#FFC1A7FF"  FontSize="14"   VerticalContentAlignment="Center" FontWeight="Bold" Background="#FF1B1B1B"/>
+                                <TextBox x:Name="InputSignupLastName" Tag="Last Name" Width="150" Style="{StaticResource ModernDarkTextBox}" Padding="10"  FocusVisualStyle="{x:Null}" Margin="10,2,10,2"   AcceptsReturn="True"  TextWrapping="Wrap"  BorderBrush="{x:Null}"  Foreground="#FFC1A7FF"  FontSize="14"   VerticalContentAlignment="Center" FontWeight="Bold" Background="#FF1B1B1B"/>
                             </StackPanel>
 
-                            <StackPanel x:Name="PanelDisplayname" Margin="40,0,40,0" Orientation="Vertical">
-                                <TextBlock Text="Display Name"  Foreground="White" Height="23" FontSize="14"/>
-                                <TextBox x:Name="InputSignupDisplayName" MaxLength="20" Height="40" Padding="8" Background="#FF0C0C0C"  Foreground="#FFDDCAFF" BorderBrush="#FF2B2B2B" BorderThickness="1" FontSize="14"  HorizontalContentAlignment="Center" FontWeight="Bold"/>
+                            <StackPanel Margin="50,10" Orientation="Vertical" >
+
+                                <TextBox x:Name="InputSignupDisplayName" Height="50" Style="{StaticResource ModernDarkTextBox}" Tag="Display Name" Padding="10"   AcceptsReturn="True"  TextWrapping="Wrap"  BorderBrush="{x:Null}"  Foreground="#FFC1A7FF"  FontSize="14"   VerticalContentAlignment="Center" FontWeight="Bold" Background="#FF1B1B1B"/>
+                                <TextBox x:Name="InputSignupUsername" Margin="0,10,0,0" Height="50"  Style="{StaticResource ModernDarkTextBox}" Tag="Username" Padding="10"   AcceptsReturn="True"  TextWrapping="Wrap"  BorderBrush="{x:Null}"  Foreground="#FFC1A7FF"  FontSize="14"   VerticalContentAlignment="Center" FontWeight="Bold" Background="#FF1B1B1B"/>
+
                             </StackPanel>
 
-                            <StackPanel x:Name="PanelUsername" Margin="40,10,40,0" Orientation="Vertical">
-                                <StackPanel x:Name="panelUsernameLabels" Orientation="Horizontal">
-                                    <TextBlock Text="Username"  Foreground="White" Height="23" FontSize="14"/>
-                                    <TextBlock Text=" Username must be unique." Margin="5" Foreground="#FFB5A1FF" Height="23" FontSize="14"/>
-                                </StackPanel>
-                                <TextBox x:Name="InputSignupUsername" MaxLength="20" Height="40" Padding="8" Background="#FF0C0C0C"  Foreground="#FFDDCAFF" BorderBrush="#FF2B2B2B" BorderThickness="1" FontSize="14" HorizontalContentAlignment="Center" FontWeight="Bold"/>
-                            </StackPanel>
                         </StackPanel>
                         <StackPanel x:Name="PanelUserData1" Margin="10,5,0,0" d:IsHidden="True">
                             <TextBlock Text="Birthday" Margin="5" Foreground="#FFEDF2EF"  Height="22" FontSize="16" FontWeight="Bold"/>
@@ -184,10 +153,10 @@
                 <StackPanel x:Name="Buttons" Grid.Row="3" >
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                         <Button x:Name="BtnSignupBack" Style="{StaticResource ModernSoftButton}" Content="Back" Width="93" Height="36"  Background="#FF151515" Foreground="White" BorderThickness="0" FontWeight="SemiBold" BorderBrush="{x:Null}"/>
-                        <Button x:Name="BtnSignupNext" Style="{StaticResource ModernSoftButton}" Content="Next" Width="150" Height="36"  Background="#FF725FFF" Foreground="White" BorderThickness="0" FontWeight="SemiBold" Margin="10,0,10,0" BorderBrush="{x:Null}"/>
+                        <Button x:Name="BtnSignupNext" Style="{StaticResource ModernSoftButton}" Content="Next" Width="150" Height="46"  Background="#FF725FFF" Foreground="White" BorderThickness="0" FontWeight="SemiBold" Margin="10,0,10,0" BorderBrush="{x:Null}"/>
                     </StackPanel>
 
-                    <Button x:Name="BtnSwitchToLogin" Style="{StaticResource ModernSoftButton}" Content="Already have account ? Login" Margin="0,10,0,0" Background="{x:Null}" BorderBrush="{x:Null}" Width="205" >
+                    <Button x:Name="BtnSwitchToLogin" Style="{StaticResource ModernSoftButton}" Content="Already have account ? Login" Margin="0,15,0,0" Background="{x:Null}" BorderBrush="{x:Null}" Width="205" >
                         <Button.Foreground>
                             <RadialGradientBrush>
                                 <GradientStop Color="#FFBC90FF" Offset="0"/>
@@ -199,7 +168,7 @@
             </Grid>
         </Border>
 
-        <Button x:Name="BtnClose" Style="{StaticResource ModernSoftButton}" Content="X" BorderThickness="0" FontWeight="Bold" VerticalAlignment="Top" HorizontalAlignment="Right" Background="{x:Null}" BorderBrush="{x:Null}" Foreground="#FFC7B5E5" FontSize="18" Height="44" Margin="0,5,5,0"/>
+        <Button x:Name="BtnClose" Style="{StaticResource ModernSoftButton}" Content="X" BorderThickness="0" FontWeight="Bold" VerticalAlignment="Top" HorizontalAlignment="Right" Background="{x:Null}" BorderBrush="{x:Null}" Foreground="#FFC7B5E5" FontSize="18" Height="44" Margin="0,10,10,0" Width="50"/>
     </Grid>
 
 </Window>

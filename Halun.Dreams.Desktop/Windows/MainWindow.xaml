@@ -168,6 +168,12 @@
             </Grid.ColumnDefinitions>
 
             <Border x:Name="BorderMenu" Grid.Column="0">
+                <Border.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FF0C0C0C" Offset="1"/>
+                        <GradientStop Color="#FF131313" Offset="0"/>
+                    </LinearGradientBrush>
+                </Border.Background>
                 <DockPanel LastChildFill="True" Margin="0">
                     <Border DockPanel.Dock="Top" Background="#FF3D366D" Height="88">
                         <Grid>
@@ -189,16 +195,20 @@
                         </Grid>
                     </Border>
 
-                    <StackPanel DockPanel.Dock="Top" VerticalAlignment="Top">
-                        <Button x:Name="BtnMain" Style="{StaticResource ModernSoftButton}" Tag="" Content="   🔆   Main" FontWeight="Normal" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="14" Height="55" Padding="10,0,0,0" />
-                        <Button x:Name="BtnSearch" Style="{StaticResource ModernSoftButton}" Tag="" Content="   🔍   Search" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontWeight="Normal" Height="55" FontSize="14" Padding="10,0,0,0"/>
-                        <Button x:Name="BtnUsers" Style="{StaticResource ModernSoftButton}" Tag="" Content="   👥   People" Background="{x:Null}" BorderBrush="{x:Null}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" FontSize="14" FontWeight="Normal" Height="55" Padding="10,0,0,0"/>
-                        <Separator Margin="5,5,5,5" BorderThickness="1,1,1,1" Padding="20,0,0,0" Foreground="{x:Null}" Background="Black" BorderBrush="#FF4A4A4A"/>
-                        <Button x:Name="BtnPosts" Style="{StaticResource ModernSoftButton}" Tag="" Content="   ✍   Posts" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="14" FontWeight="Normal" Height="55" Padding="10,0,0,0"/>
-                        <Button x:Name="BtnDreams" Style="{StaticResource ModernSoftButton}" Tag="" Content="   💫   Dreams" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="14" FontWeight="Normal" Height="55" Padding="10,0,0,0"/>
-                        <Button x:Name="BtnProfile" Style="{StaticResource ModernSoftButton}" Tag="" Content="   👤  Profile" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="14" FontWeight="Normal" Height="55" Padding="10,0,0,0"/>
-                        <Separator Margin="5,5,5,5" BorderThickness="1,1,1,1" Background="Black" Foreground="{x:Null}" BorderBrush="#FF4A4A4A"/>
-                        <Button x:Name="BtnLogout" Style="{StaticResource ModernSoftButton}" Tag="" Content="   ✖️   Logout" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="14" FontWeight="Normal" Height="55" Padding="10,0,0,0"/>
+                    <StackPanel x:Name="MenuButtons" Margin="10,20,10,0" DockPanel.Dock="Top" VerticalAlignment="Top">
+                        <Button x:Name="BtnMain" Style="{StaticResource ModernSoftButton}" Tag=""  Height="55"  Content="    🔆   Main" FontWeight="Normal" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="14"  />
+                        <Button x:Name="BtnSearch" Style="{StaticResource ModernSoftButton}" Tag=""  Height="55"  Content="    🔍   Search" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontWeight="Normal"  FontSize="14" />
+                        <Button x:Name="BtnUsers" Style="{StaticResource ModernSoftButton}" Tag=""  Height="55"  Content="    👥   People" Background="{x:Null}" BorderBrush="{x:Null}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" FontSize="14" FontWeight="Normal"/>
+
+                        <Separator Margin="30,5" BorderThickness="2" Height="5"  Background="#FF3D366D" BorderBrush="#FF3D366D"/>
+
+                        <Button x:Name="BtnPosts" Style="{StaticResource ModernSoftButton}" Tag=""  Height="55"  Content="    ✍   Posts" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="14" FontWeight="Normal" />
+                        <Button x:Name="BtnDreams" Style="{StaticResource ModernSoftButton}" Tag=""  Height="55"  Content="    💫   Dreams" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="14" FontWeight="Normal" />
+                        <Button x:Name="BtnProfile" Style="{StaticResource ModernSoftButton}" Tag=""  Height="55"  Content="    👤  Profile" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="14" FontWeight="Normal" />
+
+                        <Separator Margin="30,5" BorderThickness="2" Height="5"  Background="#FF3D366D" BorderBrush="#FF3D366D"/>
+
+                        <Button x:Name="BtnLogout" Style="{StaticResource ModernSoftButton}"  Height="55"  Content="    ✖️   Logout" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="14" FontWeight="Normal" />
                     </StackPanel>
 
                     <DockPanel DockPanel.Dock="Bottom" LastChildFill="False" Margin="12" VerticalAlignment="Bottom">
@@ -214,7 +224,7 @@
                 </StackPanel>
             </Border>
 
-            <GridSplitter Margin="0,90,0,0" Grid.Column="1" Width="1" Background="Black"  ShowsPreview="True"  ResizeBehavior="PreviousAndNext"   ResizeDirection="Columns" Cursor="SizeWE"/>
+            <GridSplitter Grid.Column="1" Width="2" Background="#FF3D366D"  ShowsPreview="True"  ResizeBehavior="PreviousAndNext"   ResizeDirection="Columns" Cursor="SizeWE"/>
 
             <Grid x:Name="GridView" Grid.Column="2" >
                 <Frame x:Name="View" NavigationUIVisibility="Hidden" Margin="0,0,0,0" />
