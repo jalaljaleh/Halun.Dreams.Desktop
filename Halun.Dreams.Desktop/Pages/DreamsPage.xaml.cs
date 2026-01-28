@@ -2,8 +2,12 @@
 using Halun.Dreams.Desktop.Windows;
 using Halun.Dreams.Net;
 using System;
+using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -51,9 +55,21 @@ namespace Halun.Dreams.Desktop.Pages
             btnGoToEnd.Click += BtnGoToEnd_Click;
             btnCopyAll.Click += BtnCopyAll_Click;
             btnCreate.Click += BtnCreate_Click;
+            btnExport.Click += BtnExport_Click;
             btnRefresh.Click += (s, e) => Refresh();
             btnFilterOccurred.Click += (s, e) => ToggleOccurredFilter();
             Scroller.ScrollChanged += OnScroll;
+        }
+
+        private async void BtnExport_Click(object sender, RoutedEventArgs e)
+        {
+            btnExport.IsEnabled = false;
+
+            var dreams = PanelDreams.Children.OfType<DreamControl>().Select(a => a._dream).ToList();
+            File.WriteAllText(@"data.dreams", JsonSerializer.Serialize(dreams));
+
+            btnExport.IsEnabled = true;
+
         }
 
         #region Data Loading & Paging
@@ -204,7 +220,7 @@ namespace Halun.Dreams.Desktop.Pages
 
         #region Dream UI Helpers
 
-        private void AddDreamToUI(Dream dream, bool insertTop = false)
+        private async void AddDreamToUI(Dream dream, bool insertTop = false)
         {
             if (dream == null) return;
 

@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="../Halun.Dreams.Net/Halun.Dreams.Net/Halun.Dreams.Net.csproj" />
   <Project Path="Halun.Dreams.Console/Halun.Dreams.Test.csproj" Id="00ca1bdb-d43e-4208-be9f-2d00c90ea46e" />
+  <Project Path="Halun.Dreams.Data/Halun.Dreams.Data.csproj" Id="fea0497b-2318-4b83-ae43-eba5ee714afb" />
   <Project Path="Halun.Dreams.Desktop/Halun.Dreams.Desktop.csproj" />
 </Solution>

@@ -214,7 +214,7 @@
                                     <TextBlock Padding="5" Text="Date Event  | تاریخ " FontWeight="SemiBold" Foreground="#FFEFE4AE" HorizontalAlignment="Left"/>
                                     <Grid>
                                         <Button x:Name="BtnEventDateToday" Style="{StaticResource ModernSoftButton}" Content="   امروز" HorizontalAlignment="Right" FontSize="12" BorderBrush="#FF232323" Background="#FF1D1D22" Foreground="#FFFFFAE5" Width="50" Height="32" Margin="0,0,5,0" />
-                                        <TextBox x:Name="InputDateEvent"  Background="#1D1D22"  BorderBrush="#FF232323"  Foreground="#FFFFFAE5"  Padding="6"  ToolTip="Example: 2025-11-15" Height="32" Margin="0,0,45,0" BorderThickness="1,1,0,1" FontSize="14"/>
+                                        <TextBox x:Name="InputDateEvent" Text="1380/04/14"  Background="#1D1D22"  BorderBrush="#FF232323"  Foreground="#FFFFFAE5"  Padding="6"  ToolTip="Example: 2025-11-15" Height="32" Margin="0,0,45,0" BorderThickness="1,1,0,1" FontSize="14"/>
                                     </Grid>
                                 </StackPanel>
                                 <!-- DateHour -->
@@ -293,7 +293,13 @@
                                     <TextBox  x:Name="InputBody" Style="{StaticResource ModernDarkTextBox}" Text=""  AcceptsReturn="True" TextWrapping="Wrap"  Background="{x:Null}" BorderBrush="{x:Null}" Foreground="White"  FontSize="15"/>
                                 </Border>
                             </StackPanel>
+                            <Grid Visibility="Collapsed">
+                                <StackPanel>
+                                    <TextBlock Padding="5"  Text="✨ تعبیر خواب "  FontWeight="SemiBold" FontSize="14" Foreground="#FFE1E5FF"/>
+                                    <Button x:Name="BtnAi" Content="تعبیر کن" Style="{StaticResource ModernSoftButton}" Background="#FF3B4382" Foreground="White"  BorderBrush="{x:Null}" Cursor="Hand" HorizontalAlignment="Left" Width="130" Height="40" Margin="15,15,0,0"/>
 
+                                </StackPanel>
+                            </Grid>
                             <StackPanel x:Name="PanelInterpretation" Margin="0,10">
                                 <TextBlock Padding="5" Text="Interpretation  | تعبیر  " FontWeight="SemiBold"  FontSize="14" Foreground="#FFEC9A48"/>
                                 <Border  MinHeight="30" Background="#FF1B1B1B" CornerRadius="5,5,5,5"   >

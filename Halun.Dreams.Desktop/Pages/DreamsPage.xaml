@@ -34,10 +34,10 @@
                     <Grid x:Name="PanelActins" Grid.Column="2" VerticalAlignment="Top" Height="30" Margin="0,2,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition/>
-                            <ColumnDefinition Width="323.114"/>
+                            <ColumnDefinition Width="446.114"/>
                         </Grid.ColumnDefinitions>
 
-                        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" Width="370">
                             <Button x:Name="btnCreate"  Style="{StaticResource ModernSoftButton}"  BorderBrush="Transparent" Foreground="{x:Null}" ClipToBounds="True" Width="80" Height="30" Margin="0,0,5,0" >
                                 <Button.Background>
                                     <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -50,7 +50,7 @@
                             <Border MaxWidth="400" Width="250" Height="28" BorderBrush="#FF5E54A2" MinWidth="100" CornerRadius="3" BorderThickness="1,1,1,1" Background="#FF5E54A2">
                                 <TextBox  x:Name="TbFilterSearch"  Foreground="White" ToolTip="Search title or body .." HorizontalContentAlignment="Center" VerticalContentAlignment="Center" AutomationProperties.HelpText="Search title or body .." TextAlignment="Center" BorderThickness="1,1,1,1" Background="{x:Null}" BorderBrush="{x:Null}"/>
                             </Border>
-                          
+
                             <Button x:Name="btnFilterOccurred"  Style="{StaticResource ModernSoftButton}"  BorderBrush="Transparent" Foreground="{x:Null}" ClipToBounds="True"  Height="30" Margin="5,0,5,0" Background="#FF5E54A2" >
                                 <TextBlock Text="⚡" FontSize="15" VerticalAlignment="Center"  HorizontalAlignment="Center">
                                     <TextBlock.Foreground>
@@ -74,6 +74,9 @@
                             </Button>
                             <Button x:Name="btnGoToEnd"  Style="{StaticResource ModernSoftButton}" Background="#FF6D60C5" BorderBrush="Transparent"   Foreground="{x:Null}" BorderThickness="2,2,2,2" ClipToBounds="True" Margin="2,0,2,0" MinWidth="110">
                                 <TextBlock Text="⚓ Go to End"  FontSize="15"  VerticalAlignment="Center"  HorizontalAlignment="Center" Foreground="White" Height="21"/>
+                            </Button>
+                            <Button x:Name="btnExport"  Style="{StaticResource ModernSoftButton}" Background="#FF6D60C5" BorderBrush="Transparent"   Foreground="{x:Null}" BorderThickness="2,2,2,2" ClipToBounds="True" Margin="2,0,2,0" MinWidth="110">
+                                <TextBlock Text="Export All"  FontSize="15"  VerticalAlignment="Center"  HorizontalAlignment="Center" Foreground="White" Height="21"/>
                             </Button>
                         </StackPanel>
 

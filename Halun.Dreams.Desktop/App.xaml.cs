@@ -11,19 +11,19 @@ namespace Halun.Dreams.Desktop
     {
 
         // Path constant for easy maintenance
-        private const string SESSION_FILE = "data.dream";
+        private const string SESSION_FILE = "settings.dream";
 
         public static string DefaultUsername { get; private set; } = string.Empty;
 
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
-
+         
             LoadSavedSession();
 
             try
             {
-                IDreamsClient client = new DreamsClient();
+                IDreamsClient client = new LocalDreamsClinet();
 
                 InitializeMainDashboard(client);
             }
@@ -44,6 +44,7 @@ namespace Halun.Dreams.Desktop
             // Set as Application MainWindow
             this.MainWindow = mainWin;
 
+            if(client is not LocalDreamsClinet)
             if (!AuthenticateUser(client))
             {
                 Shutdown();

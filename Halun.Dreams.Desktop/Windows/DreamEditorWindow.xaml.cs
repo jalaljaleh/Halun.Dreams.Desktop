@@ -99,6 +99,18 @@ namespace Halun.Dreams.Desktop.Windows
 
             BtnSave.Click += Save_Click;
             BtnCancel.Click += (s, e) => Close();
+            //BtnAi.Click += async(s, e) =>
+            //{
+
+            //    InputInterpretation.Text = "در حال دریافت تعبیر از هوش مصنوعی...";
+
+            //    var res= await AiChatService.QueryAsync(
+            //        "خواب داده شده را تعبیر کن و از علم روانشناسی پرهیز کن. بر اساس نمادگرایی و بر اساس علمای اسلامی تعبیر کن.",
+            //        $"{InputBody.Text}","0");
+
+            //    InputInterpretation.Text = res;
+
+            //};
         }
 
         #endregion
