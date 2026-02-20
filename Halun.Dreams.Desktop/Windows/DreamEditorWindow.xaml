@@ -9,7 +9,7 @@
     mc:Ignorable="av"
     Title="Dream Editor" WindowStartupLocation="CenterScreen" Foreground="#E5E5E7" FontFamily="Segoe UI" Icon="/eye.ico"
     WindowStyle="None"
-    av:DesignWidth="1130" av:DesignHeight="1072" BorderBrush="#FF312758" BorderThickness="3">
+    av:DesignWidth="1130" av:DesignHeight="1072" BorderBrush="#FF1C1C1C" BorderThickness="3" Background="{x:Null}">
 
     <Window.Resources>
 
@@ -107,12 +107,6 @@
             <Setter Property="Foreground" Value="#A7A7AD"/>
         </Style>
     </Window.Resources>
-    <Window.Background>
-        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-            <GradientStop Color="#FF1A1A1B" Offset="1"/>
-            <GradientStop Color="#FF312758" Offset="0"/>
-        </LinearGradientBrush>
-    </Window.Background>
 
     <WindowChrome.WindowChrome>
         <shell:WindowChrome CaptionHeight="30" CornerRadius="6" GlassFrameThickness="0" ResizeBorderThickness="6" UseAeroCaptionButtons="False"/>
@@ -120,14 +114,17 @@
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="44"/>
             <RowDefinition/>
             <RowDefinition Height="61.936"/>
         </Grid.RowDefinitions>
 
 
         <!-- Title bar -->
-        <Border x:Name="TitleBorder" Grid.Row="0" Background="#FF312758" Height="30" shell:WindowChrome.IsHitTestVisibleInChrome="False">
+        <Border x:Name="TitleBorder" Grid.Row="0" shell:WindowChrome.IsHitTestVisibleInChrome="False" Margin="0,1,0,1">
+            <Border.Background>
+                <SolidColorBrush Color="#FF131313" Opacity="0.95"/>
+            </Border.Background>
 
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -176,7 +173,7 @@
             </Grid>
         </Border>
 
-        <Border x:Name="BorderBody"  Padding="5" CornerRadius="20" BorderBrush="#2A2A2E"  Grid.Row="1"  Background="#FF0F0F10">
+        <Border x:Name="BorderBody"  Padding="5" CornerRadius="20" BorderBrush="#2A2A2E"  Grid.Row="1"  Background="#FF101010">
 
             <Grid x:Name="GridBody">
                 <ScrollViewer x:Name="MainScroller" Style="{StaticResource ModernVsScrollViewer}" VerticalScrollBarVisibility="Auto"  Padding="5"  Margin="5">
@@ -240,7 +237,7 @@
                             </StackPanel>
 
                             <!-- Separator -->
-                            <Separator Margin="10" Background="#FF312758"/>
+                            <Separator Margin="10" Background="#FF1D1D22"/>
 
                             <StackPanel x:Name="PanelImagnation" Margin="10,0" FlowDirection="RightToLeft" Orientation="Vertical">
                                 <CheckBox Style="{StaticResource ModernDarkCheckBox}" x:Name="CheckIsimagination"  Content="این خواب تخیل یا توهم بوده ؟ " Foreground="#FFB4B0E8" Background="#FFB4B0E8" BorderBrush="Black" FontSize="14" FontWeight="Bold"/>
@@ -283,7 +280,7 @@
                                 <CheckBox Style="{StaticResource ModernDarkCheckBox}" x:Name="CheckPublic" Margin="5" Content="🌐 بطور عمومی منتشرش کن"  Foreground="#FFFF8A8A" Background="#FFFF8A8A" BorderBrush="Black" FontSize="14"  FontWeight="Bold"/>
                             </StackPanel>
                         </StackPanel>
-                        <Border x:Name="Seperator" Grid.Column="1" Background="#FF312758" HorizontalAlignment="Center" Width="2" CornerRadius="10" />
+                        <Border x:Name="Seperator" Grid.Column="1" Background="#FF1D1D22" HorizontalAlignment="Center" Width="2" CornerRadius="10" />
                         <StackPanel x:Name="LeftPanel" Grid.Column="0" >
 
                             <!-- Body -->
@@ -363,7 +360,7 @@
 
             </Grid>
         </Border>
-        <StackPanel x:Name="PanelBottom" Margin="0,0,20,0" Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Center" >
+        <StackPanel x:Name="PanelBottom" Margin="840,0,0,0" Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Center" Height="50" Width="264" >
             <Button Margin="10,0" x:Name="BtnCancel" Content="Cancel" Style="{StaticResource ModernSoftButton}"  Background="#FF151515" Foreground="White"   BorderBrush="{x:Null}" Width="100" Height="50"/>
             <Button x:Name="BtnSave" Content="Save" Style="{StaticResource ModernSoftButton}" Background="#FF483590" Foreground="White"  BorderBrush="{x:Null}" Cursor="Hand" Width="144" Height="50"/>
         </StackPanel>

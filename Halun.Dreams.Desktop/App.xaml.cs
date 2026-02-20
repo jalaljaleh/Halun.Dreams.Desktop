@@ -15,16 +15,16 @@ namespace Halun.Dreams.Desktop
 
         public static string DefaultUsername { get; private set; } = string.Empty;
 
-        protected override void OnStartup(StartupEventArgs e)
+        protected async override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
-         
+
             LoadSavedSession();
 
             try
             {
-                IDreamsClient client = new LocalDreamsClinet();
-
+                IDreamsClient client = new DreamsClient();
+            
                 InitializeMainDashboard(client);
             }
             catch (Exception ex)
@@ -44,12 +44,12 @@ namespace Halun.Dreams.Desktop
             // Set as Application MainWindow
             this.MainWindow = mainWin;
 
-            if(client is not LocalDreamsClinet)
-            if (!AuthenticateUser(client))
-            {
-                Shutdown();
-                return;
-            }
+            if (client is not LocalDreamsClinet)
+                if (!AuthenticateUser(client))
+                {
+                    Shutdown();
+                    return;
+                }
 
             // Initialize user data on the UI
             mainWin.Init();

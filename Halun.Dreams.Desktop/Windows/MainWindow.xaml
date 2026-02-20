@@ -6,7 +6,7 @@
         Title="Dreams — Dashboard"
         Width="1186" Height="710" MinWidth="900" MinHeight="600"
         WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" Foreground="#F3F4F6"
-        WindowStyle="None" SizeToContent="Manual" Icon="/eye.ico" Background="#FF0C0C10">
+        WindowStyle="None" SizeToContent="Manual" Icon="/eye.ico" Background="{x:Null}" BorderThickness="3" BorderBrush="#FF1A1A1A">
 
     <Window.Resources>
 
@@ -94,18 +94,15 @@
 
     <Grid x:Name="GridMain">
         <Grid.RowDefinitions>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="44"/>
+            <RowDefinition/>
         </Grid.RowDefinitions>
 
 
         <!-- Title bar -->
-        <Border x:Name="TitleBorder" Grid.Row="0" Height="30" WindowChrome.IsHitTestVisibleInChrome="False">
+        <Border x:Name="TitleBorder" Grid.Row="0" WindowChrome.IsHitTestVisibleInChrome="False" >
             <Border.Background>
-                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                    <GradientStop Color="#FF413771"/>
-                    <GradientStop Color="#FF3D366D" Offset="1"/>
-                </LinearGradientBrush>
+                <SolidColorBrush Color="#FF1C1C1C" Opacity="0.95"/>
             </Border.Background>
 
             <Grid>
@@ -115,11 +112,11 @@
                     <ColumnDefinition Width="Auto" MinWidth="182"/>
                 </Grid.ColumnDefinitions>
 
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0,6,0" Height="30">
-                    <Image Width="25" Height="30"  Margin="0,0,8,0"
+                <StackPanel Grid.Column="1" Orientation="Horizontal" >
+                    <Image  Margin="0,0,8,0"
                                MouseLeftButtonDown="TitleArea_MouseLeftButtonDown"
                                MouseLeftButtonUp="TitleArea_MouseLeftButtonUp"
-                               MouseMove="TitleArea_MouseMove" Source="/eye.ico"/>
+                               MouseMove="TitleArea_MouseMove" Source="/eye.ico" Width="35"/>
 
                     <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
                                VerticalAlignment="Center"
@@ -130,20 +127,20 @@
                                MouseMove="TitleArea_MouseMove"/>
                 </StackPanel>
 
-                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Height="28">
+                <StackPanel Grid.Column="2" Orientation="Horizontal" >
 
                     <!-- Buttons FIXED -->
-                    <Button x:Name="BtnLock" Style="{StaticResource IconButton}"  WindowChrome.IsHitTestVisibleInChrome="True" Background="{x:Null}" Foreground="#FFD3B6FF" FontSize="14">
+                    <Button x:Name="BtnLock" Style="{StaticResource IconButton}"  WindowChrome.IsHitTestVisibleInChrome="True" Background="{x:Null}" Foreground="#FFD3B6FF" FontSize="14" Height="NaN">
                         <TextBlock Text="🔒"></TextBlock>
                     </Button>
                     <!-- Buttons FIXED -->
                     <Button Style="{StaticResource IconButton}" Click="Min_Click"
-                            WindowChrome.IsHitTestVisibleInChrome="True">
+                            WindowChrome.IsHitTestVisibleInChrome="True" Height="NaN">
                         <Path Data="M0,6 L10,6" Stroke="{StaticResource BarFg}" StrokeThickness="1.6" Width="12" Height="12"/>
                     </Button>
 
                     <Button x:Name="BtnMax" Style="{StaticResource IconButton}" Click="MaxRestore_Click"
-                            WindowChrome.IsHitTestVisibleInChrome="True">
+                            WindowChrome.IsHitTestVisibleInChrome="True" Height="NaN">
                         <Grid Width="12" Height="12">
                             <Path x:Name="IconMax" Data="M0,0 L10,0 L10,8 L0,8 Z" Stroke="{StaticResource BarFg}" StrokeThickness="1.4" Fill="Transparent"/>
                             <Path x:Name="IconRestore" Visibility="Collapsed" Data="M2,0 L10,0 L10,8 L8,8 L8,2 L2,2 Z" Stroke="{StaticResource BarFg}" StrokeThickness="1.2" Fill="Transparent"/>
@@ -151,8 +148,8 @@
                     </Button>
 
                     <Button Style="{StaticResource IconButton}" Click="Close_Click"
-                            WindowChrome.IsHitTestVisibleInChrome="True">
-                        <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="#FFB3B6BD" StrokeThickness="1.6" Width="12" Height="12"/>
+                            WindowChrome.IsHitTestVisibleInChrome="True" Height="NaN">
+                        <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="#FFB3B6BD" StrokeThickness="1.6" Width="12" />
                     </Button>
 
                 </StackPanel>
@@ -168,30 +165,24 @@
             </Grid.ColumnDefinitions>
 
             <Border x:Name="BorderMenu" Grid.Column="0">
-                <Border.Background>
-                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                        <GradientStop Color="#FF0C0C0C" Offset="1"/>
-                        <GradientStop Color="#FF131313" Offset="0"/>
-                    </LinearGradientBrush>
-                </Border.Background>
-                <DockPanel LastChildFill="True" Margin="0">
-                    <Border DockPanel.Dock="Top" Background="#FF3D366D" Height="88">
+                <DockPanel LastChildFill="True" Margin="0" Background="#FF1A1A1A">
+                    <Border DockPanel.Dock="Top" Background="#FF1C1C1C" Height="88">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="68"/>
                                 <ColumnDefinition/>
                             </Grid.ColumnDefinitions>
 
-                            <Border Grid.Column="0" x:Name="borderAvatar" Background="Black" BorderBrush="Black" BorderThickness="2" HorizontalAlignment="Left" Width="60" CornerRadius="3" Margin="5,5,0,5"  >
+                            <Border x:Name="borderAvatar" Background="#FF1C1C1C" BorderBrush="#FF1A1A1A" BorderThickness="2" HorizontalAlignment="Center" CornerRadius="3" VerticalAlignment="Center"  >
                                 <TextBlock Text="👤" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#FF7061D8"/>
                             </Border>
 
-                            <StackPanel Grid.Column="1" Orientation="Vertical">
+                            <StackPanel Grid.Column="1" Orientation="Vertical" Margin="10">
 
                                 <TextBlock x:Name="TbName" Style="{StaticResource NameBold}" Margin="4" Text="[display_name]" FontSize="18"/>
                                 <TextBlock x:Name="TbUsername" Style="{StaticResource Meta}" Margin="10" Text="[full_name]" Foreground="White"/>
                             </StackPanel>
-                            <Button Click="MenuExpand_Click" Style="{StaticResource ModernSoftButton}" Background="#FF3D366D" Content="≡" FontWeight="Bold" FontSize="18" Foreground="#FFD8C2FF" BorderBrush="{x:Null}" HorizontalAlignment="Right" Grid.Column="1" MinWidth="60"/>
+                            <Button Click="MenuExpand_Click" Style="{StaticResource ModernSoftButton}" Background="#FF1C1C1C" Content="≡" FontWeight="Bold" FontSize="18" Foreground="#FFD8C2FF" BorderBrush="{x:Null}" HorizontalAlignment="Right" Grid.Column="1" MinWidth="60"/>
                         </Grid>
                     </Border>
 
@@ -200,13 +191,13 @@
                         <Button x:Name="BtnSearch" Style="{StaticResource ModernSoftButton}" Tag=""  Height="55"  Content="    🔍   Search" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontWeight="Normal"  FontSize="14" />
                         <Button x:Name="BtnUsers" Style="{StaticResource ModernSoftButton}" Tag=""  Height="55"  Content="    👥   People" Background="{x:Null}" BorderBrush="{x:Null}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" FontSize="14" FontWeight="Normal"/>
 
-                        <Separator Margin="30,5" BorderThickness="2" Height="5"  Background="#FF3D366D" BorderBrush="#FF3D366D"/>
+                        <Separator Margin="30,5" BorderThickness="2" Height="5"  Background="#FF3D366D" BorderBrush="#FF292929"/>
 
                         <Button x:Name="BtnPosts" Style="{StaticResource ModernSoftButton}" Tag=""  Height="55"  Content="    ✍   Posts" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="14" FontWeight="Normal" />
                         <Button x:Name="BtnDreams" Style="{StaticResource ModernSoftButton}" Tag=""  Height="55"  Content="    💫   Dreams" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="14" FontWeight="Normal" />
                         <Button x:Name="BtnProfile" Style="{StaticResource ModernSoftButton}" Tag=""  Height="55"  Content="    👤  Profile" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="14" FontWeight="Normal" />
 
-                        <Separator Margin="30,5" BorderThickness="2" Height="5"  Background="#FF3D366D" BorderBrush="#FF3D366D"/>
+                        <Separator Margin="30,5" BorderThickness="2" Height="5"  Background="{x:Null}" BorderBrush="#FF292929"/>
 
                         <Button x:Name="BtnLogout" Style="{StaticResource ModernSoftButton}"  Height="55"  Content="    ✖️   Logout" HorizontalContentAlignment="Left"  VerticalContentAlignment="Center" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="14" FontWeight="Normal" />
                     </StackPanel>
@@ -224,10 +215,10 @@
                 </StackPanel>
             </Border>
 
-            <GridSplitter Grid.Column="1" Width="2" Background="#FF3D366D"  ShowsPreview="True"  ResizeBehavior="PreviousAndNext"   ResizeDirection="Columns" Cursor="SizeWE"/>
+            <GridSplitter Grid.Column="1" Width="2" Background="#FF292929"  ShowsPreview="True"  ResizeBehavior="PreviousAndNext"   ResizeDirection="Columns" Cursor="SizeWE"/>
 
             <Grid x:Name="GridView" Grid.Column="2" >
-                <Frame x:Name="View" NavigationUIVisibility="Hidden" Margin="0,0,0,0" />
+                <Frame x:Name="View" NavigationUIVisibility="Hidden" Margin="0,0,0,0" Background="#FF1F1F1F" />
             </Grid>
         </Grid>
     </Grid>

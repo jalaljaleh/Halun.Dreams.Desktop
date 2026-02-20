@@ -57,28 +57,10 @@
 
 
     <!-- ===================== ROOT ===================== -->
-    <Border x:Name="BorderParent"  BorderThickness="2">
+    <Border  BorderThickness="2">
 
 
-        <Border.BorderBrush>
-            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                <LinearGradientBrush.RelativeTransform>
-                    <TransformGroup>
-                        <ScaleTransform CenterY="0.5" CenterX="0.5"/>
-                        <SkewTransform CenterX="0.5" CenterY="0.5"/>
-                        <RotateTransform Angle="-473.703" CenterX="0.5" CenterY="0.5"/>
-                        <TranslateTransform/>
-                    </TransformGroup>
-                </LinearGradientBrush.RelativeTransform>
-                <GradientStop Color="#FFD0B3FF" Offset="1"/>
-                <GradientStop Color="#FFD5BAFF" Offset="0.691"/>
-                <GradientStop Color="#FF3E2467" Offset="0.835"/>
-                <GradientStop Color="#FF3E2467" Offset="0.16"/>
-                <GradientStop Color="#FFD5BAFF" Offset="0.353"/>
-                <GradientStop Color="#FFD5BAFF"/>
-                <GradientStop Color="#FF462B6F" Offset="0.521"/>
-            </LinearGradientBrush>
-        </Border.BorderBrush>
+        
 
         <StackPanel>
 
@@ -91,10 +73,28 @@
                     <ColumnDefinition Width="104"/>
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
-                <Border x:Name="BorderMain" Style="{StaticResource RowHeader}"   CornerRadius="0,0,0,0" Grid.Column="1" BorderBrush="{x:Null}"  >
-
+                <Border x:Name="BorderMain" Style="{StaticResource RowHeader}"   CornerRadius="0,0,0,0" Grid.Column="1"   >
+                    <Border.BorderBrush>
+                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                            <LinearGradientBrush.RelativeTransform>
+                                <TransformGroup>
+                                    <ScaleTransform CenterY="0.5" CenterX="0.5"/>
+                                    <SkewTransform CenterX="0.5" CenterY="0.5"/>
+                                    <RotateTransform Angle="-473.703" CenterX="0.5" CenterY="0.5"/>
+                                    <TranslateTransform/>
+                                </TransformGroup>
+                            </LinearGradientBrush.RelativeTransform>
+                            <GradientStop Color="#FFD0B3FF" Offset="1"/>
+                            <GradientStop Color="#FFD5BAFF" Offset="0.691"/>
+                            <GradientStop Color="#FF3E2467" Offset="0.835"/>
+                            <GradientStop Color="#FF3E2467" Offset="0.16"/>
+                            <GradientStop Color="#FFD5BAFF" Offset="0.353"/>
+                            <GradientStop Color="#FFD5BAFF"/>
+                            <GradientStop Color="#FF462B6F" Offset="0.521"/>
+                        </LinearGradientBrush>
+                    </Border.BorderBrush>
                     <Border.Background>
-                        <SolidColorBrush Color="Black" Opacity="1"/>
+                        <SolidColorBrush Color="#FF131313" Opacity="1"/>
                     </Border.Background>
 
                     <Grid>
@@ -199,7 +199,7 @@
 
                     </Grid>
                 </Border>
-                <Grid Grid.Column="0" x:Name="panelInfo" Background="Black" >
+                <Grid Grid.Column="0" x:Name="panelInfo" >
                     <TextBlock x:Name="TxtDisplayName"
                                 Text="[DisplayName]"
                                 Foreground="#FFC7B5FF" TextAlignment="Center" FontSize="12" FontWeight="Bold" VerticalAlignment="Bottom" Margin="0,0,0,10"/>

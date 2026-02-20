@@ -68,7 +68,7 @@ namespace Halun.Dreams.Desktop.Controls
 
             // 4. Visual Styling (Lucidity/Imagination)
             ApplyLucidityStyling();
-            BorderParent.Opacity = _dream.IsImagination == 1 ? 0.5 : 1.0;
+            BorderMain.Opacity = _dream.IsImagination == 1 ? 0.5 : 1.0;
 
             ApplyFlowDirectionPerElement();
         }
@@ -130,7 +130,7 @@ namespace Halun.Dreams.Desktop.Controls
             // Occurrence logic
             if (_dream.IsOccurred == 1)
             {
-                BorderParent.BorderThickness = new Thickness(2);
+                BorderMain.BorderThickness = new Thickness(2);
                 try
                 {
                     var ageShamsi = DateConverter.GetPersianDiff(_dream.DateEvent, _dream.DateOccurred).ToRelativeString("بعد");
@@ -142,7 +142,7 @@ namespace Halun.Dreams.Desktop.Controls
             }
             else
             {
-                BorderParent.BorderThickness = new Thickness(0);
+                BorderMain.BorderThickness = new Thickness(0);
                 TxtIsOccurred.Text = "No";
             }
 

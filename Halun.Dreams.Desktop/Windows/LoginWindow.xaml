@@ -6,29 +6,17 @@
         WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
         Background="{x:Null}" AllowsTransparency="True" WindowStyle="None" Icon="/eye.ico" d:DesignWidth="468.35" d:DesignHeight="612.215" Width="470" Height="600">
 
-    <!-- Resources -->
-    <Window.Resources>
-        <DropShadowEffect x:Key="DropShadowEffect" BlurRadius="18" ShadowDepth="6" Color="#77000000"/>
-    </Window.Resources>
+
     <Grid>
 
-        <Border x:Name="BorderLogin"  Effect="{DynamicResource DropShadowEffect}" SnapsToDevicePixels="True" BorderThickness="3" CornerRadius="10,10,10,10" Margin="1,0,0,0" Padding="10,10,10,10" d:IsHidden="True">
+        <Border x:Name="BorderLogin"  SnapsToDevicePixels="True" BorderThickness="3" CornerRadius="10,10,10,10" Margin="1,0,0,0" Padding="10,10,10,10" d:IsHidden="True">
 
             <Border.Background>
                 <RadialGradientBrush Center="0.5,0" RadiusY="0.5" RadiusX="0.5" GradientOrigin="0.5,0">
-                    <GradientStop Color="#FF0C0C0C" Offset="1"/>
+                    <GradientStop Color="#FF171717" Offset="1"/>
                     <GradientStop Color="#FF221F32" Offset="0"/>
                 </RadialGradientBrush>
             </Border.Background>
-            <Border.BorderBrush>
-                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                    <GradientStop Color="#FFD0B3FF" Offset="0"/>
-                    <GradientStop Color="#FF8F73BE" Offset="1"/>
-                    <GradientStop Color="#FF3E2467" Offset="0.288"/>
-                    <GradientStop Color="#FF3E2467" Offset="0.773"/>
-                    <GradientStop Color="#FFD5BAFF" Offset="0.529"/>
-                </LinearGradientBrush>
-            </Border.BorderBrush>
 
 
             <Grid>
@@ -71,23 +59,14 @@
                 <!-- Actions -->
             </Grid>
         </Border>
-        <Border x:Name="BorderSignUp" Padding="10" Effect="{DynamicResource DropShadowEffect}" SnapsToDevicePixels="True" BorderThickness="3" CornerRadius="10,10,10,10" d:IsHidden="True">
+        <Border x:Name="BorderSignUp" Padding="10"  SnapsToDevicePixels="True" BorderThickness="3" CornerRadius="10,10,10,10">
 
             <Border.Background>
                 <RadialGradientBrush Center="0.5,0" RadiusY="0.5" RadiusX="0.5" GradientOrigin="0.5,0">
-                    <GradientStop Color="#FF0C0C0C" Offset="1"/>
+                    <GradientStop Color="#FF131313" Offset="0.995"/>
                     <GradientStop Color="#FF221F32" Offset="0"/>
                 </RadialGradientBrush>
             </Border.Background>
-            <Border.BorderBrush>
-                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                    <GradientStop Color="#FFD0B3FF" Offset="0"/>
-                    <GradientStop Color="#FF8F73BE" Offset="1"/>
-                    <GradientStop Color="#FF3E2467" Offset="0.288"/>
-                    <GradientStop Color="#FF3E2467" Offset="0.773"/>
-                    <GradientStop Color="#FFD5BAFF" Offset="0.529"/>
-                </LinearGradientBrush>
-            </Border.BorderBrush>
 
 
             <Grid>
