@@ -12,6 +12,7 @@ namespace Halun.Dreams.Desktop
 
         // Path constant for easy maintenance
         private const string SESSION_FILE = "settings.dream";
+        public static Uri PathIcon { get; set; } = new Uri("pack://application:,,,/eye.ico", UriKind.RelativeOrAbsolute);
 
         public static string DefaultUsername { get; private set; } = string.Empty;
 
@@ -23,8 +24,9 @@ namespace Halun.Dreams.Desktop
 
             try
             {
-                IDreamsClient client = new DreamsClient();
-            
+                // IDreamsClient client = new DreamsClient();
+                 IDreamsClient client = new LocalDreamsClinet();
+
                 InitializeMainDashboard(client);
             }
             catch (Exception ex)

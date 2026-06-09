@@ -4,7 +4,7 @@
 
 		<!-- App metadata -->
 		<StartupObject>Halun.Dreams.Desktop.App</StartupObject>
-		<AssemblyName>Halun.Dreams.Desktop</AssemblyName>
+		<AssemblyName>Dreams</AssemblyName>
 		<RootNamespace>Halun.Dreams.Desktop</RootNamespace>
 		<Title>Dreams</Title>
 		<Product>Dreams</Product>
@@ -39,6 +39,7 @@
 		<!-- Build / runtime -->
 		<CreateCustomLayout>true</CreateCustomLayout>
 		<OutputType>WinExe</OutputType>
+		<Copyright>©️ Jalal Jaleh - Halun  2025 All rights reserved.</Copyright>
 
 
 		<!-- Build / runtime -->
@@ -61,21 +62,12 @@
 
 	<!-- Static assets (icons, manifest) -->
 	<ItemGroup>
-		<Content Include="dreams-logo-nb.ico">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</Content>
-		<Content Include="dreams-logo.ico">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</Content>
-		<Content Include="dreams.ico">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</Content>
-		<Content Include="eye.ico">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</Content>
-		<Content Include="halun-logo3.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</Content>
+		<Resource Include="eye.ico">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="halun-logo3.png">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
 		<!--<None Include="app.manifest">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>-->

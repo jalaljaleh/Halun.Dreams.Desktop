@@ -47,7 +47,7 @@ namespace Halun.Dreams.Desktop.Pages
 
         private void SetupUI()
         {
-            TbProfile.Text = $"{_username}";
+            TbProfile.Text = $"Halun > {_username} > Dreams";
             _editable = _useAuth && _client.Me.Username == _username;
             btnCreate.Visibility = _editable ? Visibility.Visible : Visibility.Collapsed;
 

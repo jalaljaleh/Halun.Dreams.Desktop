@@ -15,7 +15,6 @@ namespace Halun.Dreams.Desktop
 
         // Cache pages in a Dictionary to remove repetitive private fields
         private readonly Dictionary<string, Page> _pageCache = new();
-
         public MainWindow(IDreamsClient client)
         {
             InitializeComponent();
